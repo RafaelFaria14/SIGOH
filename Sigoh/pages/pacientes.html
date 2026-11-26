@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIGOH | Pacientes</title>
+
+    <!-- CSS geral -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- Layout compartilhado -->
+    <link rel="stylesheet" href="../css/paginas.css/dashboard-layout.css">
+
+    <!-- CSS da página -->
+    <link rel="stylesheet" href="../css/paginas.css/pacientes.css">
+
+    <!-- Scripts -->
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/tema.js" defer></script>
+    <script src="../js/pacientes.js" defer></script>
+</head>
+
+<body class="pacientes-page">
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Conteúdo -->
+        <div class="app-layout__content">
+
+            <main class="pagina-pacientes">
+
+                <!-- Cabeçalho -->
+                <header class="pacientes-header">
+
+                    <div>
+                        <span class="pacientes-subtitulo">
+                            Gerenciamento hospitalar
+                        </span>
+
+                        <h1>Pacientes</h1>
+
+                        <p>
+                            Cadastre, consulte e gerencie os pacientes
+                            registrados no hospital.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-cadastrar-paciente"
+                        id="btnAbrirCadastro">
+
+                        <span>+</span>
+                        Cadastrar paciente
+
+                    </button>
+
+                </header>
+
+                <!-- Indicadores -->
+                <section class="pacientes-indicadores">
+
+                    <article class="paciente-indicador">
+                        <div class="indicador-icone">
+                            <span>👥</span>
+                        </div>
+
+                        <div>
+                            <span>Total de pacientes</span>
+                            <strong id="totalPacientes">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="paciente-indicador">
+                        <div class="indicador-icone">
+                            <span>✓</span>
+                        </div>
+
+                        <div>
+                            <span>Pacientes ativos</span>
+                            <strong id="pacientesAtivos">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="paciente-indicador">
+                        <div class="indicador-icone">
+                            <span>○</span>
+                        </div>
+
+                        <div>
+                            <span>Pacientes inativos</span>
+                            <strong id="pacientesInativos">0</strong>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- Listagem -->
+                <section class="pacientes-secao">
+
+                    <div class="pacientes-secao__header">
+
+                        <div>
+                            <h2>Lista de pacientes</h2>
+
+                            <p>
+                                Consulte e gerencie os cadastros do hospital.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Pesquisa e filtros -->
+                    <div class="pacientes-filtros">
+
+                        <div class="pacientes-pesquisa">
+
+                            <span>⌕</span>
+
+                            <input
+                                type="search"
+                                id="pesquisaPaciente"
+                                placeholder="Pesquisar por nome ou CPF..."
+                                aria-label="Pesquisar pacientes">
+
+                        </div>
+
+                        <select id="filtroStatus"
+                                aria-label="Filtrar por situação">
+
+                            <option value="todos">Todos os pacientes</option>
+                            <option value="Ativo">Ativos</option>
+                            <option value="Inativo">Inativos</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Cards -->
+                    <div id="listaPacientes"
+                         class="pacientes-grid">
+                    </div>
+
+                    <!-- Estado vazio -->
+                    <div id="pacientesVazios"
+                         class="pacientes-vazios"
+                         hidden>
+
+                        <span>👥</span>
+
+                        <h3>Nenhum paciente encontrado</h3>
+
+                        <p>
+                            Cadastre um novo paciente ou altere os filtros
+                            da pesquisa.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE CADASTRO / EDIÇÃO -->
+    <div class="modal-paciente"
+         id="modalPaciente"
+         hidden>
+
+        <div class="modal-paciente__conteudo">
+
+            <header class="modal-paciente__header">
+
+                <div>
+                    <span>GERENCIAMENTO DE PACIENTES</span>
+                    <h2 id="tituloModalPaciente">
+                        Cadastrar paciente
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="btnFecharModal"
+                    class="btn-fechar-modal"
+                    aria-label="Fechar">
+
+                    &times;
+
+                </button>
+
+            </header>
+
+            <form id="formPaciente">
+
+                <input type="hidden" id="pacienteId">
+
+                <!-- Dados pessoais -->
+                <section class="form-paciente-secao">
+
+                    <h3>Dados pessoais</h3>
+
+                    <div class="form-paciente-grid">
+
+                        <div class="campo-paciente campo-largo">
+
+                            <label for="nomePaciente">
+                                Nome completo *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nomePaciente"
+                                placeholder="Digite o nome completo"
+                                required>
+
+                        </div>
+
+                        <div class="campo-paciente">
+
+                            <label for="cpfPaciente">CPF *</label>
+
+                            <input
+                                type="text"
+                                id="cpfPaciente"
+                                placeholder="000.000.000-00"
+                                maxlength="14"
+                                required>
+
+                        </div>
+
+                        <div class="campo-paciente">
+
+                            <label for="nascimentoPaciente">
+                                Data de nascimento *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="nascimentoPaciente"
+                                required>
+
+                        </div>
+
+                        <div class="campo-paciente">
+
+                            <label for="sexoPaciente">Sexo *</label>
+
+                            <select id="sexoPaciente" required>
+
+                                <option value="">Selecione</option>
+                                <option value="Feminino">Feminino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Outro">Outro</option>
+                                <option value="Não informado">
+                                    Prefiro não informar
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo-paciente">
+
+                            <label for="statusPaciente">
+                                Situação *
+                            </label>
+
+                            <select id="statusPaciente" required>
+
+                                <option value="Ativo">Ativo</option>
+                                <option value="Inativo">Inativo</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Contato -->
+                <section class="form-paciente-secao">
+
+                    <h3>Informações de contato</h3>
+
+                    <div class="form-paciente-grid">
+
+                        <div class="campo-paciente">
+
+                            <label for="telefonePaciente">
+                                Telefone *
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="telefonePaciente"
+                                placeholder="(00) 00000-0000"
+                                maxlength="15"
+                                required>
+
+                        </div>
+
+                        <div class="campo-paciente">
+
+                            <label for="emailPaciente">E-mail *</label>
+
+                            <input
+                                type="email"
+                                id="emailPaciente"
+                                placeholder="exemplo@email.com"
+                                required>
+
+                        </div>
+
+                        <div class="campo-paciente campo-largo">
+
+                            <label for="enderecoPaciente">
+                                Endereço *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="enderecoPaciente"
+                                placeholder="Rua, número, bairro e cidade"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Credenciais -->
+                <section class="form-paciente-secao">
+
+                    <h3>Credenciais de acesso</h3>
+
+                    <div class="form-paciente-grid">
+
+                        <div class="campo-paciente">
+
+                            <label for="usuarioPaciente">
+                                Usuário *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="usuarioPaciente"
+                                placeholder="Nome de usuário"
+                                required>
+
+                        </div>
+
+                        <div class="campo-paciente">
+
+                            <label for="senhaPaciente">
+                                Senha *
+                            </label>
+
+                            <input
+                                type="password"
+                                id="senhaPaciente"
+                                placeholder="Digite uma senha">
+
+                        </div>
+
+                    </div>
+
+                    <small id="avisoSenha">
+                        Informe uma senha para criar o acesso do paciente.
+                    </small>
+
+                </section>
+
+                <!-- Ações -->
+                <footer class="modal-paciente__acoes">
+
+                    <button
+                        type="button"
+                        class="btn-cancelar-paciente"
+                        id="btnCancelarPaciente">
+
+                        Cancelar
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-salvar-paciente"
+                        id="btnSalvarPaciente">
+
+                        Salvar paciente
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE DETALHES -->
+    <div class="modal-paciente"
+         id="modalDetalhes"
+         hidden>
+
+        <div class="modal-paciente__conteudo modal-detalhes__conteudo">
+
+            <header class="modal-paciente__header">
+
+                <div>
+                    <span>PRONTUÁRIO</span>
+                    <h2>Dados do paciente</h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="btnFecharDetalhes"
+                    class="btn-fechar-modal"
+                    aria-label="Fechar">
+
+                    &times;
+
+                </button>
+
+            </header>
+
+            <div id="conteudoDetalhesPaciente"
+                 class="detalhes-paciente">
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
