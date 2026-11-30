@@ -526,3 +526,46 @@ body.dark-mode .status-exame--cancelado {
         padding: 18px;
     }
 }
+
+/* === SIGOH_PADRAO_START === */
+.exames-page {
+  background-color: var(--bg-page) !important; background-image: var(--bg-pattern) !important;
+  background-repeat: repeat !important; background-size: 140px 140px !important; background-attachment: fixed !important;
+  color: var(--text-main) !important;
+}
+.pagina-exames { background: transparent !important; }
+.exames-subtitulo { color: var(--accent) !important; }
+.exames-header h1 { color: var(--text-main) !important; font-weight: 800; letter-spacing: -0.5px; }
+.exames-header p { color: var(--text-sub) !important; }
+.exames__botao-medico {
+  background: var(--bg-card) !important; color: var(--text-main) !important;
+  border: 1px solid var(--border-card) !important; border-radius: 12px !important;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-card);
+}
+.exames__botao-medico:hover { border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-2px); }
+.exames-indicadores { gap: 24px; border: none !important; box-shadow: none !important; background: transparent !important; }
+.indicador-exame, .exames-secao {
+  background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
+  border-radius: 20px !important; box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.indicador-exame, .exame-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
+.indicador-exame:hover, .exame-card:hover {
+  transform: translateY(-4px) !important; border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important;
+}
+.exame-card { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; }
+.exame-card__icone { background: rgba(2, 132, 199, 0.15) !important; color: var(--accent) !important; }
+.exames-pesquisa input { background: var(--input-bg) !important; color: var(--text-main) !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; }
+.exame-card__botao, .btn-detalhes-exame { background: rgba(56, 189, 248, 0.12) !important; border: 1px solid rgba(56, 189, 248, 0.32) !important; color: var(--accent) !important; border-radius: 10px !important; }
+.exame-card__botao:hover, .btn-detalhes-exame:hover { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
+.tabela-exames th { color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; }
+.tabela-exames td { color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; }
+.tabela-exames tbody tr:hover { background: rgba(56, 189, 248, 0.05) !important; }
+.status-exame--pendente { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
+.status-exame--agendado { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
+.status-exame--realizado { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.status-exame--cancelado { background: rgba(239, 68, 68, 0.15) !important; color: var(--color-danger) !important; }
+.modal-exame__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; color: var(--text-main) !important; }
+#catalogoVazio, #solicitacoesVazias { background: var(--input-bg) !important; border: 1px solid var(--border-card); color: var(--text-sub) !important; }
+/* === SIGOH_PADRAO_END === */

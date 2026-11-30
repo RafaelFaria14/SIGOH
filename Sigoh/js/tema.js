@@ -1,123 +1,45 @@
-﻿
-// ==========================================
-// CONFIGURAÇÃO INICIAL DO TEMA
-// ==========================================
-
 (function () {
-
-    const temaSalvo = localStorage.getItem('sigo_theme');
-
-    // Padrão: modo claro
-    const temaInicial = temaSalvo || 'light';
-
-    document.documentElement.classList.toggle(
-        'light-mode',
-        temaInicial === 'light'
-    );
-
-    document.documentElement.classList.toggle(
-        'dark-mode',
-        temaInicial === 'dark'
-    );
-
-    // Salva o tema inicial caso ainda não exista
-    if (!temaSalvo) {
-        localStorage.setItem('sigo_theme', 'light');
-    }
-
+  const temaSalvo = localStorage.getItem('sigo_theme');
+  const temaInicial = temaSalvo || 'light';
+  document.documentElement.classList.toggle('light-mode', temaInicial === 'light');
+  document.documentElement.classList.toggle('dark-mode', temaInicial === 'dark');
+  if (!temaSalvo) localStorage.setItem('sigo_theme', 'light');
 })();
 
-
-// ==========================================
-// FUNCIONAMENTO DO BOTÃO DARK / LIGHT
-// ==========================================
-
 document.addEventListener('DOMContentLoaded', () => {
-
-    // Localiza os botões de tema
-    const botoesTema = document.querySelectorAll(
-        '#toggle-tema, #themeToggle, .btn-tema, .theme-toggle-btn'
-    );
-
-    function atualizarTema(temaClaro) {
-
-        // Aplica o tema no HTML e no BODY
-        document.documentElement.classList.toggle(
-            'light-mode',
-            temaClaro
-        );
-
-        document.documentElement.classList.toggle(
-            'dark-mode',
-            !temaClaro
-        );
-
-        document.body.classList.toggle(
-            'light-mode',
-            temaClaro
-        );
-
-        document.body.classList.toggle(
-            'dark-mode',
-            !temaClaro
-        );
-
-        // Atualiza o botão
-        botoesTema.forEach(botao => {
-
-            botao.textContent = temaClaro
-                ? '🌙 Modo Noturno'
-                : '☀️ Modo Claro';
-
-        });
-
-        // Salva a preferência
-        localStorage.setItem(
-            'sigo_theme',
-            temaClaro ? 'light' : 'dark'
-        );
+  function atualizarBotao(botao, temaClaro) {
+    const emojiEl = botao.querySelector('.theme-emoji');
+    const labelEl = botao.querySelector('.theme-label');
+    if (emojiEl && labelEl) {
+      emojiEl.textContent = temaClaro ? '🌙' : '☀️';
+      labelEl.textContent = temaClaro ? 'Modo Noturno' : 'Modo Claro';
+    } else {
+      botao.textContent = temaClaro ? '🌙 Modo Noturno' : '☀️ Modo Claro';
     }
+  }
 
-    // Atualiza o texto inicial dos botões
-    const temaAtual = localStorage.getItem('sigo_theme');
+  function atualizarTema(temaClaro) {
+    document.documentElement.classList.toggle('light-mode', temaClaro);
+    document.documentElement.classList.toggle('dark-mode', !temaClaro);
+    document.body.classList.toggle('light-mode', temaClaro);
+    document.body.classList.toggle('dark-mode', !temaClaro);
+    document.querySelectorAll('#toggle-tema, #themeToggle, .btn-tema, .theme-toggle-btn')
+      .forEach(b => atualizarBotao(b, temaClaro));
+    localStorage.setItem('sigo_theme', temaClaro ? 'light' : 'dark');
+  }
 
-    atualizarTema(temaAtual !== 'dark');
+  atualizarTema(localStorage.getItem('sigo_theme') !== 'dark');
 
-    // Evento de clique
-    botoesTema.forEach(botao => {
-
-        botao.addEventListener('click', (event) => {
-
-            event.preventDefault();
-
-            const estaClaro = document.documentElement.classList.contains(
-                'light-mode'
-            );
-
-            atualizarTema(!estaClaro);
-
-        });
-
-    });
-
+  document.addEventListener('click', (event) => {
+    const botao = event.target.closest('#toggle-tema, #themeToggle, .btn-tema, .theme-toggle-btn');
+    if (!botao) return;
+    event.preventDefault();
+    atualizarTema(!document.documentElement.classList.contains('light-mode'));
+  });
 });
 
-
-// ==========================================
-// NAVEGAÇÃO COM TRANSIÇÃO SUAVE
-// ==========================================
-
 window.irPara = function (url) {
-
-    const wrapper = document.querySelector('.page-wrapper')
-        || document.body;
-
-    wrapper.classList.add('page-fade-out');
-
-    setTimeout(() => {
-
-        window.location.href = url;
-
-    }, 220);
-
+  const wrapper = document.querySelector('.page-wrapper') || document.body;
+  wrapper.classList.add('page-fade-out');
+  setTimeout(() => { window.location.href = url; }, 220);
 };

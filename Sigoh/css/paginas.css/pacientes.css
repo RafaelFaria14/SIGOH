@@ -631,3 +631,34 @@
         font-size: 25px;
     }
 }
+
+/* === SIGOH_PADRAO_START === */
+.pacientes-page, .medicos-page {
+  background-color: var(--bg-page) !important; background-image: var(--bg-pattern) !important;
+  background-repeat: repeat !important; background-size: 140px 140px !important; background-attachment: fixed !important;
+  color: var(--text-main) !important; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+.pagina-pacientes, .pagina-medicos { padding: 0 !important; max-width: none !important; background: transparent !important; }
+.pacientes-subtitulo, .medicos-subtitulo { color: var(--accent) !important; }
+.pacientes-header h1, .medicos-header h1, .pacientes-secao__header h2, .medicos-secao__header h2,
+.paciente-indicador strong, .medico-indicador strong, .paciente-card__identidade h3, .medico-card__identidade h3,
+.paciente-card__dado strong, .medico-card__dado strong, .modal-paciente__header h2, .modal-medico__header h2 { color: var(--text-main) !important; }
+.pacientes-header p, .medicos-header p, .pacientes-secao__header p, .medicos-secao__header p,
+.paciente-indicador span, .medico-indicador span, .paciente-card__identidade p, .medico-card__identidade p,
+.paciente-card__dado span, .medico-card__dado span { color: var(--text-sub) !important; }
+.btn-cadastrar-paciente, .btn-cadastrar-medico, .btn-salvar-paciente, .btn-salvar-medico { background: #0284c7 !important; color: #ffffff !important; border-radius: 12px !important; }
+.paciente-indicador, .medico-indicador, .pacientes-secao, .medicos-secao {
+  background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
+  border-radius: 20px !important; box-shadow: var(--shadow-card) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.paciente-indicador, .medico-indicador, .paciente-card, .medico-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
+.paciente-indicador:hover, .medico-indicador:hover, .paciente-card:hover, .medico-card:hover {
+  transform: translateY(-4px); border-color: var(--accent) !important; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.32), var(--shadow-card) !important;
+}
+.paciente-card, .medico-card, .pacientes-pesquisa, .medicos-pesquisa, .pacientes-filtros select, .medicos-filtros select,
+.campo-paciente input, .campo-paciente select, .campo-medico input, .campo-medico select {
+  background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; border-radius: 14px !important;
+}
+.indicador-icone, .paciente-card__avatar, .medico-card__avatar, .medico-card__especialidade { background: rgba(56, 189, 248, 0.14) !important; color: var(--accent) !important; }
+.modal-paciente__conteudo, .modal-medico__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; border-radius: 20px !important; }
+/* === SIGOH_PADRAO_END === */

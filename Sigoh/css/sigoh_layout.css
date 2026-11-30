@@ -1,10 +1,10 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    SIGOH - DESIGN SYSTEM UNIFICADO & RESPONSIVO
    ========================================================================== */
 :root {
   /* TEMA ESCURO PADRÃO */
   --bg-page: #0b1523;
-  --bg-pattern: url('../assets/sigoh_watermark_dark.svg');
+  --bg-pattern: url('../Assets/sigoh_watermark_dark.svg');
   --bg-card: rgba(16, 29, 48, 0.82);
   --bg-card-hover: rgba(22, 39, 64, 0.95);
   --border-card: rgba(56, 189, 248, 0.18);
@@ -24,7 +24,7 @@
 html.light-mode, body.light-mode {
   /* TEMA CLARO */
   --bg-page: #f0f4f9;
-  --bg-pattern: url('../assets/sigoh_watermark_light.svg');
+  --bg-pattern: url('../Assets/sigoh_watermark_light.svg');
   --bg-card: rgba(255, 255, 255, 0.92);
   --bg-card-hover: #ffffff;
   --border-card: rgba(2, 132, 199, 0.18);
@@ -617,3 +617,14 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
   .top-bar, .section-header-bar { flex-direction: column; align-items: flex-start; }
   .cards-grid { grid-template-columns: 1fr; }
 }
+
+/* === SIGOH_PADRAO_START === */
+body { background-attachment: fixed; }
+.sidebar-logo-white { fill: #ffffff; }
+.sidebar-logo-stroke { stroke: #ffffff; }
+.sidebar-logo-accent { fill: #38bdf8; }
+html.light-mode .sidebar-logo-accent, body.light-mode .sidebar-logo-accent { fill: #bae6fd; }
+.sidebar .theme-toggle-btn { width: 100%; justify-content: center; padding: 10px 0; min-height: 42px; }
+.sidebar:hover .theme-toggle-btn { justify-content: flex-start; padding: 10px 14px; }
+.sidebar .theme-emoji { width: 24px; min-width: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+/* === SIGOH_PADRAO_END === */

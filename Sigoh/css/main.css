@@ -1,4 +1,4 @@
-﻿@import "./base.css/variaveis.css";
+@import "./base.css/variaveis.css";
 
 * {
     box-sizing: border-box;
@@ -491,16 +491,17 @@ body.dark-mode .pattern-overlay {
 
 /* 4. Suporte ao Modo Noturno usando as variáveis do seu projeto */
 body.dark-mode {
-  --color-background: #07131e !important;
+  --color-background: #0b1523 !important;
   --color-text: #f8fafc !important;
   --color-primary-light: rgba(15, 29, 45, 0.85) !important;
   --color-border: rgba(255, 255, 255, 0.08) !important;
-  background-color: #07131e !important;
+  background-color: #0b1523 !important;
   color: #f8fafc !important;
 }
 
 body.dark-mode .app-layout {
-  background-color: #07131e !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 body.dark-mode [class*="card"] {

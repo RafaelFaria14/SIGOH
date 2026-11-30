@@ -560,3 +560,44 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* === SIGOH_PADRAO_START === */
+.consultas-page {
+  background-color: var(--bg-page) !important; background-image: var(--bg-pattern) !important;
+  background-repeat: repeat !important; background-size: 140px 140px !important; background-attachment: fixed !important;
+  color: var(--text-main) !important;
+}
+.consultas { padding: 0 !important; background: transparent !important; }
+.consultas__indicadores { gap: 24px; border: none !important; box-shadow: none !important; background: transparent !important; }
+.consulta-indicador, .consultas__secao, .consulta-formulario {
+  background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
+  border-radius: 20px !important; box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.consulta-indicador, .consulta-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
+.consulta-indicador:hover, .consulta-card:hover {
+  transform: translateY(-4px) !important; border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important;
+}
+.consulta-card { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; }
+.consulta-indicador__icone { background: rgba(2, 132, 199, 0.15) !important; color: var(--accent) !important; border-radius: 12px !important; }
+.consultas__botao-principal { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; border-radius: 12px !important; }
+.consultas__botao-principal:hover { background: #0369a1 !important; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3); }
+.consultas__botao-medico { background: var(--bg-card) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; border-radius: 12px !important; backdrop-filter: blur(14px); }
+.consultas__botao-medico:hover { border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-2px); }
+.consulta-campo input, .consulta-campo select { background: var(--input-bg) !important; color: var(--text-main) !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; }
+.consulta-campo select option { background-color: #0d1f33; color: #f8fafc; }
+html.light-mode .consulta-campo select option, body.light-mode .consulta-campo select option { background-color: #ffffff; color: #0f172a; }
+.consultas__tabela-container { border: none !important; }
+.consultas__tabela th { background: transparent !important; color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; text-transform: uppercase; letter-spacing: 0.5px; }
+.consultas__tabela td { color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; }
+.consultas__tabela tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+.consulta-card__acoes button, .consultas__tabela button { background: rgba(56, 189, 248, 0.12) !important; border: 1px solid rgba(56, 189, 248, 0.32) !important; color: var(--accent) !important; border-radius: 10px !important; }
+.consulta-card__acoes button:hover, .consultas__tabela button:hover { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
+.consulta-card__acoes .btn-cancelar { background: rgba(248, 113, 113, 0.12) !important; border-color: rgba(248, 113, 113, 0.32) !important; color: var(--color-danger) !important; }
+.consulta-card__acoes .btn-cancelar:hover { background: #dc2626 !important; color: #ffffff !important; }
+.status-confirmada { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.status-pendente { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
+.status-realizada { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
+.consulta-modal__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; }
+/* === SIGOH_PADRAO_END === */

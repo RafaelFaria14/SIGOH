@@ -608,3 +608,10 @@
         flex-direction: column;
     }
 }
+
+/* === SIGOH_PADRAO_START === */
+.portal-breadcrumb { color: var(--accent) !important; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.portal-user { background: var(--bg-card); border: 1px solid var(--border-card); padding: 8px 18px 8px 10px; border-radius: 50px; backdrop-filter: blur(14px); box-shadow: var(--shadow-card); }
+.portal-indicator, .portal-card, .portal-table-wrapper, .portal-profile-card, .portal-next-card { backdrop-filter: blur(14px); border-radius: 20px !important; box-shadow: var(--shadow-card); transition: transform 0.25s ease, border-color 0.25s ease !important; }
+.portal-indicator:hover, .portal-card:hover { transform: translateY(-4px); border-color: var(--accent) !important; }
+/* === SIGOH_PADRAO_END === */
