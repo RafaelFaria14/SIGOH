@@ -68,7 +68,7 @@ function renderSidebar() {
             <span class="theme-emoji">${emoji}</span>
             <span class="theme-label">${label}</span>
           </button>
-          <a href="../index.html" class="btn-sair">
+          <a href="../Assets/index.html" class="btn-sair">
             <span class="menu-icon">↩</span>
             <span class="menu-text">Sair</span>
           </a>

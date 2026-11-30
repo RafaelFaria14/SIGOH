@@ -1,0 +1,300 @@
+
+/* =====================================
+   CONSULTAS MÉDICAS - SIGOH
+===================================== */
+
+.consultas-medico {
+    padding: 28px;
+    color: var(--text-main, #1A1A2E);
+}
+
+/* CABEÇALHO */
+
+.pagina-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.pagina-topo h1 {
+    margin: 0 0 6px;
+    color: var(--azul, #1A3A5C);
+}
+
+.pagina-topo p {
+    margin: 0;
+    color: var(--text-sub, #5A6270);
+}
+
+/* PAINÉIS */
+
+.painel {
+    background: var(--card-bg, #FFFFFF);
+    border: 1px solid var(--border-color, #D0D7E3);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.painel h3 {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+/* FORMULÁRIOS */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border-color, #D0D7E3);
+    border-radius: 8px;
+    background: var(--bg-main, #FFFFFF);
+    color: inherit;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.campo-largo {
+    grid-column: 1 / -1;
+}
+
+/* FILTROS */
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+/* BOTÕES */
+
+.btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: filter .2s, transform .2s;
+}
+
+.btn:hover {
+    filter: brightness(.95);
+    transform: translateY(-1px);
+}
+
+.btn-azul {
+    background: #1A3A5C;
+    color: #FFFFFF;
+}
+
+.btn-secundario {
+    background: #E8EDF3;
+    color: #1A3A5C;
+}
+
+.btn-perigo {
+    background: #FCE8E8;
+    color: #A52222;
+}
+
+/* TABELA */
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+.tabela-consultas {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.tabela-consultas th,
+.tabela-consultas td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border-color, #D0D7E3);
+    text-align: left;
+    font-size: 13px;
+}
+
+.tabela-consultas th {
+    color: var(--text-sub, #5A6270);
+    font-weight: 700;
+}
+
+.acoes {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-agendada {
+    background: #E8EDF3;
+    color: #34445A;
+}
+
+.status-confirmada {
+    background: #DCEBFA;
+    color: #20558A;
+}
+
+.status-andamento {
+    background: #FFF0D5;
+    color: #8A5A00;
+}
+
+.status-concluida {
+    background: #DDF3E5;
+    color: #216B3A;
+}
+
+.status-cancelada {
+    background: #FCE3E3;
+    color: #A52222;
+}
+
+/* MODAIS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, .55);
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card-bg, #FFFFFF);
+    color: var(--text-main, #1A1A2E);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.modal-cabecalho h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.fechar-modal {
+    border: 0;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+    color: inherit;
+}
+
+.botoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* ACESSO MÉDICO */
+
+.acesso-medico {
+    max-width: 440px;
+    margin: 45px auto;
+}
+
+.acesso-medico h2 {
+    margin-top: 0;
+}
+
+.texto-ajuda {
+    font-size: 12px;
+    color: var(--text-sub, #5A6270);
+}
+
+/* MENSAGEM VAZIA */
+
+.mensagem-vazia {
+    text-align: center;
+    padding: 28px;
+    color: var(--text-sub, #5A6270);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+    .consultas-medico {
+        padding: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-largo {
+        grid-column: auto;
+    }
+
+    .pagina-topo {
+        align-items: flex-start;
+    }
+
+    .modal-conteudo {
+        padding: 18px;
+    }
+}

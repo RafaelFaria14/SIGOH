@@ -1,4 +1,6 @@
 
+
+
 /* =========================================
    SIGOH - CONSULTAS DO PACIENTE
 ========================================= */
@@ -171,6 +173,7 @@ const $ = id => document.getElementById(id);
 const formulario = $("formularioConsulta");
 const form = $("formNovaConsulta");
 
+const pacienteConsulta = $("pacienteConsulta");
 const especialidade = $("especialidade");
 const medico = $("medico");
 const dataConsulta = $("dataConsulta");
@@ -179,6 +182,38 @@ const horario = $("horario");
 const modal = $("modalDetalhes");
 
 dataConsulta.min = hoje();
+
+
+// CONEXÃO COM A TELA DE PACIENTES
+
+// Lê os pacientes cadastrados em pacientes.html
+// (mesma chave utilizada em pacientes.js)
+function carregarPacientes() {
+    try {
+        const dados = JSON.parse(localStorage.getItem("sigoh_pacientes"));
+        return Array.isArray(dados) ? dados : [];
+    } catch (erro) {
+        console.error("Erro ao carregar pacientes:", erro);
+        return [];
+    }
+}
+
+// Preenche o campo com os pacientes ativos
+// e mantém o paciente demonstrativo como opção
+function preencherPacientes() {
+    pacienteConsulta.innerHTML =
+        '<option value="">Selecione o paciente</option>';
+
+    carregarPacientes()
+        .filter(p => p.status === "Ativo")
+        .forEach(p => pacienteConsulta.add(
+            new Option(`${p.nome} - CPF: ${p.cpf}`, p.id)
+        ));
+
+    pacienteConsulta.add(
+        new Option("Paciente demonstrativo", "demonstrativo")
+    );
+}
 
 
 // 4. ABRIR E FECHAR FORMULÁRIO
@@ -198,6 +233,7 @@ function fecharFormulario() {
 }
 
 $("btnNovaConsulta").onclick = () => {
+    preencherPacientes();
     formulario.hidden = false;
     formulario.scrollIntoView({
         behavior: "smooth",
@@ -302,17 +338,23 @@ form.onsubmit = event => {
         return;
     }
 
+    // Procura o paciente selecionado no cadastro
+    const pacienteCadastrado = carregarPacientes()
+        .find(p => p.id === pacienteConsulta.value);
+
     // Adiciona a nova consulta ao array
-    consultas.push({
-        codigo: "CON" + Date.now(),
-        especialidade: especialidade.value,
-        medico: profissional.nome,
-        crm: profissional.crm,
-        data: dataConsulta.value,
-        horario: horario.value,
-        sala: "Sala 03",
-        status: "Pendente"
-    });
+   consultas.push({
+    codigo: "CON" + Date.now(),
+    pacienteId: pacienteCadastrado?.id || null,
+    paciente: pacienteCadastrado?.nome || "Paciente demonstrativo",
+    especialidade: especialidade.value,
+    medico: profissional.nome,
+    crm: profissional.crm,
+    data: dataConsulta.value,
+    horario: horario.value,
+    sala: "Sala 03",
+    status: "Pendente"
+});
 
     // Salva os dados no localStorage
     salvar();
@@ -371,7 +413,7 @@ function renderizarProximas() {
     const lista = consultas
         .filter(c =>
             c.data >= hoje() &&
-            !["Cancelada", "Realizada"].includes(c.status)
+            !["Cancelada", "Cancelamento solicitado", "Realizada"].includes(c.status)
         )
 
         // Ordena as consultas pela data e horário
@@ -489,7 +531,7 @@ function renderizarHistorico() {
     const historico = consultas
         .filter(c =>
             c.data < hoje() ||
-            ["Cancelada", "Cancelamento solicitado"].includes(c.status)
+            ["Realizada", "Cancelada", "Cancelamento solicitado"].includes(c.status)
         )
 
         // Ordena o histórico da consulta mais recente
@@ -554,7 +596,7 @@ function atualizarIndicadores() {
     // ignorando aquelas que foram canceladas ou realizadas.
     const proximas = consultas.filter(c =>
         c.data >= hoje() &&
-        !["Cancelada", "Realizada"].includes(c.status)
+        !["Cancelada", "Cancelamento solicitado", "Realizada"].includes(c.status)
     );
 
     // Mostra a quantidade de próximas consultas.
@@ -598,6 +640,12 @@ function mostrarDetalhes(codigo) {
             <div>
                 <span>Código</span>
                 <strong>${c.codigo}</strong>
+            </div>
+
+            <!-- Exibe o nome do paciente (preenchido abaixo) -->
+            <div>
+                <span>Paciente</span>
+                <strong id="detalhePaciente"></strong>
             </div>
 
             <!-- Exibe o status atual da consulta -->
@@ -644,6 +692,13 @@ function mostrarDetalhes(codigo) {
 
         </div>
     `;
+
+    // Busca o nome atualizado no cadastro de pacientes.
+    // textContent insere o nome como texto, sem interpretar HTML.
+    const cadastro = carregarPacientes().find(p => p.id === c.pacienteId);
+
+    $("detalhePaciente").textContent =
+        cadastro?.nome || c.paciente || "Paciente demonstrativo";
 
     // Torna o modal visível na tela.
     // hidden = false significa que o elemento não está escondido.
