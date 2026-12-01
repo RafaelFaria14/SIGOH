@@ -4,19 +4,24 @@ document.addEventListener("DOMContentLoaded", () => {
     // DADOS DEMONSTRATIVOS DO MÉDICO E PACIENTE
     // ==========================================
 
-    const medico = {
+    const medicoDemonstrativo = {
         nome: "Dr. Carlos Ribeiro",
         crm: "54321",
         especialidade: "Ortopedista"
     };
 
-    const paciente = {
+    const pacienteDemonstrativo = {
         nome: "Ana Paula Mendonça",
         idade: 42,
         sexo: "Feminino",
         convenio: "Unimed Nacional",
         consulta: "#2024-08-0047"
     };
+
+    // Médico e paciente do atendimento atual.
+    // Mudam quando outra consulta é escolhida.
+    let medico = medicoDemonstrativo;
+    let paciente = pacienteDemonstrativo;
 
     // ==========================================
     // CHAVES DO LOCALSTORAGE
@@ -96,6 +101,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const resultado = document.getElementById("resultado");
 
+    const consultaExame = document.getElementById("consultaExame");
+
     const avisoEdicao = document.getElementById("avisoEdicao");
     const btnSolicitar = document.getElementById("solicitarExames");
     const btnLimparSolicitacao =
@@ -133,6 +140,129 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
+
+    // ==========================================
+    // CONEXÃO COM AS CONSULTAS
+    // ==========================================
+
+    // Coloca na lista o atendimento demonstrativo
+    // e as consultas que não foram canceladas
+    function preencherConsultas() {
+
+        consultaExame.add(new Option(
+            `Demonstração - ${pacienteDemonstrativo.nome}`,
+            pacienteDemonstrativo.consulta
+        ));
+
+        SIGOH.consultas()
+            .filter(consulta => !SIGOH.foiCancelada(consulta))
+            .forEach(consulta => consultaExame.add(new Option(
+                `${SIGOH.nomePaciente(consulta)} - ` +
+                `${SIGOH.formatarData(consulta.data)} às ${consulta.horario} - ` +
+                SIGOH.nomeMedico(consulta),
+                consulta.codigo
+            )));
+
+    }
+
+    // Calcula a idade pela data de nascimento
+    function calcularIdade(nascimento) {
+
+        const [ano, mes, dia] = nascimento.split("-").map(Number);
+        const hoje = new Date();
+
+        let idade = hoje.getFullYear() - ano;
+
+        // Diminui 1 se a pessoa ainda não fez aniversário este ano
+        if (
+            hoje.getMonth() + 1 < mes ||
+            (hoje.getMonth() + 1 === mes && hoje.getDate() < dia)
+        ) {
+            idade--;
+        }
+
+        return idade;
+
+    }
+
+    // Define o médico e o paciente do atendimento.
+    // "exame" só é enviado na edição. Ele é usado quando
+    // a consulta do exame foi excluída.
+    function mostrarAtendimento(codigoConsulta, exame = null) {
+
+        const consulta = SIGOH.consultas()
+            .find(item => item.codigo === codigoConsulta);
+
+        let status = "Em Atendimento";
+
+        if (consulta || (exame && codigoConsulta !== pacienteDemonstrativo.consulta)) {
+
+            const origem = consulta || exame;
+            const cadastro = SIGOH.buscarPaciente(origem);
+
+            medico = {
+                id: origem.medicoId || null,
+                nome: SIGOH.nomeMedico(origem),
+                crm: origem.crm,
+                especialidade: origem.especialidade
+            };
+
+            paciente = {
+                id: origem.pacienteId || null,
+                nome: SIGOH.nomePaciente(origem),
+                idade: cadastro?.nascimento
+                    ? calcularIdade(cadastro.nascimento)
+                    : null,
+                sexo: cadastro?.sexo,
+                convenio: "Não informado",
+                consulta: codigoConsulta
+            };
+
+            status = consulta ? consulta.status : "Consulta excluída";
+
+        } else {
+
+            medico = medicoDemonstrativo;
+            paciente = pacienteDemonstrativo;
+
+        }
+
+        const mostrar = (id, texto) => {
+            document.getElementById(id).textContent = texto;
+        };
+
+        mostrar("nomePaciente", paciente.nome);
+        mostrar("dadosPaciente", paciente.sexo
+            ? `${paciente.idade} anos • ${paciente.sexo}`
+            : "Sem cadastro completo"
+        );
+        mostrar("convenioPaciente", paciente.convenio);
+        mostrar("codigoConsulta", paciente.consulta);
+        mostrar("statusConsulta", status);
+
+        mostrar("nomeMedicoAtual", medico.nome);
+        mostrar("dadosMedicoAtual",
+            `Médico • ${medico.especialidade} • CRM ${medico.crm}`
+        );
+        mostrar("avatarMedico", medico.nome
+            .replace(/^Dra?\.?\s+/i, "") // Retira "Dr." ou "Dra."
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(parte => parte[0])
+            .join("")
+            .toUpperCase()
+        );
+
+    }
+
+    // Limpa os campos para não misturar dados de pacientes diferentes
+    consultaExame.addEventListener("change", () => {
+
+        mostrarAtendimento(consultaExame.value);
+        limparSolicitacao();
+        preencherExameFisico({});
+
+    });
 
     // ==========================================
     // CALCULAR IMC
@@ -353,21 +483,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 codigo: codigo,
                 id: codigo,
 
+                pacienteId: paciente.id || null,
                 paciente: paciente.nome,
                 pacienteNome: paciente.nome,
 
                 consulta: paciente.consulta,
                 consultaCodigo: paciente.consulta,
 
+                medicoId: medico.id || null,
                 medico: medico.nome,
                 crm: medico.crm,
                 especialidade: medico.especialidade,
 
                 exames: [...examesSelecionados],
 
-                data: agora.toISOString().split("T")[0],
+                data: SIGOH.hoje(),
 
-                dataSolicitacao: agora.toISOString().split("T")[0],
+                dataSolicitacao: SIGOH.hoje(),
 
                 status: "Pendente",
 
@@ -439,7 +571,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </td>
 
                 <td>
-                    ${solicitacao.paciente || solicitacao.pacienteNome || "—"}
+                    ${SIGOH.escapar(SIGOH.nomePaciente(solicitacao))}
                 </td>
 
                 <td>
@@ -578,7 +710,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <p><strong>Código:</strong>
                 ${escaparTextoExame(codigoDe(solicitacao))}</p>
             <p><strong>Paciente:</strong>
-                ${escaparTextoExame(solicitacao.paciente)}</p>
+                ${escaparTextoExame(SIGOH.nomePaciente(solicitacao))}</p>
+            <p><strong>Consulta:</strong>
+                ${escaparTextoExame(solicitacao.consulta)}</p>
+            <p><strong>Médico responsável:</strong>
+                ${escaparTextoExame(SIGOH.nomeMedico(solicitacao))}</p>
             <p><strong>Exames:</strong>
                 ${escaparTextoExame(
                     [].concat(solicitacao.exames || []).join(", ")
@@ -635,6 +771,11 @@ document.addEventListener("DOMContentLoaded", () => {
         preencherExameFisico(buscarExameFisico(solicitacao));
         renderizarCatalogo();
 
+        // Mostra a consulta do exame e impede a troca durante a edição
+        consultaExame.value = solicitacao.consulta;
+        consultaExame.disabled = true;
+        mostrarAtendimento(solicitacao.consulta, solicitacao);
+
         avisoEdicao.textContent =
             `Editando o exame ${codigoEmEdicao}. ` +
             'Ao terminar, clique em "Salvar Alterações".';
@@ -653,6 +794,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         limparSolicitacao();
         preencherExameFisico({});
+
+        // Se a consulta não está mais na lista, volta para a demonstração
+        consultaExame.disabled = false;
+
+        if (consultaExame.selectedIndex === -1) {
+            consultaExame.value = pacienteDemonstrativo.consulta;
+        }
+
+        mostrarAtendimento(consultaExame.value);
 
         avisoEdicao.hidden = true;
 
@@ -821,7 +971,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 crm: medico.crm,
 
-                data: new Date().toISOString().split("T")[0],
+                data: SIGOH.hoje(),
 
                 ...lerExameFisico()
 
@@ -852,6 +1002,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     // INICIALIZAÇÃO
     // ==========================================
+
+    preencherConsultas();
+
+    mostrarAtendimento(consultaExame.value);
 
     renderizarCatalogo();
 

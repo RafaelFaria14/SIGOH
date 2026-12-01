@@ -138,6 +138,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    // Troca caracteres especiais para que os textos digitados
+    // apareçam como texto, e não como código HTML.
+    function escaparHTML(valor) {
+
+        return String(valor ?? "").replace(/[&<>"']/g, caractere => {
+
+            const entidades = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entidades[caractere];
+        });
+    }
+
     // Formata o CPF com pontos e hífen.
     // Exemplo: 12345678901 -> 123.456.789-01.
     // "//"	Delimita a expressão regular.

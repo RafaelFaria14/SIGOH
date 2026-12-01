@@ -582,6 +582,7 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
 .status-agendada { background: var(--badge-agenda-bg); color: var(--badge-agenda-text); }
 .status-andamento { background: var(--badge-anda-bg); color: var(--badge-anda-text); }
 .status-finalizada { background: var(--badge-fim-bg); color: var(--badge-fim-text); }
+.status-cancelada { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
 
 /* ==========================================================================
    RESPONSIVIDADE

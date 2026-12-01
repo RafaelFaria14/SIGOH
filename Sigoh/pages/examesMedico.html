@@ -14,6 +14,7 @@
     <script src="../js/sidebar.js" defer></script>
     <script src="../js/tema.js" defer></script>
     <link rel="stylesheet" href="../css/paginas.css/exames-detalhes.css">
+    <script src="../js/dados-sigoh.js" defer></script>
     <script src="../js/exames-detalhes.js" defer></script>
     <script src="../js/examesMedico.js" defer></script>
     <script>if (localStorage.getItem("sigo_theme") === "light") { document.documentElement.classList.add("light-mode"); }</script>
@@ -42,11 +43,11 @@
 
                 <div class="medico-perfil">
 
-                    <div class="medico-avatar">CR</div>
+                    <div class="medico-avatar" id="avatarMedico">CR</div>
 
                     <div>
-                        <strong>Dr. Carlos Ribeiro</strong>
-                        <small>Ortopedista • CRM 54321</small>
+                        <strong id="nomeMedicoAtual">Dr. Carlos Ribeiro</strong>
+                        <small id="dadosMedicoAtual">Médico • Ortopedista • CRM 54321</small>
                     </div>
 
                 </div>
@@ -68,6 +69,20 @@
 
                 </header>
 
+                <!-- ESCOLHER A CONSULTA -->
+                <section class="medico-card">
+
+                    <div class="medico-campo">
+                        <label for="consultaExame">CONSULTA ATENDIDA</label>
+                        <select id="consultaExame"></select>
+                    </div>
+
+                    <p class="dado-ilustrativo">
+                        Ao trocar de consulta, os campos do formulário são limpos.
+                    </p>
+
+                </section>
+
                 <!-- PACIENTE -->
                 <section class="medico-card paciente-resumo">
 
@@ -88,7 +103,7 @@
                         <strong id="codigoConsulta">#2024-08-0047</strong>
                     </div>
 
-                    <span class="status-consulta">Em Atendimento</span>
+                    <span class="status-consulta" id="statusConsulta">Em Atendimento</span>
 
                 </section>
 
@@ -390,6 +405,7 @@
                         <section class="medico-card">
 
                             <h2>Histórico do Paciente</h2>
+                            <p class="dado-ilustrativo">Dados ilustrativos</p>
 
                             <div class="historico-item">
                                 <strong>1ª Consulta</strong>
@@ -402,6 +418,7 @@
                         <section class="medico-card">
 
                             <h2>Diagnóstico Anterior</h2>
+                            <p class="dado-ilustrativo">Dados ilustrativos</p>
 
                             <div class="diagnostico-item">
                                 <strong>Gonartrose Medial Bilateral</strong>
@@ -418,6 +435,7 @@
                         <section class="medico-card alerta-card">
 
                             <h2>⚠ Alerta de Alergias</h2>
+                            <p class="dado-ilustrativo">Dados ilustrativos</p>
 
                             <p>
                                 Anti-inflamatórios não esteroidais (AINEs)

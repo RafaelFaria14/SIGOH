@@ -76,7 +76,7 @@ const exemplos = [
     {
         codigo: "CON003",
         especialidade: "Ortopedia",
-        medico: "Dra. Fernanda Lima",
+        medico: "Dra. liz macedo",
         crm: "23456-GO",
         data: dataFutura(-10),
         horario: "10:00",
@@ -216,6 +216,45 @@ function preencherPacientes() {
 }
 
 
+// CONEXÃO COM A TELA DE MÉDICOS
+
+// Junta os médicos de exemplo com os médicos ativos do cadastro.
+// O cadastro guarda CRM e UF separados. Aqui eles ficam juntos: 12345-GO.
+function buscarMedicos(nomeEspecialidade) {
+    const cadastrados = SIGOH.medicos().map(m => ({
+        id: m.id,
+        nome: m.nome,
+        crm: `${m.crm}-${m.uf}`,
+        especialidade: m.especialidade,
+        status: m.status
+    }));
+
+    // Se o CRM já está no cadastro, o médico de exemplo não aparece
+    const demonstrativos = (medicos[nomeEspecialidade] || [])
+        .filter(m => !cadastrados.some(c => c.crm === m.crm));
+
+    const ativos = cadastrados.filter(m =>
+        m.status === "Ativo" && m.especialidade === nomeEspecialidade
+    );
+
+    return [...demonstrativos, ...ativos];
+}
+
+// Adiciona as especialidades do cadastro que ainda não estão na lista
+function preencherEspecialidades() {
+    SIGOH.medicos()
+        .filter(m => m.status === "Ativo")
+        .forEach(m => {
+            const jaExiste = [...especialidade.options]
+                .some(opcao => opcao.value === m.especialidade);
+
+            if (!jaExiste) {
+                especialidade.add(new Option(m.especialidade, m.especialidade));
+            }
+        });
+}
+
+
 // 4. ABRIR E FECHAR FORMULÁRIO
 
 function fecharFormulario() {
@@ -234,6 +273,7 @@ function fecharFormulario() {
 
 $("btnNovaConsulta").onclick = () => {
     preencherPacientes();
+    preencherEspecialidades();
     formulario.hidden = false;
     formulario.scrollIntoView({
         behavior: "smooth",
@@ -248,7 +288,7 @@ $("btnCancelarFormulario").onclick = fecharFormulario;
 // 5. SELEÇÃO DE MÉDICOS
 
 especialidade.onchange = () => {
-    const lista = medicos[especialidade.value] || [];
+    const lista = buscarMedicos(especialidade.value);
 
     medico.innerHTML = '<option value="">Selecione um médico</option>';
 
@@ -314,7 +354,7 @@ form.onsubmit = event => {
     event.preventDefault();
 
     // Procura o médico selecionado dentro da especialidade
-    const profissional = (medicos[especialidade.value] || [])
+    const profissional = buscarMedicos(especialidade.value)
         .find(m => m.crm === medico.value);
 
     // Verifica se o médico e o horário foram selecionados
@@ -348,6 +388,7 @@ form.onsubmit = event => {
     pacienteId: pacienteCadastrado?.id || null,
     paciente: pacienteCadastrado?.nome || "Paciente demonstrativo",
     especialidade: especialidade.value,
+    medicoId: profissional.id || null,
     medico: profissional.nome,
     crm: profissional.crm,
     data: dataConsulta.value,
@@ -447,11 +488,11 @@ function renderizarProximas() {
             </div>
 
             <!-- Especialidade da consulta -->
-            <h3>${c.especialidade}</h3>
+            <h3>${SIGOH.escapar(c.especialidade)}</h3>
 
             <!-- Nome do médico responsável -->
             <p class="consulta-card__medico">
-                ${c.medico}
+                ${SIGOH.escapar(SIGOH.nomeMedico(c))}
             </p>
 
             <!-- Informações detalhadas da consulta -->
@@ -555,10 +596,10 @@ function renderizarHistorico() {
             <td>${c.codigo}</td>
 
             <!-- Especialidade -->
-            <td>${c.especialidade}</td>
+            <td>${SIGOH.escapar(c.especialidade)}</td>
 
             <!-- Médico responsável -->
-            <td>${c.medico}</td>
+            <td>${SIGOH.escapar(SIGOH.nomeMedico(c))}</td>
 
             <!-- Data formatada -->
             <td>${formatarData(c.data)}</td>
@@ -657,13 +698,13 @@ function mostrarDetalhes(codigo) {
             <!-- Exibe a especialidade da consulta -->
             <div>
                 <span>Especialidade</span>
-                <strong>${c.especialidade}</strong>
+                <strong>${SIGOH.escapar(c.especialidade)}</strong>
             </div>
 
             <!-- Exibe o nome do médico -->
             <div>
                 <span>Médico</span>
-                <strong>${c.medico}</strong>
+                <strong>${SIGOH.escapar(SIGOH.nomeMedico(c))}</strong>
             </div>
 
             <!-- Exibe o CRM do médico -->

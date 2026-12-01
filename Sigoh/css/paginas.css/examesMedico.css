@@ -670,6 +670,8 @@ select.status-badge option { background: #ffffff; color: #0f172a; }
 .status-badge.agendado { background: #e0f2fe; color: #0369a1; }
 .status-badge.cancelado { background: #fee2e2; color: #b91c1c; }
 
+.dado-ilustrativo { margin-top: 8px; color: var(--text-sub); font-size: 12px; font-style: italic; }
+
 .aviso-edicao {
   margin-bottom: 20px; padding: 14px 18px; border-radius: 12px; font-weight: 600;
   background: rgba(56, 189, 248, 0.14); border: 1px solid var(--accent); color: var(--text-main);

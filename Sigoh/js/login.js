@@ -5,8 +5,17 @@
 
 
 // [PERGUNTA: ONDE O SISTEMA IDENTIFICA OS PERFIS?]
-// Localiza os botões Médico, Enfermeiro e Paciente.
+// Localiza os botões Médico, Administrador e Paciente.
 const botoesPerfil = document.querySelectorAll('.btn-profile');
+
+// Localiza os outros elementos usados nesta tela.
+const formLogin = document.querySelector('.auth-form');
+const seletor = document.querySelector('.profile-selector');
+const labelEmail = document.getElementById('label-email');
+const inputEmail = document.getElementById('email');
+
+// Perfil que já começa selecionado na tela.
+let perfilSelecionado = 'medico';
 
 
 // [PERGUNTA: ONDE ESTÃO CONFIGURADOS OS PLACEHOLDERS?]
@@ -16,9 +25,9 @@ const perfis = {
         label: 'E-mail Corporativo',
         placeholder: 'medico@hospital.com.br'
     },
-    enfermeiro: {
+    administrador: {
         label: 'E-mail Corporativo',
-        placeholder: 'enfermeiro@hospital.com.br'
+        placeholder: 'administrador@hospital.com.br'
     },
     paciente: {
         label: 'E-mail do Paciente',
@@ -77,7 +86,7 @@ formLogin.addEventListener('submit', (event) => {
     // Salva o e-mail da sessão.
     sessionStorage.setItem('usuarioLogado', email);
 
-    // Salva se o usuário selecionou médico, enfermeiro ou paciente.
+    // Salva se o usuário selecionou médico, administrador ou paciente.
     sessionStorage.setItem('perfilUsuario', perfilSelecionado);
 
     // [PERGUNTA: PARA ONDE O USUÁRIO É ENCAMINHADO?]
