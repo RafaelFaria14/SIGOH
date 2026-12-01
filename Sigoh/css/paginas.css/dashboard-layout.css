@@ -175,3 +175,10 @@ html body.dark-mode .page-wrapper {
   background-image: none !important;
 }
 /* === FIX_WATERMARK_DARK_END === */
+
+/* PERFIL NO TOPO: posição nas telas de Pacientes, Médicos, Exames e Acesso médico */
+.pacientes-header, .medicos-header { flex-wrap: wrap; }
+.consultas-medico > .topbar__profile { width: fit-content; margin: 0 0 20px auto; }
+@media (min-width: 769px) {
+  .pacientes-header > button, .medicos-header > button, .exames-header__acoes { margin-left: auto; }
+}

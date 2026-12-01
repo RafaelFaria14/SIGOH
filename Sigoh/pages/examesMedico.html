@@ -13,6 +13,8 @@
 
     <script src="../js/sidebar.js" defer></script>
     <script src="../js/tema.js" defer></script>
+    <link rel="stylesheet" href="../css/paginas.css/exames-detalhes.css">
+    <script src="../js/exames-detalhes.js" defer></script>
     <script src="../js/examesMedico.js" defer></script>
     <script>if (localStorage.getItem("sigo_theme") === "light") { document.documentElement.classList.add("light-mode"); }</script>
 </head>
@@ -89,6 +91,9 @@
                     <span class="status-consulta">Em Atendimento</span>
 
                 </section>
+
+                <!-- AVISO DE EDIÇÃO -->
+                <p id="avisoEdicao" class="aviso-edicao" hidden></p>
 
                 <div class="medico-grid">
 
@@ -207,6 +212,15 @@
                                 </div>
 
                                 <div class="medico-campo campo-largo">
+                                    <label for="dor">DOR</label>
+
+                                    <input
+                                        id="dor"
+                                        placeholder="Ex: 6/10 no joelho direito ao caminhar"
+                                    >
+                                </div>
+
+                                <div class="medico-campo campo-largo">
                                     <label>INSPEÇÃO / PALPAÇÃO</label>
 
                                     <textarea
@@ -299,6 +313,15 @@
                                 ></textarea>
                             </div>
 
+                            <div class="medico-campo campo-largo">
+                                <label for="resultado">RESULTADO DO EXAME</label>
+
+                                <textarea
+                                    id="resultado"
+                                    placeholder="Pode ser preenchido depois, em Editar. Ex: Hemograma: hemoglobina 14 g/dL..."
+                                ></textarea>
+                            </div>
+
                             <div class="medico-contador">
                                 <strong>Exames selecionados</strong>
                                 <span id="contadorExames">0</span>
@@ -344,6 +367,7 @@
                                             <th>Exames</th>
                                             <th>Data</th>
                                             <th>Status</th>
+                                            <th>Ações</th>
                                         </tr>
                                     </thead>
 
@@ -409,6 +433,32 @@
             </main>
 
         </div>
+    </div>
+
+    <!-- MODAL VER EXAME -->
+    <div id="modalVerExame" class="modal-exame" hidden>
+
+        <div class="modal-exame__conteudo">
+
+            <div class="modal-exame__header">
+
+                <h2>Detalhes do exame</h2>
+
+                <button
+                    type="button"
+                    id="btnFecharVerExame"
+                    aria-label="Fechar">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div id="conteudoVerExame"></div>
+
+        </div>
+
     </div>
 
 </body>

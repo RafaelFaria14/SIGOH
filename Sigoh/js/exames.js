@@ -1,4 +1,3 @@
-
 /* =========================================
    SIGOH - PÁGINA DE EXAMES DO PACIENTE
 ========================================= */
@@ -416,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         type="button"
                         class="btn-detalhes-exame"
                         data-solicitacao-index="${index}">
-                        Detalhes
+                        Ver exame
                     </button>
                 </td>
 
@@ -510,6 +509,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Nenhuma observação registrada."
                 )}
             </p>
+
+            ${montarDetalhesExame(solicitacao)}
 
         `;
 

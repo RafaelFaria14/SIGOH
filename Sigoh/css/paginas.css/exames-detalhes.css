@@ -1,0 +1,78 @@
+/* =========================================
+   SIGOH - DETALHES DO EXAME
+   (paciente e médico)
+========================================= */
+
+.exame-detalhe {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-card);
+}
+
+.exame-detalhe h3 {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+.exame-detalhe p,
+.exame-detalhe strong {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.exame-detalhe__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.exame-detalhe__grid div {
+    padding: 10px 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+}
+
+.exame-detalhe__grid span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-sub);
+    font-size: 0.75rem;
+}
+
+/* Botão que abre a foto */
+.exame-foto summary {
+    padding: 12px 14px;
+    color: var(--accent);
+    background: var(--input-bg);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.exame-foto summary:hover {
+    border-color: var(--accent);
+}
+
+.exame-detalhe figure {
+    margin: 14px 0 0;
+}
+
+.exame-detalhe img {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    background: #000000;
+    border-radius: 12px;
+}
+
+.exame-detalhe figcaption {
+    margin-top: 6px;
+    color: var(--text-sub);
+    font-size: 0.8rem;
+    text-align: center;
+}
