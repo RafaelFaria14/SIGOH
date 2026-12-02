@@ -1,19 +1,14 @@
-
-
-
-
 document.addEventListener("DOMContentLoaded", () => {
-    // MESMA CHAVE UTILIZADA PELO MÓDULO DO PACIENTE
     const CHAVE = "sigoh_consultas_paciente";
 
     let medicoAtual = null;
     let consultas = carregarConsultas();
+    let filtroAtual = "todas";
+    let consultaStatusAtual = null;
+    let statusSelecionadoModal = null;
+    let callbackConfirmacao = null;
 
     const $ = id => document.getElementById(id);
-
-    // =====================================
-    // ARMAZENAMENTO
-    // =====================================
 
     function carregarConsultas() {
         try {
@@ -25,68 +20,77 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function salvar() {
-        localStorage.setItem(CHAVE, JSON.stringify(consultas));
-    }
-
-    function atualizarDados() {
-        consultas = carregarConsultas();
-    }
-
-    // =====================================
-    // FUNÇÕES AUXILIARES
-    // =====================================
+    function salvar() { localStorage.setItem(CHAVE, JSON.stringify(consultas)); }
+    function atualizarDados() { consultas = carregarConsultas(); }
 
     function escaparHTML(valor) {
         return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
         })[caractere]);
     }
 
-    // Busca no cadastro (pacientes.html) o paciente vinculado à consulta
-    function pacienteCadastrado(consulta) {
-        if (!consulta.pacienteId) return null;
-
-        try {
-            const pacientes =
-                JSON.parse(localStorage.getItem("sigoh_pacientes")) || [];
-
-            return pacientes.find(p => p.id === consulta.pacienteId);
-        } catch (erro) {
-            console.error("Erro ao carregar pacientes:", erro);
-            return null;
-        }
+    function mostrarToast(mensagem, tipo = "sucesso") {
+        const container = $("toast-container");
+        if (!container) return;
+        const icones = { sucesso: "✓", aviso: "!", erro: "✕" };
+        const toast = document.createElement("div");
+        toast.className = `toast toast--${tipo}`;
+        toast.innerHTML = `<span class="toast__icone">${icones[tipo] || "✓"}</span><span>${escaparHTML(mensagem)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.classList.add("saindo");
+            setTimeout(() => toast.remove(), 260);
+        }, 3200);
     }
 
-    // Se o paciente foi excluído do cadastro, usa o nome salvo na consulta
+    function abrirConfirmacao({ badge = "Confirmação", titulo, mensagem, detalhesHTML = "", textoBotao = "Confirmar", perigo = false, aoConfirmar }) {
+        const badgeEl = $("confirm-badge");
+        badgeEl.textContent = badge;
+        badgeEl.classList.toggle("modal-badge--perigo", perigo);
+        $("confirm-titulo").textContent = titulo;
+        $("confirm-mensagem").textContent = mensagem;
+        const detalhesEl = $("confirm-detalhes");
+        if (detalhesHTML) { detalhesEl.innerHTML = detalhesHTML; detalhesEl.hidden = false; }
+        else { detalhesEl.innerHTML = ""; detalhesEl.hidden = true; }
+        const btnConfirmar = $("btn-confirmar-acao");
+        btnConfirmar.textContent = textoBotao;
+        btnConfirmar.className = perigo ? "btn btn-perigo" : "btn btn-azul";
+        callbackConfirmacao = aoConfirmar;
+        abrirModal("modal-confirmacao");
+    }
+
+    $("btn-confirmar-acao").addEventListener("click", () => {
+        const acao = callbackConfirmacao;
+        callbackConfirmacao = null;
+        fecharModal("modal-confirmacao");
+        if (typeof acao === "function") acao();
+    });
+
+    function pacienteCadastrado(consulta) {
+        if (!consulta.pacienteId) return null;
+        try {
+            const pacientes = JSON.parse(localStorage.getItem("sigoh_pacientes")) || [];
+            return pacientes.find(p => p.id === consulta.pacienteId);
+        } catch (erro) { return null; }
+    }
+
     function pacienteNome(consulta) {
-        return pacienteCadastrado(consulta)?.nome ||
-            consulta.paciente || "Paciente demonstrativo";
+        return pacienteCadastrado(consulta)?.nome || consulta.paciente || "Paciente demonstrativo";
     }
 
     function formatarData(data) {
         if (!data) return "Não informada";
-
         const [ano, mes, dia] = data.split("-");
         return `${dia}/${mes}/${ano}`;
     }
 
     function statusClasse(status) {
         const classes = {
-            "Pendente": "status-agendada",
-            "Agendada": "status-agendada",
-            "Confirmada": "status-confirmada",
-            "Em atendimento": "status-andamento",
-            "Realizada": "status-concluida",
-            "Concluída": "status-concluida",
-            "Cancelada": "status-cancelada",
-            "Cancelamento solicitado": "status-cancelada"
+            "Pendente": "status-agendada", "Agendada": "status-agendada",
+            "Confirmada": "status-confirmada", "Em atendimento": "status-andamento",
+            "Realizada": "status-concluida", "Concluída": "status-concluida",
+            "Cancelada": "status-cancelada", "Cancelamento solicitado": "status-cancelada"
         };
-
         return classes[status] || "status-agendada";
     }
 
@@ -94,280 +98,232 @@ document.addEventListener("DOMContentLoaded", () => {
         return consultas.find(c => String(c.codigo) === String(codigo));
     }
 
-    // =====================================
-    // ACESSO DO MÉDICO
-    // =====================================
-
+    // ACESSO MÉDICO
     $("form-acesso").addEventListener("submit", evento => {
         evento.preventDefault();
-
         const crm = $("crm-medico").value.trim();
         const uf = $("uf-medico").value;
-
-        if (!crm || !uf) {
-            alert("Informe o CRM e a UF.");
-            return;
-        }
-
-        medicoAtual = {
-            crm,
-            uf,
-            crmCompleto: `${crm}-${uf}`
-        };
-
+        if (!crm || !uf) { mostrarToast("Informe o CRM e a UF para continuar.", "aviso"); return; }
+        medicoAtual = { crm, uf, crmCompleto: `${crm}-${uf}` };
         atualizarDados();
-
-        $("identificacao-medico").textContent =
-            `Médico: CRM ${medicoAtual.crmCompleto}`;
-
+        $("identificacao-medico").textContent = `Médico: CRM ${medicoAtual.crmCompleto}`;
+        $("crm-cabecalho").textContent = `CRM ${medicoAtual.crmCompleto}`;
         $("tela-acesso").hidden = true;
         $("tela-agenda").hidden = false;
-
         renderizarConsultas();
+        mostrarToast(`Agenda CRM ${medicoAtual.crmCompleto} carregada.`);
     });
 
     $("btn-sair-medico").addEventListener("click", () => {
         medicoAtual = null;
-
+        filtroAtual = "todas";
+        document.querySelectorAll(".filtro-pill").forEach(b => b.classList.toggle("ativo", b.dataset.filtro === "todas"));
         $("form-acesso").reset();
         $("tela-agenda").hidden = true;
         $("tela-acesso").hidden = false;
     });
 
-    // =====================================
-    // LISTAGEM SEM FILTROS
-    // =====================================
+    // KPIs E FILTROS RÁPIDOS
+    function atualizarKPIs() {
+        $("kpi-total").textContent = consultas.length;
+        $("kpi-confirmadas").textContent = consultas.filter(c => c.status === "Confirmada").length;
+        $("kpi-pendentes").textContent = consultas.filter(c =>
+            ["Pendente", "Agendada", "Cancelamento solicitado", "Cancelada"].includes(c.status)
+        ).length;
+        $("kpi-realizadas").textContent = consultas.filter(c =>
+            ["Realizada", "Concluída"].includes(c.status)
+        ).length;
+    }
 
-    // =====================================
+    $("filtros-status").addEventListener("click", evento => {
+        const botao = evento.target.closest(".filtro-pill");
+        if (!botao) return;
+        document.querySelectorAll(".filtro-pill").forEach(b => b.classList.remove("ativo"));
+        botao.classList.add("ativo");
+        filtroAtual = botao.dataset.filtro;
+        renderizarConsultas();
+    });
+
     // LISTAR CONSULTAS
-    // =====================================
+    function renderizarConsultas() {
+        atualizarDados();
+        if (!medicoAtual) return;
+        atualizarKPIs();
 
-   
-function renderizarConsultas() {
-    atualizarDados();
+        const filtradas = consultas.filter(c => {
+            if (filtroAtual === "todas") return true;
+            if (filtroAtual === "Pendente") return c.status === "Pendente" || c.status === "Agendada";
+            if (filtroAtual === "Realizada") return c.status === "Realizada" || c.status === "Concluída";
+            if (filtroAtual === "Cancelada") return c.status === "Cancelada" || c.status === "Cancelamento solicitado";
+            return c.status === filtroAtual;
+        });
 
-    if (!medicoAtual) return;
+        const lista = [...filtradas].sort((a, b) =>
+            ((a.data || "") + (a.horario || "")).localeCompare((b.data || "") + (b.horario || ""))
+        );
 
-    // A agenda demonstrativa exibe todas as consultas cadastradas.
-    const lista = [...consultas].sort((a, b) =>
-        ((a.data || "") + (a.horario || "")).localeCompare(
-            (b.data || "") + (b.horario || "")
-        )
-    );
+        const tabela = $("lista-consultas");
+        $("mensagem-vazia").hidden = lista.length > 0;
 
-    const tabela = $("lista-consultas");
-    $("mensagem-vazia").hidden = lista.length > 0;
-
-    tabela.innerHTML = lista.map(consulta => `
-        <tr>
-            <td>${escaparHTML(pacienteNome(consulta))}</td>
-            <td>${formatarData(consulta.data)}</td>
-            <td>${escaparHTML(consulta.horario)}</td>
-            <td>${escaparHTML(consulta.especialidade)}</td>
-            <td>
-                <span class="status ${statusClasse(consulta.status)}">
-                    ${escaparHTML(consulta.status || "Pendente")}
-                </span>
-            </td>
-            <td>
-                <div class="acoes">
-                    <button class="btn btn-secundario" data-acao="editar"
-                        data-codigo="${escaparHTML(consulta.codigo)}">Editar</button>
-                    <button class="btn btn-secundario" data-acao="status"
-                        data-codigo="${escaparHTML(consulta.codigo)}">Status</button>
-                    <button class="btn btn-azul" data-acao="atender"
-                        data-codigo="${escaparHTML(consulta.codigo)}">Atender</button>
-                    <button class="btn btn-perigo" data-acao="excluir"
-                        data-codigo="${escaparHTML(consulta.codigo)}">Excluir</button>
-                </div>
-            </td>
-        </tr>
-    `).join("");
-}
-
-    // =====================================
-    // EVENTOS DOS BOTÕES
-    // =====================================
+        tabela.innerHTML = lista.map(consulta => `
+            <tr>
+                <td>${escaparHTML(pacienteNome(consulta))}</td>
+                <td>${formatarData(consulta.data)}</td>
+                <td>${escaparHTML(consulta.horario)}</td>
+                <td>${escaparHTML(consulta.especialidade)}</td>
+                <td><span class="status ${statusClasse(consulta.status)}">${escaparHTML(consulta.status || "Pendente")}</span></td>
+                <td>
+                    <div class="acoes">
+                        <button class="btn btn-secundario" data-acao="editar" data-codigo="${escaparHTML(consulta.codigo)}">Editar</button>
+                        <button class="btn btn-secundario" data-acao="status" data-codigo="${escaparHTML(consulta.codigo)}">Status</button>
+                        <button class="btn btn-azul" data-acao="atender" data-codigo="${escaparHTML(consulta.codigo)}">Atender</button>
+                        <button class="btn btn-perigo" data-acao="excluir" data-codigo="${escaparHTML(consulta.codigo)}">Excluir</button>
+                    </div>
+                </td>
+            </tr>
+        `).join("");
+    }
 
     $("lista-consultas").addEventListener("click", evento => {
         const botao = evento.target.closest("button[data-acao]");
-
         if (!botao) return;
-
         atualizarDados();
-
         const consulta = localizarConsulta(botao.dataset.codigo);
-
-      if (!consulta) {
-    alert("Consulta não encontrada.");
-    renderizarConsultas();
-    return;
-}
-
+        if (!consulta) { mostrarToast("Consulta não encontrada.", "erro"); renderizarConsultas(); return; }
         const acao = botao.dataset.acao;
-
         if (acao === "editar") abrirEdicao(consulta);
-        if (acao === "status") alterarStatus(consulta);
+        if (acao === "status") abrirModalStatus(consulta);
         if (acao === "atender") abrirAtendimento(consulta);
-        if (acao === "excluir") excluirConsulta(consulta);
+        if (acao === "excluir") solicitarExclusao(consulta);
     });
 
-    // =====================================
     // EDITAR CONSULTA
-    // =====================================
-
     function abrirEdicao(consulta) {
         $("editar-id").value = consulta.codigo;
         $("editar-paciente").value = pacienteNome(consulta);
-        // O nome de paciente cadastrado só é alterado na tela Pacientes
         $("editar-paciente").readOnly = Boolean(pacienteCadastrado(consulta));
         $("editar-data").value = consulta.data;
         $("editar-horario").value = consulta.horario;
         $("editar-especialidade").value = consulta.especialidade;
         $("editar-status").value = consulta.status;
         $("editar-observacao").value = consulta.observacao || "";
-
         abrirModal("modal-editar");
     }
 
     $("form-editar").addEventListener("submit", evento => {
         evento.preventDefault();
-
         atualizarDados();
-
         const consulta = localizarConsulta($("editar-id").value);
-
-        if (!consulta) {
-            alert("Consulta não encontrada.");
-            return;
-        }
-
+        if (!consulta) { mostrarToast("Consulta não encontrada.", "erro"); return; }
         consulta.paciente = $("editar-paciente").value.trim();
         consulta.data = $("editar-data").value;
         consulta.horario = $("editar-horario").value;
         consulta.especialidade = $("editar-especialidade").value.trim();
         consulta.status = $("editar-status").value;
         consulta.observacao = $("editar-observacao").value.trim();
-
         salvar();
         fecharModal("modal-editar");
         renderizarConsultas();
-
-        alert("Consulta atualizada com sucesso!");
+        mostrarToast("Alterações salvas com sucesso!");
     });
 
-    // =====================================
-    // ALTERAR STATUS
-    // =====================================
-
-    function alterarStatus(consulta) {
-        const opcoes = [
-            "Pendente",
-            "Confirmada",
-            "Em atendimento",
-            "Realizada",
-            "Cancelada",
-            "Cancelamento solicitado"
-        ];
-
-        const novoStatus = prompt(
-            `Status atual: ${consulta.status}\n\n` +
-            `Digite o novo status:\n${opcoes.join("\n")}`
-        );
-
-        if (novoStatus === null) return;
-
-        const escolhido = opcoes.find(
-            status => status.toLowerCase() === novoStatus.trim().toLowerCase()
-        );
-
-        if (!escolhido) {
-            alert("Status inválido.");
-            return;
-        }
-
-        consulta.status = escolhido;
-
-        salvar();
-        renderizarConsultas();
-
-        alert("Status alterado com sucesso!");
+    // ALTERAR STATUS (MODAL CLICÁVEL)
+    function abrirModalStatus(consulta) {
+        consultaStatusAtual = consulta.codigo;
+        statusSelecionadoModal = consulta.status || "Pendente";
+        $("status-subtitulo").textContent = `${consulta.codigo} • ${pacienteNome(consulta)} • ${formatarData(consulta.data)} às ${consulta.horario}`;
+        document.querySelectorAll(".status-opcao").forEach(btn => {
+            btn.classList.toggle("selecionado", btn.dataset.statusValor === statusSelecionadoModal);
+        });
+        abrirModal("modal-status");
     }
 
-    // =====================================
+    $("status-opcoes-grid").addEventListener("click", evento => {
+        const card = evento.target.closest(".status-opcao");
+        if (!card) return;
+        statusSelecionadoModal = card.dataset.statusValor;
+        document.querySelectorAll(".status-opcao").forEach(btn => btn.classList.toggle("selecionado", btn === card));
+    });
+
+    $("btn-confirmar-status").addEventListener("click", () => {
+        atualizarDados();
+        const consulta = localizarConsulta(consultaStatusAtual);
+        if (!consulta || !statusSelecionadoModal) return;
+        consulta.status = statusSelecionadoModal;
+        salvar();
+        fecharModal("modal-status");
+        renderizarConsultas();
+        mostrarToast(`Status alterado para "${statusSelecionadoModal}".`);
+    });
+
     // EXCLUIR CONSULTA
-    // =====================================
-
-    function excluirConsulta(consulta) {
-        const confirmar = confirm(
-            `Deseja excluir a consulta ${consulta.codigo}?\n\n` +
-            `Paciente: ${pacienteNome(consulta)}\n` +
-            `Médico: ${consulta.medico}`
-        );
-
-        if (!confirmar) return;
-
-        consultas = consultas.filter(
-            c => c.codigo !== consulta.codigo
-        );
-
-        salvar();
-        renderizarConsultas();
-
-        alert("Consulta excluída com sucesso!");
+    function solicitarExclusao(consulta) {
+        abrirConfirmacao({
+            badge: "Exclusão",
+            titulo: `Excluir consulta ${consulta.codigo}?`,
+            mensagem: "Esta ação remove a consulta permanentemente da agenda e do histórico.",
+            detalhesHTML: `
+                <div><span>Paciente:</span> <strong>${escaparHTML(pacienteNome(consulta))}</strong></div>
+                <div><span>Médico:</span> <strong>${escaparHTML(consulta.medico || "Não informado")}</strong></div>
+                <div><span>Data e horário:</span> <strong>${formatarData(consulta.data)} às ${escaparHTML(consulta.horario)}</strong></div>
+            `,
+            textoBotao: "Sim, excluir",
+            perigo: true,
+            aoConfirmar: () => {
+                atualizarDados();
+                consultas = consultas.filter(c => c.codigo !== consulta.codigo);
+                salvar();
+                renderizarConsultas();
+                mostrarToast(`Consulta ${consulta.codigo} excluída com sucesso.`);
+            }
+        });
     }
 
-    // =====================================
     // ATENDIMENTO MÉDICO
-    // =====================================
-
-    function abrirAtendimento(consulta) {
-        if (consulta.status === "Cancelada" ||
-            consulta.status === "Cancelamento solicitado") {
-            alert("Não é possível atender uma consulta cancelada ou com cancelamento solicitado.");
-            return;
-        }
-
-        if (consulta.status === "Realizada") {
-            const continuar = confirm(
-                "Esta consulta já foi realizada. Deseja abrir o registro?"
-            );
-
-            if (!continuar) return;
-        } else {
-            consulta.status = "Em atendimento";
-            salvar();
-        }
-
+    function carregarFormularioAtendimento(consulta) {
         $("atendimento-id").value = consulta.codigo;
-
-        $("atendimento-paciente").textContent =
-            `Paciente: ${pacienteNome(consulta)}`;
-
+        $("atendimento-paciente").textContent = `${consulta.codigo} • Paciente: ${pacienteNome(consulta)}`;
         const registro = consulta.atendimento || {};
-
         $("anamnese").value = registro.anamnese || "";
         $("exame-fisico").value = registro.exameFisico || "";
         $("diagnostico").value = registro.diagnostico || "";
         $("prescricao").value = registro.prescricao || "";
         $("conduta").value = registro.conduta || "";
-
+        $("marcar-realizada").checked = true;
         renderizarConsultas();
         abrirModal("modal-atendimento");
     }
 
-    $("form-atendimento").addEventListener("submit", evento => {
-        evento.preventDefault();
-
-        atualizarDados();
-
-        const consulta = localizarConsulta($("atendimento-id").value);
-
-        if (!consulta) {
-            alert("Consulta não encontrada.");
+    function abrirAtendimento(consulta) {
+        if (consulta.status === "Cancelada" || consulta.status === "Cancelamento solicitado") {
+            mostrarToast("Não é possível atender uma consulta cancelada ou com cancelamento solicitado.", "aviso");
             return;
         }
+        if (consulta.status === "Realizada") {
+            abrirConfirmacao({
+                badge: "Registro Clínico",
+                titulo: "Consulta já realizada",
+                mensagem: "Esta consulta já foi marcada como realizada. Deseja abrir o registro do atendimento?",
+                detalhesHTML: `
+                    <div><span>Paciente:</span> <strong>${escaparHTML(pacienteNome(consulta))}</strong></div>
+                    <div><span>Data:</span> <strong>${formatarData(consulta.data)} às ${escaparHTML(consulta.horario)}</strong></div>
+                `,
+                textoBotao: "Abrir registro",
+                perigo: false,
+                aoConfirmar: () => carregarFormularioAtendimento(consulta)
+            });
+            return;
+        }
+        consulta.status = "Em atendimento";
+        salvar();
+        carregarFormularioAtendimento(consulta);
+    }
 
+    $("form-atendimento").addEventListener("submit", evento => {
+        evento.preventDefault();
+        atualizarDados();
+        const consulta = localizarConsulta($("atendimento-id").value);
+        if (!consulta) { mostrarToast("Consulta não encontrada.", "erro"); return; }
         consulta.atendimento = {
             anamnese: $("anamnese").value.trim(),
             exameFisico: $("exame-fisico").value.trim(),
@@ -376,43 +332,17 @@ function renderizarConsultas() {
             conduta: $("conduta").value.trim(),
             dataRegistro: new Date().toISOString()
         };
-
-        const finalizar = confirm(
-            "Registro salvo. Deseja marcar a consulta como Realizada?"
-        );
-
-        consulta.status = finalizar ? "Realizada" : "Em atendimento";
-
+        consulta.status = $("marcar-realizada").checked ? "Realizada" : "Em atendimento";
         salvar();
         fecharModal("modal-atendimento");
         renderizarConsultas();
-
-        alert("Atendimento salvo com sucesso!");
+        mostrarToast("Atendimento salvo com sucesso!");
     });
 
-    // =====================================
-    // MODAIS
-    // =====================================
+    function abrirModal(id) { $(id).classList.add("ativo"); }
+    function fecharModal(id) { $(id).classList.remove("ativo"); }
 
-    function abrirModal(id) {
-        $(id).classList.add("ativo");
-    }
-
-    function fecharModal(id) {
-        $(id).classList.remove("ativo");
-    }
-
-    document.querySelectorAll("[data-fechar]").forEach(botao => {
-        botao.addEventListener("click", () => {
-            fecharModal(botao.dataset.fechar);
-        });
-    });
-
-    document.querySelectorAll(".modal").forEach(modal => {
-        modal.addEventListener("click", evento => {
-            if (evento.target === modal) {
-                modal.classList.remove("ativo");
-            }
-        });
-    });
+    document.querySelectorAll("[data-fechar]").forEach(b => b.addEventListener("click", () => fecharModal(b.dataset.fechar)));
+    document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("ativo"); }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal.ativo").forEach(m => m.classList.remove("ativo")); });
 });
