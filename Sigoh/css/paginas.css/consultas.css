@@ -1,7 +1,8 @@
 
-/* =========================================
-   SIGOH - PÁGINA DE CONSULTAS
-========================================= */
+/* SIGOH PÁGINA DE CONSULTAS */
+
+/* Efeitos de mouse, cores dos status e responsividade:
+   no final do arquivo, na seção EFEITOS PERGUNTAS. */
 
 .consultas-page {
     background: var(--color-background);
@@ -64,8 +65,6 @@
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-
-    transition: 0.2s ease;
 }
 
 .consultas__botao-principal {
@@ -74,20 +73,10 @@
     color: #FFFFFF;
 }
 
-.consultas__botao-principal:hover {
-    background: var(--color-primary-dark);
-    border-color: var(--color-primary-dark);
-}
-
 .consultas__botao-medico {
     border: 1px solid var(--color-border);
     background: var(--color-surface);
     color: var(--color-text);
-}
-
-.consultas__botao-medico:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
 }
 
 /* INDICADORES */
@@ -169,11 +158,6 @@
 
 /* FORMULÁRIO */
 
-.consulta-formulario[hidden],
-.consulta-modal[hidden] {
-    display: none !important;
-}
-
 .consulta-formulario {
     border-top: 4px solid var(--color-primary);
 }
@@ -228,17 +212,6 @@
     box-sizing: border-box;
 }
 
-.consulta-campo input:focus,
-.consulta-campo select:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
-}
-
-.consulta-campo select:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
 .consulta-formulario__aviso {
     display: flex;
     gap: 10px;
@@ -271,10 +244,6 @@
     border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-}
-
-.consulta-botao-secundario:hover {
-    border-color: var(--color-primary);
 }
 
 /* CARTÕES DAS CONSULTAS */
@@ -356,16 +325,6 @@
     cursor: pointer;
 }
 
-.consulta-card__acoes button:hover,
-.consultas__tabela button:hover {
-    background: var(--color-primary);
-    color: #FFFFFF;
-}
-
-.consulta-card__acoes .btn-cancelar {
-    color: var(--color-danger);
-}
-
 /* STATUS */
 
 .consulta-status {
@@ -378,32 +337,10 @@
     white-space: nowrap;
 }
 
-.status-confirmada {
-    background: rgb(39 133 106 / 12%);
-    color: var(--color-success);
-}
-
-.status-pendente {
-    background: rgb(185 130 39 / 13%);
-    color: var(--color-warning);
-}
-
-.status-realizada {
-    background: rgb(37 99 235 / 12%);
-    color: var(--color-primary);
-}
-
-.status-cancelada,
-.status-cancelamento {
-    background: rgb(199 80 91 / 12%);
-    color: var(--color-danger);
-}
-
 /* TABELA DE HISTÓRICO */
 
 .consultas__tabela-container {
     width: 100%;
-    overflow-x: auto;
     border: 1px solid var(--color-border);
     border-radius: 9px;
 }
@@ -509,7 +446,177 @@
     font-size: 13px;
 }
 
-/* RESPONSIVIDADE */
+/* PADRÃO VISUAL DO SIGOH */
+.consultas-page {
+  background-color: var(--bg-page) !important; background-image: var(--bg-pattern) !important;
+  background-repeat: repeat !important; background-size: 140px 140px !important; background-attachment: fixed !important;
+  color: var(--text-main) !important;
+}
+.consultas { padding: 0 !important; background: transparent !important; }
+.consultas__indicadores { gap: 24px; border: none !important; box-shadow: none !important; background: transparent !important; }
+.consulta-indicador, .consultas__secao, .consulta-formulario {
+  background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
+  border-radius: 20px !important; box-shadow: var(--shadow-card) !important;
+}
+.consulta-card { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; }
+.consulta-indicador__icone { background: rgba(2, 132, 199, 0.15) !important; color: var(--accent) !important; border-radius: 12px !important; }
+.consultas__botao-principal { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; border-radius: 12px !important; }
+.consultas__botao-medico { background: var(--bg-card) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; border-radius: 12px !important; }
+.consulta-campo input, .consulta-campo select { background: var(--input-bg) !important; color: var(--text-main) !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; }
+.consulta-campo select option { background-color: #0d1f33; color: #f8fafc; }
+html.light-mode .consulta-campo select option, body.light-mode .consulta-campo select option { background-color: #ffffff; color: #0f172a; }
+.consultas__tabela-container { border: none !important; }
+.consultas__tabela th { background: transparent !important; color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; text-transform: uppercase; letter-spacing: 0.5px; }
+.consultas__tabela td { color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; }
+.consulta-card__acoes button, .consultas__tabela button { background: rgba(56, 189, 248, 0.12) !important; border: 1px solid rgba(56, 189, 248, 0.32) !important; color: var(--accent) !important; border-radius: 10px !important; }
+.consulta-modal__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; }
+/* FIM DO PADRÃO VISUAL DO SIGOH */
+
+/*
+   EFEITOS PERGUNTAS
+   Efeitos que o professor pode perguntar, todos juntos.
+   (Saíram dos lugares onde estavam, sem mudar o visual.)
+
+   O !important dá prioridade à regra. Por isso, algumas
+   regras abaixo aparecem duas vezes: a com !important
+   é a que vale na tela.
+*/
+
+
+/* CARD DE CIMA E CARD DA CONSULTA
+   Card de cima = 3 indicadores do topo.
+   Card da consulta = cards de "Próximas consultas".
+   :hover = mouse em cima. Sobe 4px (translateY), a borda
+   fica azul e aparece um brilho (box-shadow).
+   transition = a mudança acontece aos poucos (0.25s). */
+.consulta-indicador, .consulta-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
+.consulta-indicador:hover, .consulta-card:hover {
+  transform: translateY(-4px) !important; border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important;
+}
+
+
+/* BOTÃO SOLICITAR CONSULTA E BOTÃO ACESSO MÉDICO
+   transition = mudança suave nos dois botões. */
+.consultas__botao-principal,
+.consultas__botao-medico {
+    transition: 0.2s ease;
+}
+
+/* BOTÃO SOLICITAR CONSULTA: fica mais escuro, sobe 2px e ganha sombra */
+.consultas__botao-principal:hover {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+.consultas__botao-principal:hover { background: #0369a1 !important; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3); }
+
+/* BOTÃO ACESSO MÉDICO: borda e texto ficam azuis e ele sobe 2px */
+.consultas__botao-medico:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.consultas__botao-medico:hover { border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-2px); }
+
+
+/* BOTÃO VOLTAR (DENTRO DO FORMULÁRIO)
+   A borda fica azul com o mouse. */
+.consulta-botao-secundario:hover {
+    border-color: var(--color-primary);
+}
+
+
+/* BOTÃO DETALHES E BOTÃO SOLICITAR CANCELAMENTO
+   Detalhes: azul-claro → azul forte com texto branco.
+   Cancelamento: tem a classe .btn-cancelar, que deixa o botão
+   vermelho-claro → vermelho forte com texto branco. */
+.consulta-card__acoes button:hover,
+.consultas__tabela button:hover {
+    background: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.consulta-card__acoes .btn-cancelar {
+    color: var(--color-danger);
+}
+.consulta-card__acoes button:hover, .consultas__tabela button:hover { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
+.consulta-card__acoes .btn-cancelar { background: rgba(248, 113, 113, 0.12) !important; border-color: rgba(248, 113, 113, 0.32) !important; color: var(--color-danger) !important; }
+.consulta-card__acoes .btn-cancelar:hover { background: #dc2626 !important; color: #ffffff !important; }
+
+
+/* STATUS (CONFIRMADA, PENDENTE, REALIZADA...)
+   Não muda com o mouse. Cada status tem uma classe com sua cor.
+   O JavaScript escolhe a classe (objeto classesStatus).
+   Confirmada = verde, Pendente = amarelo, Realizada = azul,
+   Cancelada/Cancelamento solicitado = vermelho. */
+.status-confirmada {
+    background: rgb(39 133 106 / 12%);
+    color: var(--color-success);
+}
+
+.status-pendente {
+    background: rgb(185 130 39 / 13%);
+    color: var(--color-warning);
+}
+
+.status-realizada {
+    background: rgb(37 99 235 / 12%);
+    color: var(--color-primary);
+}
+
+.status-cancelada,
+.status-cancelamento {
+    background: rgb(199 80 91 / 12%);
+    color: var(--color-danger);
+}
+.status-confirmada { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.status-pendente { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
+.status-realizada { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
+
+
+/* CAMPOS DO FORMULÁRIO
+   :focus = campo selecionado: aparece um brilho azul em volta.
+   (A borda azul não aparece, porque o padrão do site usa !important.)
+   :disabled = campo bloqueado: mais claro e com cursor de proibido. */
+.consulta-campo input:focus,
+.consulta-campo select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+}
+
+.consulta-campo select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* FORMULÁRIO E JANELA DE DETALHES: APARECER E SUMIR
+   O JavaScript muda o hidden. Com hidden, o elemento some da tela. */
+.consulta-formulario[hidden],
+.consulta-modal[hidden] {
+    display: none !important;
+}
+
+
+/* LINHA DA TABELA (HISTÓRICO)
+   Fundo azul bem claro com o mouse.
+   No rgba, o último número é a transparência (0.05 = quase transparente). */
+.consultas__tabela tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+
+/* EFEITO DE VIDRO
+   blur desfoca o que está atrás, como um vidro fosco. */
+.consulta-indicador, .consultas__secao, .consulta-formulario {
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.consultas__botao-medico { backdrop-filter: blur(14px); }
+
+
+/* RESPONSIVIDADE (CELULAR E TELAS MENORES)
+   @media = regras que só valem até uma certa largura de tela.
+   1fr = uma coluna só. A tabela rola para o lado (overflow-x). */
+.consultas__tabela-container {
+    overflow-x: auto;
+}
 
 @media (max-width: 900px) {
     .consultas {
@@ -561,43 +668,9 @@
     }
 }
 
-/* === SIGOH_PADRAO_START === */
-.consultas-page {
-  background-color: var(--bg-page) !important; background-image: var(--bg-pattern) !important;
-  background-repeat: repeat !important; background-size: 140px 140px !important; background-attachment: fixed !important;
-  color: var(--text-main) !important;
-}
-.consultas { padding: 0 !important; background: transparent !important; }
-.consultas__indicadores { gap: 24px; border: none !important; box-shadow: none !important; background: transparent !important; }
-.consulta-indicador, .consultas__secao, .consulta-formulario {
-  background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
-  border-radius: 20px !important; box-shadow: var(--shadow-card) !important;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-}
-.consulta-indicador, .consulta-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
-.consulta-indicador:hover, .consulta-card:hover {
-  transform: translateY(-4px) !important; border-color: var(--accent) !important;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important;
-}
-.consulta-card { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; }
-.consulta-indicador__icone { background: rgba(2, 132, 199, 0.15) !important; color: var(--accent) !important; border-radius: 12px !important; }
-.consultas__botao-principal { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; border-radius: 12px !important; }
-.consultas__botao-principal:hover { background: #0369a1 !important; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3); }
-.consultas__botao-medico { background: var(--bg-card) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; border-radius: 12px !important; backdrop-filter: blur(14px); }
-.consultas__botao-medico:hover { border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-2px); }
-.consulta-campo input, .consulta-campo select { background: var(--input-bg) !important; color: var(--text-main) !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; }
-.consulta-campo select option { background-color: #0d1f33; color: #f8fafc; }
-html.light-mode .consulta-campo select option, body.light-mode .consulta-campo select option { background-color: #ffffff; color: #0f172a; }
-.consultas__tabela-container { border: none !important; }
-.consultas__tabela th { background: transparent !important; color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; text-transform: uppercase; letter-spacing: 0.5px; }
-.consultas__tabela td { color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; }
-.consultas__tabela tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
-.consulta-card__acoes button, .consultas__tabela button { background: rgba(56, 189, 248, 0.12) !important; border: 1px solid rgba(56, 189, 248, 0.32) !important; color: var(--accent) !important; border-radius: 10px !important; }
-.consulta-card__acoes button:hover, .consultas__tabela button:hover { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
-.consulta-card__acoes .btn-cancelar { background: rgba(248, 113, 113, 0.12) !important; border-color: rgba(248, 113, 113, 0.32) !important; color: var(--color-danger) !important; }
-.consulta-card__acoes .btn-cancelar:hover { background: #dc2626 !important; color: #ffffff !important; }
-.status-confirmada { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
-.status-pendente { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
-.status-realizada { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
-.consulta-modal__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; }
-/* === SIGOH_PADRAO_END === */
+
+/* MENU LATERAL E MODO CLARO/ESCURO
+   Ficam em dashboard-layout.css, porque valem para todas as telas:
+   - Modo claro/escuro: variáveis de cor no começo do arquivo
+     (:root e html.light-mode). O tema.js troca a classe light-mode.
+   - Menu lateral: .sidebar tem 72px e, com :hover, fica com 250px. */

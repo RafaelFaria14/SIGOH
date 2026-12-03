@@ -37,7 +37,8 @@
         <!-- CONTEÚDO -->
         <div class="app-layout__content">
 
-            <!-- CABEÇALHO -->
+            <!-- TOPO
+                 Título da página e perfil do paciente -->
             <header class="topbar">
 
                 <div class="topbar__heading">
@@ -59,7 +60,8 @@
 
             <main class="consultas">
 
-                <!-- CABEÇALHO DA PÁGINA -->
+                <!-- 1. ABRIR O FORMULÁRIO
+                     Botão Solicitar consulta e link para o acesso médico -->
                 <section class="consultas__cabecalho">
 
                     <div>
@@ -84,7 +86,8 @@
                 </section>
 
 
-                <!-- INDICADORES -->
+                <!-- 9. INDICADORES
+                     Os três cartões de cima, com números calculados no JavaScript -->
                 <section class="consultas__indicadores">
 
                     <article class="consulta-indicador">
@@ -114,7 +117,8 @@
                 </section>
 
 
-                <!-- FORMULÁRIO DE NOVA CONSULTA -->
+                <!-- FORMULÁRIO DE NOVA CONSULTA
+                     Começa escondido com hidden e aparece no passo 1 -->
                 <section class="consulta-formulario" id="formularioConsulta" hidden>
 
                     <div class="consulta-formulario__cabecalho">
@@ -135,6 +139,8 @@
 
                         <div class="consulta-formulario__grid">
 
+                            <!-- 2. PACIENTE
+                                 Lista preenchida pelo JavaScript com os pacientes ativos -->
                             <div class="consulta-campo">
                                 <label for="pacienteConsulta">Paciente</label>
 
@@ -144,6 +150,7 @@
                             </div>
 
 
+                            <!-- 3. ESPECIALIDADE -->
                             <div class="consulta-campo">
                                 <label for="especialidade">Especialidade</label>
 
@@ -156,6 +163,8 @@
                             </div>
 
 
+                            <!-- 4. MÉDICO
+                                 Começa bloqueado com disabled até escolher a especialidade -->
                             <div class="consulta-campo">
                                 <label for="medico">Médico</label>
 
@@ -165,6 +174,7 @@
                             </div>
 
 
+                            <!-- 5. DATA -->
                             <div class="consulta-campo">
                                 <label for="dataConsulta">Data desejada</label>
 
@@ -174,6 +184,8 @@
                             </div>
 
 
+                            <!-- 5. HORÁRIO
+                                 Só aparecem os horários livres -->
                             <div class="consulta-campo">
                                 <label for="horario">Horário disponível</label>
 
@@ -190,6 +202,8 @@
                             da disponibilidade cadastrada no sistema.
                         </div>
 
+                        <!-- 6. SALVAR A CONSULTA
+                             O botão Confirmar solicitação envia o formulário -->
                         <div class="consulta-formulario__acoes">
                             <button type="button"
                                     class="consulta-botao-secundario"
@@ -208,7 +222,8 @@
                 </section>
 
 
-                <!-- PRÓXIMAS CONSULTAS -->
+                <!-- 7. CARD APÓS SALVAMENTO DA CONSULTA
+                     Cards criados pelo JavaScript com os botões Detalhes e Solicitar cancelamento -->
                 <section class="consultas__secao">
 
                     <div class="consultas__secao-cabecalho">
@@ -231,7 +246,8 @@
                 </section>
 
 
-                <!-- HISTÓRICO -->
+                <!-- 10. HISTÓRICO
+                     Tabela preenchida pelo JavaScript -->
                 <section class="consultas__secao">
 
                     <div class="consultas__secao-cabecalho">
@@ -280,7 +296,8 @@
     </div>
 
 
-    <!-- MODAL DE DETALHES -->
+    <!-- 8. JANELA DE DETALHES
+         Começa escondida com hidden e aparece no botão Detalhes -->
     <div class="consulta-modal" id="modalDetalhes" hidden>
 
         <div class="consulta-modal__conteudo">

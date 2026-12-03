@@ -1,7 +1,8 @@
 
-/* =========================================
-   PÁGINA DE EXAMES - SIGOH
-========================================= */
+/* PÁGINA DE EXAMES SIGOH */
+
+/* Efeitos de mouse, cores dos status e responsividade:
+   no final do arquivo, na seção EFEITOS PERGUNTAS. */
 
 .exames-page {
     min-height: 100vh;
@@ -13,9 +14,7 @@
     gap: 28px;
 }
 
-/* =========================================
-   CABEÇALHO
-========================================= */
+/* CABEÇALHO */
 
 .exames-header {
     display: flex;
@@ -72,18 +71,9 @@
     text-decoration: none;
 
     font-weight: 600;
-
-    transition: 0.25s;
 }
 
-.exames__botao-medico:hover {
-    background: var(--sidebar-active, #1565c0);
-    transform: translateY(-2px);
-}
-
-/* =========================================
-   INDICADORES
-========================================= */
+/* INDICADORES */
 
 .exames-indicadores {
     display: grid;
@@ -103,12 +93,6 @@
     border-radius: 16px;
 
     box-shadow: var(--shadow-card, 0 5px 15px rgba(0,0,0,0.04));
-
-    transition: 0.25s;
-}
-
-.indicador-exame:hover {
-    transform: translateY(-3px);
 }
 
 .indicador-exame span {
@@ -121,9 +105,7 @@
     font-size: 1.8rem;
 }
 
-/* =========================================
-   SEÇÕES
-========================================= */
+/* SEÇÕES */
 
 .exames-secao {
     display: flex;
@@ -159,9 +141,7 @@
     font-size: 0.9rem;
 }
 
-/* =========================================
-   PESQUISA
-========================================= */
+/* PESQUISA */
 
 .exames-pesquisa input {
     width: 100%;
@@ -176,17 +156,9 @@
     border-radius: 10px;
 
     outline: none;
-    transition: 0.2s;
 }
 
-.exames-pesquisa input:focus {
-    border-color: var(--primary-accent, #0284c7);
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
-}
-
-/* =========================================
-   CATÁLOGO
-========================================= */
+/* CATÁLOGO */
 
 .exames-catalogo {
     display: grid;
@@ -204,13 +176,6 @@
     background: var(--bg-dashboard, #f0f4f8);
     border: 1px solid var(--border-card, #e2e8f0);
     border-radius: 14px;
-
-    transition: 0.25s;
-}
-
-.exame-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--primary-accent, #0284c7);
 }
 
 .exame-card__icone {
@@ -255,22 +220,12 @@
 
     cursor: pointer;
     font-weight: 600;
-
-    transition: 0.2s;
 }
 
-.exame-card__botao:hover {
-    background: var(--primary-accent, #0284c7);
-    color: #ffffff;
-}
-
-/* =========================================
-   TABELA
-========================================= */
+/* TABELA */
 
 .tabela-exames-container {
     width: 100%;
-    overflow-x: auto;
 }
 
 .tabela-exames {
@@ -300,13 +255,7 @@
     font-size: 0.9rem;
 }
 
-.tabela-exames tbody tr:hover {
-    background: var(--bg-card-hover, #f8fafc);
-}
-
-/* =========================================
-   STATUS
-========================================= */
+/* STATUS */
 
 .status-exame {
     display: inline-flex;
@@ -320,29 +269,7 @@
     font-weight: 700;
 }
 
-.status-exame--pendente {
-    background: #fff7ed;
-    color: #c2410c;
-}
-
-.status-exame--agendado {
-    background: #eff6ff;
-    color: #1d4ed8;
-}
-
-.status-exame--realizado {
-    background: #ecfdf5;
-    color: #047857;
-}
-
-.status-exame--cancelado {
-    background: #fef2f2;
-    color: #b91c1c;
-}
-
-/* =========================================
-   BOTÃO DETALHES
-========================================= */
+/* BOTÃO DETALHES */
 
 .btn-detalhes-exame {
     padding: 7px 12px;
@@ -357,18 +284,7 @@
     font-weight: 600;
 }
 
-.btn-detalhes-exame:hover {
-    color: #ffffff;
-    background: var(--primary-accent, #0284c7);
-}
-
-/* =========================================
-   MODAIS
-========================================= */
-
-.modal-exame[hidden] {
-    display: none !important;
-}
+/* MODAIS */
 
 .modal-exame {
     position: fixed;
@@ -382,7 +298,6 @@
     padding: 20px;
 
     background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(4px);
 }
 
 .modal-exame__conteudo {
@@ -434,10 +349,6 @@
     cursor: pointer;
 }
 
-.modal-exame__header button:hover {
-    background: var(--bg-dashboard, #f0f4f8);
-}
-
 .modal-exame__conteudo p {
     line-height: 1.7;
     color: var(--text-muted, #64748b);
@@ -447,9 +358,7 @@
     color: var(--text-main, #1e293b);
 }
 
-/* =========================================
-   ESTADOS VAZIOS
-========================================= */
+/* ESTADOS VAZIOS */
 
 #catalogoVazio,
 #solicitacoesVazias {
@@ -462,14 +371,7 @@
     border-radius: 10px;
 }
 
-#catalogoVazio[hidden],
-#solicitacoesVazias[hidden] {
-    display: none;
-}
-
-/* =========================================
-   DARK MODE
-========================================= */
+/* DARK MODE */
 
 body.dark-mode .exame-card {
     background: var(--bg-card-hover, #1e293b);
@@ -491,9 +393,202 @@ body.dark-mode .status-exame--cancelado {
     background: rgba(185, 28, 28, 0.18);
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
+/* PADRÃO VISUAL DO SIGOH */
+.exames-page {
+  background-color: var(--bg-page) !important; background-image: var(--bg-pattern) !important;
+  background-repeat: repeat !important; background-size: 140px 140px !important; background-attachment: fixed !important;
+  color: var(--text-main) !important;
+}
+.pagina-exames { background: transparent !important; }
+.exames-subtitulo { color: var(--accent) !important; }
+.exames-header h1 { color: var(--text-main) !important; font-weight: 800; letter-spacing: -0.5px; }
+.exames-header p { color: var(--text-sub) !important; }
+.exames__botao-medico {
+  background: var(--bg-card) !important; color: var(--text-main) !important;
+  border: 1px solid var(--border-card) !important; border-radius: 12px !important;
+  box-shadow: var(--shadow-card);
+}
+.exames-indicadores { gap: 24px; border: none !important; box-shadow: none !important; background: transparent !important; }
+.indicador-exame, .exames-secao {
+  background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
+  border-radius: 20px !important; box-shadow: var(--shadow-card) !important;
+}
+.exame-card { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; }
+.exame-card__icone { background: rgba(2, 132, 199, 0.15) !important; color: var(--accent) !important; }
+.exames-pesquisa input { background: var(--input-bg) !important; color: var(--text-main) !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; }
+.exame-card__botao, .btn-detalhes-exame { background: rgba(56, 189, 248, 0.12) !important; border: 1px solid rgba(56, 189, 248, 0.32) !important; color: var(--accent) !important; border-radius: 10px !important; }
+.tabela-exames th { color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; }
+.tabela-exames td { color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; }
+.modal-exame__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; color: var(--text-main) !important; }
+#catalogoVazio, #solicitacoesVazias { background: var(--input-bg) !important; border: 1px solid var(--border-card); color: var(--text-sub) !important; }
+/* FIM DO PADRÃO VISUAL DO SIGOH */
+
+/*
+   EFEITOS PERGUNTAS
+   Efeitos que o professor pode perguntar, todos juntos.
+   (Saíram dos lugares onde estavam, sem mudar o visual.)
+
+   O !important dá prioridade à regra. Por isso, algumas
+   regras aparecem duas vezes: a com !important é a que vale.
+*/
+
+
+/* CARDS DE CIMA E CARD DO CATÁLOGO
+   Cards de cima = 3 indicadores (total, pendentes, concluídos).
+   Card do catálogo = cada exame (Raio-X, Hemograma...).
+   :hover = mouse em cima. Sobe 4px (translateY), a borda fica
+   azul e aparece um brilho (box-shadow).
+   transition = a mudança acontece aos poucos (0.25s). */
+.indicador-exame {
+    transition: 0.25s;
+}
+
+.indicador-exame:hover {
+    transform: translateY(-3px);
+}
+
+.exame-card {
+    transition: 0.25s;
+}
+
+.exame-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-accent, #0284c7);
+}
+.indicador-exame, .exame-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
+.indicador-exame:hover, .exame-card:hover {
+  transform: translateY(-4px) !important; border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important;
+}
+
+
+/* BOTÃO ACESSO MÉDICO
+   Sobe 2px, e a borda e o texto ficam azuis. */
+.exames__botao-medico {
+    transition: 0.25s;
+}
+
+.exames__botao-medico:hover {
+    background: var(--sidebar-active, #1565c0);
+    transform: translateY(-2px);
+}
+.exames__botao-medico:hover { border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-2px); }
+
+
+/* CAMPO DE PESQUISA
+   :focus = campo selecionado: aparece um brilho azul em volta. */
+.exames-pesquisa input {
+    transition: 0.2s;
+}
+
+.exames-pesquisa input:focus {
+    border-color: var(--primary-accent, #0284c7);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+
+/* BOTÃO VER INFORMAÇÕES E BOTÃO VER EXAME
+   Ver informações = botão do card do catálogo.
+   Ver exame = botão da tabela "Minhas solicitações".
+   Com o mouse: ficam azul forte, com texto branco.
+   A mesma regra com !important cuida dos dois botões. */
+.exame-card__botao {
+    transition: 0.2s;
+}
+
+.exame-card__botao:hover {
+    background: var(--primary-accent, #0284c7);
+    color: #ffffff;
+}
+
+.btn-detalhes-exame:hover {
+    color: #ffffff;
+    background: var(--primary-accent, #0284c7);
+}
+.exame-card__botao:hover, .btn-detalhes-exame:hover { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
+
+
+/* LINHA DA TABELA (MINHAS SOLICITAÇÕES)
+   Fundo azul bem claro com o mouse.
+   No rgba, o último número é a transparência (0.05 = quase transparente). */
+.tabela-exames tbody tr:hover {
+    background: var(--bg-card-hover, #f8fafc);
+}
+.tabela-exames tbody tr:hover { background: rgba(56, 189, 248, 0.05) !important; }
+
+
+/* STATUS (PENDENTE, AGENDADO, CONCLUÍDO, CANCELADO)
+   Não muda com o mouse. Cada status tem uma classe com sua cor.
+   O JavaScript escolhe a classe na função obterStatus.
+   Pendente = amarelo, Agendado = azul, Concluído = verde,
+   Cancelado = vermelho. */
+.status-exame--pendente {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status-exame--agendado {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.status-exame--realizado {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.status-exame--cancelado {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+.status-exame--pendente { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
+.status-exame--agendado { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
+.status-exame--realizado { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.status-exame--cancelado { background: rgba(239, 68, 68, 0.15) !important; color: var(--color-danger) !important; }
+
+
+/* JANELAS (VER INFORMAÇÕES E VER EXAME)
+   hidden = a janela some. O JavaScript muda o hidden.
+   blur = o fundo atrás da janela fica desfocado.
+   Botão X: ganha um fundo com o mouse. */
+.modal-exame[hidden] {
+    display: none !important;
+}
+
+.modal-exame {
+    backdrop-filter: blur(4px);
+}
+
+.modal-exame__header button:hover {
+    background: var(--bg-dashboard, #f0f4f8);
+}
+
+
+/* MENSAGENS DE "NENHUM ENCONTRADO"
+   Somem (hidden) quando há exames para mostrar. */
+#catalogoVazio[hidden],
+#solicitacoesVazias[hidden] {
+    display: none;
+}
+
+
+/* EFEITO DE VIDRO
+   blur desfoca o que está atrás, como um vidro fosco. */
+.exames__botao-medico {
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.indicador-exame, .exames-secao {
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+
+
+/* RESPONSIVIDADE (TELAS MENORES E CELULAR)
+   @media = regras que só valem até uma certa largura de tela.
+   Catálogo: 3 colunas no computador, 2 até 1100px e 1 até 750px.
+   A tabela rola para o lado (overflow-x). */
+.tabela-exames-container {
+    overflow-x: auto;
+}
 
 @media (max-width: 1100px) {
     .exames-catalogo {
@@ -527,45 +622,8 @@ body.dark-mode .status-exame--cancelado {
     }
 }
 
-/* === SIGOH_PADRAO_START === */
-.exames-page {
-  background-color: var(--bg-page) !important; background-image: var(--bg-pattern) !important;
-  background-repeat: repeat !important; background-size: 140px 140px !important; background-attachment: fixed !important;
-  color: var(--text-main) !important;
-}
-.pagina-exames { background: transparent !important; }
-.exames-subtitulo { color: var(--accent) !important; }
-.exames-header h1 { color: var(--text-main) !important; font-weight: 800; letter-spacing: -0.5px; }
-.exames-header p { color: var(--text-sub) !important; }
-.exames__botao-medico {
-  background: var(--bg-card) !important; color: var(--text-main) !important;
-  border: 1px solid var(--border-card) !important; border-radius: 12px !important;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-card);
-}
-.exames__botao-medico:hover { border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-2px); }
-.exames-indicadores { gap: 24px; border: none !important; box-shadow: none !important; background: transparent !important; }
-.indicador-exame, .exames-secao {
-  background: var(--bg-card) !important; border: 1px solid var(--border-card) !important;
-  border-radius: 20px !important; box-shadow: var(--shadow-card) !important;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-}
-.indicador-exame, .exame-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
-.indicador-exame:hover, .exame-card:hover {
-  transform: translateY(-4px) !important; border-color: var(--accent) !important;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important;
-}
-.exame-card { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; }
-.exame-card__icone { background: rgba(2, 132, 199, 0.15) !important; color: var(--accent) !important; }
-.exames-pesquisa input { background: var(--input-bg) !important; color: var(--text-main) !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; }
-.exame-card__botao, .btn-detalhes-exame { background: rgba(56, 189, 248, 0.12) !important; border: 1px solid rgba(56, 189, 248, 0.32) !important; color: var(--accent) !important; border-radius: 10px !important; }
-.exame-card__botao:hover, .btn-detalhes-exame:hover { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
-.tabela-exames th { color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; }
-.tabela-exames td { color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; }
-.tabela-exames tbody tr:hover { background: rgba(56, 189, 248, 0.05) !important; }
-.status-exame--pendente { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
-.status-exame--agendado { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
-.status-exame--realizado { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
-.status-exame--cancelado { background: rgba(239, 68, 68, 0.15) !important; color: var(--color-danger) !important; }
-.modal-exame__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; color: var(--text-main) !important; }
-#catalogoVazio, #solicitacoesVazias { background: var(--input-bg) !important; border: 1px solid var(--border-card); color: var(--text-sub) !important; }
-/* === SIGOH_PADRAO_END === */
+
+/* FOTO DO EXAME, MENU LATERAL E MODO CLARO/ESCURO
+   Ficam em outros arquivos:
+   - Botão "Ver foto do exame": exames-detalhes.css (.exame-foto summary).
+   - Modo claro/escuro e menu lateral: dashboard-layout.css. */

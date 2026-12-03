@@ -1,7 +1,5 @@
 
-/* =====================================
-   CONSULTAS MÉDICAS - SIGOH
-===================================== */
+/* CONSULTAS MÉDICAS SIGOH */
 
 .consultas-medico {
     padding: 28px;
@@ -157,7 +155,8 @@
     flex-wrap: wrap;
 }
 
-/* STATUS */
+/* STATUS
+   A classe de cada cor vem da função statusClasse do JavaScript */
 
 .status {
     display: inline-block;
@@ -193,7 +192,9 @@
     color: #A52222;
 }
 
-/* MODAIS */
+/* JANELAS EDITAR E ATENDIMENTO
+   Começam escondidas com display none
+   O JavaScript coloca a classe ativo com classList.add e elas aparecem */
 
 .modal {
     display: none;
@@ -297,4 +298,37 @@
     .modal-conteudo {
         padding: 18px;
     }
+}
+
+/* PESQUISA E LISTA DE STATUS */
+
+/* PESQUISA: campo acima da tabela */
+.pesquisa-consultas {
+    max-width: 420px;
+    margin-bottom: 18px;
+}
+
+/* STATUS: a etiqueta virou uma lista de opções.
+   A cor continua vindo das classes status-... acima. */
+.status-select {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* :hover = mouse em cima. Fica um pouco mais escuro.
+   :focus = lista selecionada. Aparece um contorno. */
+.status-select:hover {
+    filter: brightness(.95);
+}
+
+.status-select:focus {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Opções da lista sempre legíveis, no modo claro e no escuro */
+.status-select option {
+    background: #FFFFFF;
+    color: #1A1A2E;
 }

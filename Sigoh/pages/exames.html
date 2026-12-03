@@ -32,7 +32,8 @@
 
             <main class="pagina-exames">
 
-                <!-- Cabeçalho -->
+                <!-- TOPO
+                     Título, link Acesso médico e perfil do paciente -->
                 <header class="exames-header">
 
                     <div>
@@ -70,7 +71,8 @@
 
                 </header>
 
-                <!-- Indicadores -->
+                <!-- CARDS DE CIMA
+                     Os números vêm do JavaScript, na parte 4 do roteiro -->
                 <section class="exames-indicadores">
 
                     <article class="indicador-exame">
@@ -90,7 +92,8 @@
 
                 </section>
 
-                <!-- Catálogo de exames -->
+                <!-- CATÁLOGO DE EXAMES
+                     Partes 1, 2 e 3 do roteiro -->
                 <section class="exames-secao">
 
                     <div class="exames-secao__header">
@@ -105,7 +108,7 @@
 
                     </div>
 
-                    <!-- Pesquisa -->
+                    <!-- 1. PESQUISA DO CATÁLOGO -->
                     <div class="exames-pesquisa">
 
                         <input
@@ -116,7 +119,8 @@
 
                     </div>
 
-                    <!-- Exames carregados pelo JavaScript -->
+                    <!-- 2. CARDS DO CATÁLOGO
+                         Criados pelo JavaScript com o botão Ver informações -->
                     <div id="listaCatalogoExames"
                          class="exames-catalogo">
                     </div>
@@ -127,7 +131,8 @@
 
                 </section>
 
-                <!-- Minhas solicitações -->
+                <!-- 4. MINHAS SOLICITAÇÕES
+                     Tabela preenchida pelo JavaScript com o botão Ver exame -->
                 <section class="exames-secao">
 
                     <div class="exames-secao__header">
@@ -176,7 +181,8 @@
 
     </div>
 
-    <!-- Modal do exame -->
+    <!-- 3. JANELA VER INFORMAÇÕES
+         Começa escondida com hidden -->
     <div id="modalExame" class="modal-exame" hidden>
 
         <div class="modal-exame__conteudo">
@@ -202,7 +208,8 @@
 
     </div>
 
-    <!-- Modal da solicitação -->
+    <!-- 5. JANELA VER EXAME
+         Detalhes, resultado e foto do exame -->
     <div id="modalSolicitacao" class="modal-exame" hidden>
 
         <div class="modal-exame__conteudo">

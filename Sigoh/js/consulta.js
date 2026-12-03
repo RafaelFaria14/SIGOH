@@ -1,12 +1,532 @@
+/*
+   SIGOH CONSULTAS DO PACIENTE
+
+   Ordem do roteiro:
+    1. Abrir o formulário
+    2. Pacientes
+    3. Especialidades
+    4. Médicos
+    5. Data e horário
+    6. Salvar a consulta
+    7. Card após salvamento da consulta
+    8. Detalhes da consulta
+    9. Indicadores
+   10. Histórico
+   11. Solicitar cancelamento
+   12. Funções gerais e inicialização
+*/
 
 
+// ELEMENTOS DA TELA
+// Precisa ficar no topo: as próximas partes usam esses elementos
+// assim que a página carrega.
 
-/* =========================================
-   SIGOH - CONSULTAS DO PACIENTE
-========================================= */
+// Atalho para document.getElementById (não é jQuery)
+const $ = id => document.getElementById(id);
 
-// 1. DADOS DEMONSTRATIVOS
+const formulario = $("formularioConsulta"); // área inteira do formulário
+const form = $("formNovaConsulta");         // <form> com os campos
 
+const pacienteConsulta = $("pacienteConsulta");
+const especialidade = $("especialidade");
+const medico = $("medico");
+const dataConsulta = $("dataConsulta");
+const horario = $("horario");
+
+const modal = $("modalDetalhes");
+
+
+// 1. ABRIR O FORMULÁRIO
+
+// Botão "+ Solicitar consulta"
+$("btnNovaConsulta").onclick = () => {
+    preencherPacientes();
+    preencherEspecialidades();
+    // Tira o hidden e o formulário aparece (no CSS, [hidden] usa display none)
+    formulario.hidden = false;
+    formulario.scrollIntoView({
+        behavior: "smooth", // rolagem suave
+        block: "start"      // começo do formulário no topo da tela
+    });
+};
+
+// Esconde e limpa o formulário, voltando os campos ao estado inicial
+function fecharFormulario() {
+    // Esconde o formulário de novo
+    formulario.hidden = true;
+    form.reset();
+
+    // disabled deixa o campo bloqueado e mais apagado (CSS :disabled)
+    medico.disabled = true;
+    horario.disabled = true;
+
+    medico.innerHTML =
+        '<option value="">Selecione primeiro a especialidade</option>';
+
+    horario.innerHTML =
+        '<option value="">Selecione médico e data</option>';
+}
+
+$("btnFecharFormulario").onclick = fecharFormulario;
+$("btnCancelarFormulario").onclick = fecharFormulario;
+
+
+// 2. PACIENTES
+// Integração com a tela de Pacientes (mesma chave do pacientes.js)
+
+// Lê os pacientes salvos. Sem dados ou com erro, devolve lista vazia.
+function carregarPacientes() {
+    try {
+        const dados = JSON.parse(localStorage.getItem("sigoh_pacientes"));
+        return Array.isArray(dados) ? dados : [];
+    } catch (erro) {
+        console.error("Erro ao carregar pacientes:", erro);
+        return [];
+    }
+}
+
+// Mostra só os pacientes ativos. O texto mostra nome e CPF,
+// e o value é o ID, que liga o paciente à consulta.
+function preencherPacientes() {
+    // Limpa antes, para não repetir os pacientes a cada clique
+    pacienteConsulta.innerHTML =
+        '<option value="">Selecione o paciente</option>';
+
+    carregarPacientes()
+        .filter(p => p.status === "Ativo")
+        .forEach(p => pacienteConsulta.add(
+            new Option(`${p.nome} - CPF: ${p.cpf}`, p.id)
+        ));
+
+    // Opção mock, para testar sem cadastrar um paciente
+    pacienteConsulta.add(
+        new Option("Paciente demonstrativo", "demonstrativo")
+    );
+}
+
+
+// 3. ESPECIALIDADES
+
+// Adiciona as especialidades dos médicos cadastrados que ainda
+// não estão na lista. Não limpa a lista, então confere antes com some().
+function preencherEspecialidades() {
+    SIGOH.medicos()
+        .filter(m => m.status === "Ativo")
+        .forEach(m => {
+            const jaExiste = [...especialidade.options]
+                .some(opcao => opcao.value === m.especialidade);
+
+            if (!jaExiste) {
+                especialidade.add(new Option(m.especialidade, m.especialidade));
+            }
+        });
+}
+
+
+// 4. MÉDICOS
+// Integração com a tela de Médicos
+
+// Junta os médicos de exemplo (lista no final do arquivo)
+// com os médicos ativos do cadastro, sem repetir o mesmo CRM.
+function buscarMedicos(nomeEspecialidade) {
+    // O cadastro guarda CRM e UF separados. Aqui ficam juntos: 12345-GO.
+    const cadastrados = SIGOH.medicos().map(m => ({
+        id: m.id,
+        nome: m.nome,
+        crm: `${m.crm}-${m.uf}`,
+        especialidade: m.especialidade,
+        status: m.status
+    }));
+
+    // Se o CRM já está no cadastro, o médico de exemplo não aparece
+    const demonstrativos = (medicos[nomeEspecialidade] || [])
+        .filter(m => !cadastrados.some(c => c.crm === m.crm));
+
+    const ativos = cadastrados.filter(m =>
+        m.status === "Ativo" && m.especialidade === nomeEspecialidade
+    );
+
+    return [...demonstrativos, ...ativos];
+}
+
+// Ao trocar a especialidade, mostra os médicos dela.
+// O texto é o nome, e o value é o CRM.
+especialidade.onchange = () => {
+    const lista = buscarMedicos(especialidade.value);
+
+    medico.innerHTML = '<option value="">Selecione um médico</option>';
+
+    lista.forEach(item => {
+        medico.add(new Option(item.nome, item.crm));
+    });
+
+    // Sem médicos, o campo fica bloqueado
+    medico.disabled = lista.length === 0;
+
+    atualizarHorarios();
+};
+
+
+// 5. DATA E HORÁRIO
+
+// Mostra só os horários livres do médico na data escolhida
+function atualizarHorarios() {
+    horario.innerHTML = '<option value="">Selecione um horário</option>';
+
+    // Sem médico ou sem data, ainda não dá para calcular os horários
+    if (!medico.value || !dataConsulta.value) {
+        horario.disabled = true;
+        return;
+    }
+
+    // Horários já ocupados (consultas canceladas liberam o horário)
+    const ocupados = consultas
+        .filter(c =>
+            c.crm === medico.value &&
+            c.data === dataConsulta.value &&
+            !["Cancelada", "Cancelamento solicitado"].includes(c.status)
+        )
+        .map(c => c.horario);
+
+    const livres = horarios.filter(h => !ocupados.includes(h));
+
+    livres.forEach(h => horario.add(new Option(h, h)));
+
+    if (livres.length === 0) {
+        horario.add(new Option("Nenhum horário disponível", ""));
+    }
+
+    horario.disabled = livres.length === 0;
+}
+
+medico.onchange = atualizarHorarios;
+dataConsulta.onchange = atualizarHorarios;
+
+
+// 6. SALVAR A CONSULTA
+// Botão "Confirmar solicitação"
+
+form.onsubmit = event => {
+    // Impede o navegador de recarregar a página
+    event.preventDefault();
+
+    const profissional = buscarMedicos(especialidade.value)
+        .find(m => m.crm === medico.value);
+
+    if (!profissional || !horario.value) {
+        alert("Preencha todos os campos corretamente.");
+        return;
+    }
+
+    // Confere de novo, caso o horário tenha sido ocupado em outra aba
+    const ocupado = consultas.some(c =>
+        c.crm === medico.value &&
+        c.data === dataConsulta.value &&
+        c.horario === horario.value &&
+        !["Cancelada", "Cancelamento solicitado"].includes(c.status)
+    );
+
+    if (ocupado) {
+        alert("Esse horário não está mais disponível.");
+        atualizarHorarios();
+        return;
+    }
+
+    // Paciente escolhido. Com o demonstrativo, fica undefined.
+    const pacienteCadastrado = carregarPacientes()
+        .find(p => p.id === pacienteConsulta.value);
+
+    // Os IDs ligam a consulta aos cadastros. Os nomes também ficam salvos,
+    // para aparecerem mesmo se o cadastro for excluído.
+    consultas.push({
+        codigo: "CON" + Date.now(),
+        pacienteId: pacienteCadastrado?.id || null,
+        paciente: pacienteCadastrado?.nome || "Paciente demonstrativo",
+        especialidade: especialidade.value,
+        medicoId: profissional.id || null,
+        medico: profissional.nome,
+        crm: profissional.crm,
+        data: dataConsulta.value,
+        horario: horario.value,
+        sala: "Sala 03",
+        status: "Pendente"
+    });
+
+    salvar();
+    atualizarPagina();
+    fecharFormulario();
+
+    alert("Solicitação realizada com sucesso!");
+};
+
+
+// 7. CARD APÓS SALVAMENTO DA CONSULTA
+// Cards de "Próximas consultas"
+
+function renderizarProximas() {
+    // Hoje ou depois, sem as canceladas e as realizadas
+    const lista = consultas
+        .filter(c =>
+            c.data >= hoje() &&
+            !["Cancelada", "Cancelamento solicitado", "Realizada"].includes(c.status)
+        )
+        // A mais próxima aparece primeiro
+        .sort((a, b) =>
+            (a.data + a.horario).localeCompare(b.data + b.horario)
+        );
+
+    // A mensagem de lista vazia só aparece quando não há consultas
+    $("mensagemVazia").hidden = lista.length > 0;
+
+    // Um card para cada consulta. Os botões guardam a ação e o código
+    // da consulta em data-acao e data-codigo (ver parte 12).
+    $("listaProximas").innerHTML = lista.map(c => `
+        <article class="consulta-card">
+
+            <div class="consulta-card__topo">
+                <span class="consulta-card__codigo">
+                    ${c.codigo}
+                </span>
+
+                ${statusHTML(c.status)}
+            </div>
+
+            <h3>${SIGOH.escapar(c.especialidade)}</h3>
+
+            <p class="consulta-card__medico">
+                ${SIGOH.escapar(SIGOH.nomeMedico(c))}
+            </p>
+
+            <div class="consulta-card__informacoes">
+                <div>
+                    <span>Data</span>
+                    <strong>${formatarData(c.data)}</strong>
+                </div>
+
+                <div>
+                    <span>Horário</span>
+                    <strong>${c.horario}</strong>
+                </div>
+
+                <div>
+                    <span>Sala</span>
+                    <strong>${c.sala}</strong>
+                </div>
+
+                <div>
+                    <span>CRM</span>
+                    <strong>${c.crm}</strong>
+                </div>
+            </div>
+
+            <div class="consulta-card__acoes">
+                <button
+                    data-acao="detalhes"
+                    data-codigo="${c.codigo}">
+                    Detalhes
+                </button>
+
+                <!-- Cancelamento só para consultas Confirmadas ou Pendentes -->
+                ${["Confirmada", "Pendente"].includes(c.status) ? `
+                    <button
+                        class="btn-cancelar"
+                        data-acao="cancelar"
+                        data-codigo="${c.codigo}">
+                        Solicitar cancelamento
+                    </button>
+                ` : ""}
+            </div>
+
+        </article>
+    `).join(""); // junta todos os cards em um texto só
+}
+
+
+// 8. DETALHES DA CONSULTA
+// Botão "Detalhes" dos cards e do histórico
+
+function mostrarDetalhes(codigo) {
+    const c = consultas.find(item => item.codigo === codigo);
+
+    // Consulta não encontrada: para aqui, sem dar erro
+    if (!c) return;
+
+    $("conteudoDetalhes").innerHTML = `
+        <div class="consulta-detalhe">
+            <div>
+                <span>Código</span>
+                <strong>${c.codigo}</strong>
+            </div>
+
+            <div>
+                <span>Paciente</span>
+                <strong id="detalhePaciente"></strong>
+            </div>
+
+            <div>
+                <span>Status</span>
+                <strong>${c.status}</strong>
+            </div>
+
+            <div>
+                <span>Especialidade</span>
+                <strong>${SIGOH.escapar(c.especialidade)}</strong>
+            </div>
+
+            <div>
+                <span>Médico</span>
+                <strong>${SIGOH.escapar(SIGOH.nomeMedico(c))}</strong>
+            </div>
+
+            <div>
+                <span>CRM</span>
+                <strong>${c.crm}</strong>
+            </div>
+
+            <div>
+                <span>Data</span>
+                <strong>${formatarData(c.data)}</strong>
+            </div>
+
+            <div>
+                <span>Horário</span>
+                <strong>${c.horario}</strong>
+            </div>
+
+            <div>
+                <span>Sala</span>
+                <strong>${c.sala}</strong>
+            </div>
+        </div>
+    `;
+
+    // Nome atual do cadastro. Se o paciente foi excluído, usa o nome
+    // salvo na consulta. textContent mostra o nome só como texto.
+    const cadastro = carregarPacientes().find(p => p.id === c.pacienteId);
+
+    $("detalhePaciente").textContent =
+        cadastro?.nome || c.paciente || "Paciente demonstrativo";
+
+    // Mostra a janela de detalhes
+    modal.hidden = false;
+}
+
+function fecharDetalhes() {
+    modal.hidden = true;
+}
+
+$("btnFecharDetalhes").onclick = fecharDetalhes;
+$("btnFecharDetalhesRodape").onclick = fecharDetalhes;
+
+// Fecha ao clicar fora da janela (no fundo escuro)
+modal.onclick = event => {
+    if (event.target === modal) fecharDetalhes();
+};
+
+
+// 9. INDICADORES
+// Os 3 cartões do topo da página
+
+function atualizarIndicadores() {
+    // Mesmo filtro dos cards de próximas consultas
+    const proximas = consultas.filter(c =>
+        c.data >= hoje() &&
+        !["Cancelada", "Cancelamento solicitado", "Realizada"].includes(c.status)
+    );
+
+    $("totalProximas").textContent = proximas.length;
+
+    $("totalConfirmadas").textContent =
+        proximas.filter(c => c.status === "Confirmada").length;
+
+    // Realizadas de qualquer data
+    $("totalRealizadas").textContent =
+        consultas.filter(c => c.status === "Realizada").length;
+}
+
+
+// 10. HISTÓRICO
+// Tabela "Histórico de consultas"
+
+function renderizarHistorico() {
+    // Já passaram, foram realizadas ou foram canceladas
+    const historico = consultas
+        .filter(c =>
+            c.data < hoje() ||
+            ["Realizada", "Cancelada", "Cancelamento solicitado"].includes(c.status)
+        )
+        // A mais recente aparece primeiro
+        .sort((a, b) =>
+            (b.data + b.horario).localeCompare(a.data + a.horario)
+        );
+
+    // A mensagem de histórico vazio só aparece sem consultas
+    $("historicoVazio").hidden = historico.length > 0;
+
+    // Uma linha da tabela para cada consulta
+    $("historicoConsultas").innerHTML = historico.map(c => `
+        <tr>
+            <td>${c.codigo}</td>
+            <td>${SIGOH.escapar(c.especialidade)}</td>
+            <td>${SIGOH.escapar(SIGOH.nomeMedico(c))}</td>
+            <td>${formatarData(c.data)}</td>
+            <td>${c.horario}</td>
+            <td>${statusHTML(c.status)}</td>
+            <td>
+                <button
+                    data-acao="detalhes"
+                    data-codigo="${c.codigo}">
+                    Detalhes
+                </button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+
+// 11. SOLICITAR CANCELAMENTO
+// O paciente só solicita. A consulta continua salva,
+// e o horário volta a ficar livre.
+
+function solicitarCancelamento(codigo) {
+    const consulta = consultas.find(c => c.codigo === codigo);
+
+    if (!consulta) return;
+
+    if (!confirm("Deseja solicitar o cancelamento desta consulta?")) {
+        return;
+    }
+
+    consulta.status = "Cancelamento solicitado";
+
+    salvar();
+    atualizarPagina();
+
+    alert("Solicitação de cancelamento registrada!");
+}
+
+
+// 12. FUNÇÕES GERAIS
+
+// Cliques nos botões criados pelo JavaScript (cards e histórico).
+// Um só evento na página cuida de todos (delegação de eventos).
+document.addEventListener("click", event => {
+    const botao = event.target.closest("[data-acao]");
+
+    // O clique não foi em um botão com data-acao
+    if (!botao) return;
+
+    // Lê data-acao e data-codigo do botão
+    const { acao, codigo } = botao.dataset;
+
+    if (acao === "detalhes") mostrarDetalhes(codigo);
+    if (acao === "cancelar") solicitarCancelamento(codigo);
+});
+
+
+// DADOS DEMONSTRATIVOS (MOCK)
+
+// Médicos de exemplo por especialidade (usados na parte 4)
 const medicos = {
     Ortopedia: [
         { nome: "Dr. Rafael Faria", crm: "14067-GO" },
@@ -27,6 +547,10 @@ const horarios = [
     "13:00", "14:00", "15:00", "16:00"
 ];
 
+
+// DATAS
+
+// Data de hoje no formato AAAA-MM-DD (o mês começa em 0, por isso o +1)
 const hoje = () => {
     const data = new Date();
     const ano = data.getFullYear();
@@ -36,6 +560,7 @@ const hoje = () => {
     return `${ano}-${mes}-${dia}`;
 };
 
+// Data daqui a alguns dias. Com número negativo, volta no tempo.
 const dataFutura = dias => {
     const data = new Date();
     data.setDate(data.getDate() + dias);
@@ -48,10 +573,11 @@ const dataFutura = dias => {
 };
 
 
-// 2. ARMAZENAMENTO
+// ARMAZENAMENTO (LOCALSTORAGE)
 
 const CHAVE = "sigoh_consultas_paciente";
 
+// Consultas de exemplo, salvas só quando ainda não há nada no navegador
 const exemplos = [
     {
         codigo: "CON001",
@@ -85,345 +611,33 @@ const exemplos = [
     }
 ];
 
-
-/*
-=================================================
- SIGOH - ARMAZENAMENTO DE CONSULTAS
-=================================================
-
- Objetivo:
- Recuperar consultas salvas no navegador
- e salvar alterações realizadas pelo paciente.
-
-*/
-
-
-// ================================================
-// 1. RECUPERAR DADOS DO NAVEGADOR
-// ================================================
-
-// localStorage.getItem(CHAVE):
-// Procura os dados armazenados usando a chave.
-//
-// JSON.parse():
-// Converte o texto JSON em dados JavaScript.
-//
-// let:
-// Permite alterar o valor da variável posteriormente.
-
+// O localStorage guarda texto. JSON.parse transforma em lista.
 let consultas = JSON.parse(
     localStorage.getItem(CHAVE)
 );
 
-
-// ================================================
-// 2. VERIFICAR SE EXISTEM DADOS
-// ================================================
-
-// if:
-// Executa um bloco quando a condição é verdadeira.
-//
-// !consultas:
-// Significa que não existem dados recuperados.
-//
-// Se não houver consultas salvas,
-// utilizamos os dados demonstrativos.
-
 if (!consultas) {
-
-    // Copia a referência do array de exemplos
-    // para a variável consultas.
-
     consultas = exemplos;
-
-    // Salva os exemplos no navegador.
-
     salvar();
-
 }
 
-
-// ================================================
-// 3. FUNÇÃO PARA SALVAR CONSULTAS
-// ================================================
-
 function salvar() {
-
-    // JSON.stringify():
-    // Converte o array de consultas em texto JSON.
-    //
-    // localStorage.setItem():
-    // Salva esse texto no navegador.
-    //
-    // CHAVE:
-    // Identifica o armazenamento.
-
     localStorage.setItem(
         CHAVE,
         JSON.stringify(consultas)
     );
-
 }
 
 
-// 3. ELEMENTOS DO HTML
+// FORMATAÇÃO
 
-const $ = id => document.getElementById(id);
-
-const formulario = $("formularioConsulta");
-const form = $("formNovaConsulta");
-
-const pacienteConsulta = $("pacienteConsulta");
-const especialidade = $("especialidade");
-const medico = $("medico");
-const dataConsulta = $("dataConsulta");
-const horario = $("horario");
-
-const modal = $("modalDetalhes");
-
-dataConsulta.min = hoje();
-
-
-// CONEXÃO COM A TELA DE PACIENTES
-
-// Lê os pacientes cadastrados em pacientes.html
-// (mesma chave utilizada em pacientes.js)
-function carregarPacientes() {
-    try {
-        const dados = JSON.parse(localStorage.getItem("sigoh_pacientes"));
-        return Array.isArray(dados) ? dados : [];
-    } catch (erro) {
-        console.error("Erro ao carregar pacientes:", erro);
-        return [];
-    }
-}
-
-// Preenche o campo com os pacientes ativos
-// e mantém o paciente demonstrativo como opção
-function preencherPacientes() {
-    pacienteConsulta.innerHTML =
-        '<option value="">Selecione o paciente</option>';
-
-    carregarPacientes()
-        .filter(p => p.status === "Ativo")
-        .forEach(p => pacienteConsulta.add(
-            new Option(`${p.nome} - CPF: ${p.cpf}`, p.id)
-        ));
-
-    pacienteConsulta.add(
-        new Option("Paciente demonstrativo", "demonstrativo")
-    );
-}
-
-
-// CONEXÃO COM A TELA DE MÉDICOS
-
-// Junta os médicos de exemplo com os médicos ativos do cadastro.
-// O cadastro guarda CRM e UF separados. Aqui eles ficam juntos: 12345-GO.
-function buscarMedicos(nomeEspecialidade) {
-    const cadastrados = SIGOH.medicos().map(m => ({
-        id: m.id,
-        nome: m.nome,
-        crm: `${m.crm}-${m.uf}`,
-        especialidade: m.especialidade,
-        status: m.status
-    }));
-
-    // Se o CRM já está no cadastro, o médico de exemplo não aparece
-    const demonstrativos = (medicos[nomeEspecialidade] || [])
-        .filter(m => !cadastrados.some(c => c.crm === m.crm));
-
-    const ativos = cadastrados.filter(m =>
-        m.status === "Ativo" && m.especialidade === nomeEspecialidade
-    );
-
-    return [...demonstrativos, ...ativos];
-}
-
-// Adiciona as especialidades do cadastro que ainda não estão na lista
-function preencherEspecialidades() {
-    SIGOH.medicos()
-        .filter(m => m.status === "Ativo")
-        .forEach(m => {
-            const jaExiste = [...especialidade.options]
-                .some(opcao => opcao.value === m.especialidade);
-
-            if (!jaExiste) {
-                especialidade.add(new Option(m.especialidade, m.especialidade));
-            }
-        });
-}
-
-
-// 4. ABRIR E FECHAR FORMULÁRIO
-
-function fecharFormulario() {
-    formulario.hidden = true;
-    form.reset();
-
-    medico.disabled = true;
-    horario.disabled = true;
-
-    medico.innerHTML =
-        '<option value="">Selecione primeiro a especialidade</option>';
-
-    horario.innerHTML =
-        '<option value="">Selecione médico e data</option>';
-}
-
-$("btnNovaConsulta").onclick = () => {
-    preencherPacientes();
-    preencherEspecialidades();
-    formulario.hidden = false;
-    formulario.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-};
-
-$("btnFecharFormulario").onclick = fecharFormulario;
-$("btnCancelarFormulario").onclick = fecharFormulario;
-
-
-// 5. SELEÇÃO DE MÉDICOS
-
-especialidade.onchange = () => {
-    const lista = buscarMedicos(especialidade.value);
-
-    medico.innerHTML = '<option value="">Selecione um médico</option>';
-
-    lista.forEach(item => {
-        medico.add(new Option(item.nome, item.crm));
-    });
-
-    medico.disabled = lista.length === 0;
-
-    atualizarHorarios();
-};
-
-
-// 6. HORÁRIOS DISPONÍVEIS
-
-// Atualiza os horários conforme o médico e a data escolhidos
-function atualizarHorarios() {
-
-    // Limpa as opções antigas
-    horario.innerHTML = '<option value="">Selecione um horário</option>';
-
-    // Verifica se médico e data foram selecionados
-    if (!medico.value || !dataConsulta.value) {
-        horario.disabled = true;
-        return; // Interrompe a função
-    }
-
-    // Encontra consultas do mesmo médico e da mesma data
-    // Ignora consultas canceladas ou com cancelamento solicitado
-    const ocupados = consultas
-        .filter(c =>
-            c.crm === medico.value &&
-            c.data === dataConsulta.value &&
-            !["Cancelada", "Cancelamento solicitado"].includes(c.status)
-        )
-        .map(c => c.horario); // Extrai somente os horários
-
-    // Retira os horários ocupados da lista geral
-    const livres = horarios.filter(h => !ocupados.includes(h));
-
-    // Adiciona os horários livres ao campo de seleção
-    livres.forEach(h => horario.add(new Option(h, h)));
-
-    // Informa quando não existem horários disponíveis
-    if (livres.length === 0) {
-        horario.add(new Option("Nenhum horário disponível", ""));
-    }
-
-    // Desabilita o campo se não houver horários livres
-    horario.disabled = livres.length === 0;
-}
-
-// Atualiza os horários quando o médico ou a data mudarem
-medico.onchange = atualizarHorarios;
-dataConsulta.onchange = atualizarHorarios;
-
-// 7. SOLICITAR CONSULTA
-
-// Executa quando o formulário é enviado
-form.onsubmit = event => {
-
-    // Impede o recarregamento padrão da página
-    event.preventDefault();
-
-    // Procura o médico selecionado dentro da especialidade
-    const profissional = buscarMedicos(especialidade.value)
-        .find(m => m.crm === medico.value);
-
-    // Verifica se o médico e o horário foram selecionados
-    if (!profissional || !horario.value) {
-        alert("Preencha todos os campos corretamente.");
-        return; // Interrompe a execução
-    }
-
-    // Verifica se o horário já foi ocupado
-    const ocupado = consultas.some(c =>
-        c.crm === medico.value &&
-        c.data === dataConsulta.value &&
-        c.horario === horario.value &&
-        !["Cancelada", "Cancelamento solicitado"].includes(c.status)
-    );
-
-    // Se estiver ocupado, atualiza os horários e interrompe
-    if (ocupado) {
-        alert("Esse horário não está mais disponível.");
-        atualizarHorarios();
-        return;
-    }
-
-    // Procura o paciente selecionado no cadastro
-    const pacienteCadastrado = carregarPacientes()
-        .find(p => p.id === pacienteConsulta.value);
-
-    // Adiciona a nova consulta ao array
-   consultas.push({
-    codigo: "CON" + Date.now(),
-    pacienteId: pacienteCadastrado?.id || null,
-    paciente: pacienteCadastrado?.nome || "Paciente demonstrativo",
-    especialidade: especialidade.value,
-    medicoId: profissional.id || null,
-    medico: profissional.nome,
-    crm: profissional.crm,
-    data: dataConsulta.value,
-    horario: horario.value,
-    sala: "Sala 03",
-    status: "Pendente"
-});
-
-    // Salva os dados no localStorage
-    salvar();
-
-    // Atualiza as informações exibidas na tela
-    atualizarPagina();
-
-    // Fecha e limpa o formulário
-    fecharFormulario();
-
-    // Informa que a solicitação foi realizada
-    alert("Solicitação realizada com sucesso!");
-};
-
-// 8. FORMATAÇÃO E STATUS
-
-// Formata a data para o padrão brasileiro
+// AAAA-MM-DD → DD/MM/AAAA
 const formatarData = data => {
-
-    // Divide a data em ano, mês e dia
     const [ano, mes, dia] = data.split("-");
-
-    // Retorna a data no formato DD/MM/AAAA
     return `${dia}/${mes}/${ano}`;
 };
 
-
-// Relaciona cada status com sua classe CSS
+// Classe CSS (cor) de cada status
 const classesStatus = {
     Confirmada: "status-confirmada",
     Pendente: "status-pendente",
@@ -432,8 +646,7 @@ const classesStatus = {
     "Cancelamento solicitado": "status-cancelamento"
 };
 
-
-// Gera o HTML do status com sua classe correspondente
+// Etiqueta colorida do status
 const statusHTML = status => `
     <span class="consulta-status ${classesStatus[status] || ""}">
         ${status}
@@ -441,439 +654,20 @@ const statusHTML = status => `
 `;
 
 
-// 9. RENDERIZAR CONSULTAS
+// ATUALIZAÇÃO DA TELA
 
-// ==========================================
-// 8. RENDERIZAR PRÓXIMAS CONSULTAS
-// ==========================================
-
-function renderizarProximas() {
-
-    // Filtra as consultas que possuem data de hoje ou futura
-    // e que não estejam canceladas ou realizadas
-    const lista = consultas
-        .filter(c =>
-            c.data >= hoje() &&
-            !["Cancelada", "Cancelamento solicitado", "Realizada"].includes(c.status)
-        )
-
-        // Ordena as consultas pela data e horário
-        // As consultas mais próximas aparecem primeiro
-        .sort((a, b) =>
-            (a.data + a.horario).localeCompare(b.data + b.horario)
-        );
-
-    // Se existir alguma consulta, esconde a mensagem de lista vazia
-    // Se não existir nenhuma, mostra a mensagem
-    $("mensagemVazia").hidden = lista.length > 0;
-
-    // Localiza o elemento onde os cards serão exibidos
-    // e insere o HTML gerado para cada consulta
-    $("listaProximas").innerHTML = lista.map(c => `
-
-        <!-- Card de uma consulta -->
-        <article class="consulta-card">
-
-            <!-- Parte superior do card: código e status -->
-            <div class="consulta-card__topo">
-
-                <!-- Código identificador da consulta -->
-                <span class="consulta-card__codigo">
-                    ${c.codigo}
-                </span>
-
-                <!-- Gera o HTML do status com sua classe CSS -->
-                ${statusHTML(c.status)}
-
-            </div>
-
-            <!-- Especialidade da consulta -->
-            <h3>${SIGOH.escapar(c.especialidade)}</h3>
-
-            <!-- Nome do médico responsável -->
-            <p class="consulta-card__medico">
-                ${SIGOH.escapar(SIGOH.nomeMedico(c))}
-            </p>
-
-            <!-- Informações detalhadas da consulta -->
-            <div class="consulta-card__informacoes">
-
-                <!-- Data formatada para o padrão brasileiro -->
-                <div>
-                    <span>Data</span>
-                    <strong>${formatarData(c.data)}</strong>
-                </div>
-
-                <!-- Horário da consulta -->
-                <div>
-                    <span>Horário</span>
-                    <strong>${c.horario}</strong>
-                </div>
-
-                <!-- Sala onde ocorrerá o atendimento -->
-                <div>
-                    <span>Sala</span>
-                    <strong>${c.sala}</strong>
-                </div>
-
-                <!-- CRM do médico -->
-                <div>
-                    <span>CRM</span>
-                    <strong>${c.crm}</strong>
-                </div>
-
-            </div>
-
-            <!-- Botões de ação da consulta -->
-            <div class="consulta-card__acoes">
-
-                <!-- Botão para abrir os detalhes da consulta -->
-                <!-- data-acao identifica a ação -->
-                <!-- data-codigo identifica qual consulta será utilizada -->
-                <button
-                    data-acao="detalhes"
-                    data-codigo="${c.codigo}">
-
-                    Detalhes
-
-                </button>
-
-                <!-- Verifica se o status permite solicitar cancelamento -->
-                <!-- O botão só aparece para consultas Confirmadas ou Pendentes -->
-                ${["Confirmada", "Pendente"].includes(c.status) ? `
-
-                    <button
-                        class="btn-cancelar"
-                        data-acao="cancelar"
-                        data-codigo="${c.codigo}">
-
-                        Solicitar cancelamento
-
-                    </button>
-
-                ` : ""}
-
-            </div>
-
-        </article>
-
-    `).join(""); // Junta todos os cards em uma única string HTML
-}
-
-
-// ==========================================
-// 9. RENDERIZAR HISTÓRICO DE CONSULTAS
-// ==========================================
-
-function renderizarHistorico() {
-
-    // Filtra as consultas que já passaram
-    // ou que foram canceladas / tiveram cancelamento solicitado
-    const historico = consultas
-        .filter(c =>
-            c.data < hoje() ||
-            ["Realizada", "Cancelada", "Cancelamento solicitado"].includes(c.status)
-        )
-
-        // Ordena o histórico da consulta mais recente
-        // para a mais antiga
-        .sort((a, b) =>
-            (b.data + b.horario).localeCompare(a.data + a.horario)
-        );
-
-    // Se houver consultas no histórico, esconde a mensagem de vazio
-    // Se não houver, mostra a mensagem
-    $("historicoVazio").hidden = historico.length > 0;
-
-    // Localiza o corpo da tabela do histórico
-    // e gera uma linha HTML para cada consulta
-    $("historicoConsultas").innerHTML = historico.map(c => `
-
-        <!-- Linha correspondente a uma consulta -->
-        <tr>
-
-            <!-- Código da consulta -->
-            <td>${c.codigo}</td>
-
-            <!-- Especialidade -->
-            <td>${SIGOH.escapar(c.especialidade)}</td>
-
-            <!-- Médico responsável -->
-            <td>${SIGOH.escapar(SIGOH.nomeMedico(c))}</td>
-
-            <!-- Data formatada -->
-            <td>${formatarData(c.data)}</td>
-
-            <!-- Horário -->
-            <td>${c.horario}</td>
-
-            <!-- Status da consulta -->
-            <td>${statusHTML(c.status)}</td>
-
-            <!-- Coluna de ações -->
-            <td>
-
-                <!-- Botão para visualizar os detalhes -->
-                <button
-                    data-acao="detalhes"
-                    data-codigo="${c.codigo}">
-
-                    Detalhes
-
-                </button>
-
-            </td>
-
-        </tr>
-
-    `).join(""); // Junta todas as linhas da tabela
-}
-
-// 10. INDICADORES
-
-function atualizarIndicadores() {
-
-    // Filtra as consultas futuras ou de hoje,
-    // ignorando aquelas que foram canceladas ou realizadas.
-    const proximas = consultas.filter(c =>
-        c.data >= hoje() &&
-        !["Cancelada", "Cancelamento solicitado", "Realizada"].includes(c.status)
-    );
-
-    // Mostra a quantidade de próximas consultas.
-    $("totalProximas").textContent = proximas.length;
-
-    // Filtra as próximas consultas para contar somente as confirmadas.
-    $("totalConfirmadas").textContent =
-        proximas.filter(c => c.status === "Confirmada").length;
-
-    // Percorre todas as consultas e conta as que já foram realizadas.
-    $("totalRealizadas").textContent =
-        consultas.filter(c => c.status === "Realizada").length;
-}
-
-// 11. DETALHES DA CONSULTA
-
-// 11. DETALHES DA CONSULTA
-
-// Função responsável por exibir os detalhes de uma consulta específica.
-// Recebe o código da consulta como parâmetro.
-function mostrarDetalhes(codigo) {
-
-    // Procura no array "consultas" uma consulta
-    // cujo código seja igual ao código recebido pela função.
-    // O find() retorna o primeiro elemento que corresponde à condição.
-    const c = consultas.find(item => item.codigo === codigo);
-
-    // Verifica se a consulta foi encontrada.
-    // Caso "c" não exista, encerra a função imediatamente.
-    if (!c) return;
-
-    // Seleciona o elemento HTML com ID "conteudoDetalhes"
-    // e insere nele o HTML contendo os dados da consulta.
-    // O innerHTML permite inserir elementos HTML.
-    // As crases permitem utilizar uma template string
-    // e inserir valores das variáveis usando ${}.
-    $("conteudoDetalhes").innerHTML = `
-        <div class="consulta-detalhe">
-
-            <!-- Exibe o código da consulta -->
-            <div>
-                <span>Código</span>
-                <strong>${c.codigo}</strong>
-            </div>
-
-            <!-- Exibe o nome do paciente (preenchido abaixo) -->
-            <div>
-                <span>Paciente</span>
-                <strong id="detalhePaciente"></strong>
-            </div>
-
-            <!-- Exibe o status atual da consulta -->
-            <div>
-                <span>Status</span>
-                <strong>${c.status}</strong>
-            </div>
-
-            <!-- Exibe a especialidade da consulta -->
-            <div>
-                <span>Especialidade</span>
-                <strong>${SIGOH.escapar(c.especialidade)}</strong>
-            </div>
-
-            <!-- Exibe o nome do médico -->
-            <div>
-                <span>Médico</span>
-                <strong>${SIGOH.escapar(SIGOH.nomeMedico(c))}</strong>
-            </div>
-
-            <!-- Exibe o CRM do médico -->
-            <div>
-                <span>CRM</span>
-                <strong>${c.crm}</strong>
-            </div>
-
-            <!-- Exibe a data formatada da consulta -->
-            <div>
-                <span>Data</span>
-                <strong>${formatarData(c.data)}</strong>
-            </div>
-
-            <!-- Exibe o horário da consulta -->
-            <div>
-                <span>Horário</span>
-                <strong>${c.horario}</strong>
-            </div>
-
-            <!-- Exibe a sala da consulta -->
-            <div>
-                <span>Sala</span>
-                <strong>${c.sala}</strong>
-            </div>
-
-        </div>
-    `;
-
-    // Busca o nome atualizado no cadastro de pacientes.
-    // textContent insere o nome como texto, sem interpretar HTML.
-    const cadastro = carregarPacientes().find(p => p.id === c.pacienteId);
-
-    $("detalhePaciente").textContent =
-        cadastro?.nome || c.paciente || "Paciente demonstrativo";
-
-    // Torna o modal visível na tela.
-    // hidden = false significa que o elemento não está escondido.
-    modal.hidden = false;
-}
-
-
-// Função responsável por fechar o modal de detalhes.
-function fecharDetalhes() {
-
-    // Esconde o modal.
-    // hidden = true faz o elemento ficar oculto.
-    modal.hidden = true;
-}
-
-
-// Define que, ao clicar no botão com ID "btnFecharDetalhes",
-// a função fecharDetalhes() será executada.
-$("btnFecharDetalhes").onclick = fecharDetalhes;
-
-
-// Define que, ao clicar no botão do rodapé do modal,
-// a mesma função de fechamento será executada.
-$("btnFecharDetalhesRodape").onclick = fecharDetalhes;
-
-
-// Define um evento de clique no modal.
-modal.onclick = event => {
-
-    // Verifica se o clique aconteceu diretamente no modal,
-    // ou seja, na área externa ao conteúdo interno.
-    // event.target representa o elemento que recebeu o clique.
-    // Se o elemento clicado for o próprio modal,
-    // executa a função para fechá-lo.
-    if (event.target === modal) fecharDetalhes();
-};
-
-
-// 12. CANCELAMENTO
-
-// Função responsável por solicitar o cancelamento de uma consulta.
-// Recebe o código da consulta que o usuário deseja cancelar.
-function solicitarCancelamento(codigo) {
-
-    // Procura no array "consultas" a consulta
-    // que possui o código recebido como parâmetro.
-    // O find() retorna a consulta encontrada.
-    const consulta = consultas.find(c => c.codigo === codigo);
-
-    // Se a consulta não for encontrada,
-    // encerra a função imediatamente.
-    if (!consulta) return;
-
-    // Exibe uma caixa de confirmação para o usuário.
-    // O confirm() retorna true se o usuário confirmar
-    // ou false se ele cancelar/recusar.
-    if (!confirm("Deseja solicitar o cancelamento desta consulta?")) {
-
-        // Se o usuário não confirmar,
-        // encerra a função sem alterar a consulta.
-        return;
-    }
-
-    // Altera o status da consulta encontrada.
-    // O status passa a ser "Cancelamento solicitado".
-    consulta.status = "Cancelamento solicitado";
-
-    // Salva as alterações no localStorage.
-    // A função salvar() persiste os dados atualizados.
-    salvar();
-
-    // Atualiza a interface da página,
-    // redesenhando consultas, histórico e indicadores.
-    atualizarPagina();
-
-    // Exibe uma mensagem informando que
-    // a solicitação de cancelamento foi registrada.
-    alert("Solicitação de cancelamento registrada!");
-}
-
-
-// 13. EVENTOS DOS BOTÕES DINÂMICOS
-
-// Adiciona um evento de clique ao documento inteiro.
-// Assim, conseguimos detectar cliques nos botões
-// que foram criados dinamicamente pelo JavaScript.
-document.addEventListener("click", event => {
-
-    // Procura o botão relacionado ao clique.
-    // closest("[data-acao]") busca o próprio elemento clicado
-    // ou algum elemento pai que possua o atributo "data-acao".
-    // Isso permite que o clique em elementos internos do botão
-    // também seja identificado.
-    const botao = event.target.closest("[data-acao]");
-
-    // Verifica se nenhum botão com o atributo "data-acao" foi encontrado.
-    // Se não encontrou, encerra a função do evento.
-    if (!botao) return;
-
-    // Extrai os valores dos atributos data-acao e data-codigo
-    // do botão clicado.
-    // dataset permite acessar atributos HTML que começam com "data-".
-    // A desestruturação cria as variáveis "acao" e "codigo".
-    const { acao, codigo } = botao.dataset;
-
-    // Verifica qual ação está associada ao botão.
-    // Se a ação for "detalhes", chama a função mostrarDetalhes()
-    // passando o código da consulta.
-    if (acao === "detalhes") mostrarDetalhes(codigo);
-
-    // Se a ação for "cancelar", chama a função solicitarCancelamento()
-    // passando o código da consulta.
-    if (acao === "cancelar") solicitarCancelamento(codigo);
-});
-
-
-// 14. ATUALIZAÇÃO GERAL
-
-// Função responsável por atualizar toda a interface da página.
+// Redesenha os cards, o histórico e os indicadores
 function atualizarPagina() {
-
-    // Atualiza a lista de próximas consultas.
     renderizarProximas();
-
-    // Atualiza a tabela/lista de histórico de consultas.
     renderizarHistorico();
-
-    // Atualiza os indicadores numéricos da página.
     atualizarIndicadores();
 }
 
 
-// 15. INICIALIZAÇÃO
+// INICIALIZAÇÃO
+// Fica por último porque usa tudo o que foi definido acima.
 
-// Executa a função de atualização geral assim que
-// este código é executado, carregando os dados na página.
+// Não deixa escolher uma data que já passou
+dataConsulta.min = hoje();
+
 atualizarPagina();

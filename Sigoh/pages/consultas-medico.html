@@ -28,7 +28,8 @@
                     </div>
                 </div>
 
-                <!-- ACESSO MÉDICO -->
+                <!-- 1. ACESSO PELO CRM
+                     Ao entrar, o JavaScript esconde esta parte e mostra a agenda -->
                 <section id="tela-acesso" class="painel acesso-medico">
                     <h2>Acesso Médico</h2>
                     <p>Informe seu CRM para visualizar sua agenda.</p>
@@ -65,7 +66,8 @@
                     </p>
                 </section>
 
-                <!-- AGENDA -->
+                <!-- 2. AGENDA
+                     Começa escondida com hidden -->
                 <section id="tela-agenda" hidden>
                     <div class="pagina-topo">
                         <div>
@@ -81,10 +83,20 @@
                         </button>
                     </div>
 
-                    <!-- LISTAGEM -->
+                    <!-- LISTA DE CONSULTAS -->
                     <div class="painel">
                         <h3>Todas as consultas cadastradas</h3>
 
+                        <!-- 3. PESQUISA
+                             Filtra a tabela enquanto o médico digita -->
+                        <div class="campo pesquisa-consultas">
+                            <label for="pesquisa-consultas">Pesquisar</label>
+                            <input id="pesquisa-consultas" type="search"
+                                   placeholder="Nome do paciente ou código da consulta">
+                        </div>
+
+                        <!-- 4. TABELA
+                             Linhas criadas pelo JavaScript com o status e os botões Editar, Atender e Excluir -->
                         <div class="tabela-container">
                             <table class="tabela-consultas">
                                 <thead>
@@ -111,7 +123,8 @@
         </main>
     </div>
 
-    <!-- MODAL EDITAR CONSULTA -->
+    <!-- 5. JANELA EDITAR CONSULTA
+         Aparece quando o JavaScript coloca a classe ativo -->
     <div class="modal" id="modal-editar">
         <div class="modal-conteudo">
             <div class="modal-cabecalho">
@@ -176,7 +189,8 @@
         </div>
     </div>
 
-    <!-- MODAL ATENDIMENTO -->
+    <!-- 6. JANELA DE ATENDIMENTO
+         Abre no botão Atender e usa a mesma classe ativo -->
     <div class="modal" id="modal-atendimento">
         <div class="modal-conteudo">
             <div class="modal-cabecalho">

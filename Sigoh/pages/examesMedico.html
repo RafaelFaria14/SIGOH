@@ -28,7 +28,8 @@
 
         <div class="app-layout__content">
 
-            <!-- BARRA SUPERIOR -->
+            <!-- TOPO
+                 Busca e médico atual, com nome, CRM e iniciais vindos do JavaScript -->
             <header class="medico-topbar">
 
                 <div class="medico-busca">
@@ -69,7 +70,8 @@
 
                 </header>
 
-                <!-- ESCOLHER A CONSULTA -->
+                <!-- 1. CONSULTA ATENDIDA
+                     Lista preenchida pelo JavaScript -->
                 <section class="medico-card">
 
                     <div class="medico-campo">
@@ -83,7 +85,8 @@
 
                 </section>
 
-                <!-- PACIENTE -->
+                <!-- 1. PACIENTE DO ATENDIMENTO
+                     Muda quando o médico escolhe a consulta -->
                 <section class="medico-card paciente-resumo">
 
                     <div class="paciente-avatar">👤</div>
@@ -107,7 +110,8 @@
 
                 </section>
 
-                <!-- AVISO DE EDIÇÃO -->
+                <!-- AVISO DE EDIÇÃO
+                     Começa escondido e aparece no botão Editar do passo 5 -->
                 <p id="avisoEdicao" class="aviso-edicao" hidden></p>
 
                 <div class="medico-grid">
@@ -115,7 +119,7 @@
                     <!-- COLUNA PRINCIPAL -->
                     <div class="medico-coluna-principal">
 
-                        <!-- SINAIS VITAIS -->
+                        <!-- 2. SINAIS VITAIS E ANTROPOMETRIA -->
                         <section class="medico-card">
 
                             <div class="medico-section-header">
@@ -153,6 +157,8 @@
                                     </div>
                                 </div>
 
+                                <!-- IMC
+                                     Campo readonly calculado pelo JavaScript -->
                                 <div class="medico-campo">
                                     <label>IMC</label>
 
@@ -180,7 +186,8 @@
 
                         </section>
 
-                        <!-- EXAME FÍSICO -->
+                        <!-- 3. AVALIAÇÃO ORTOPÉDICA SEGMENTAR
+                             Com os botões Limpar Campos e Salvar Exame Físico -->
                         <section class="medico-card">
 
                             <div class="medico-section-header">
@@ -286,7 +293,8 @@
 
                         </section>
 
-                        <!-- SOLICITAR EXAMES -->
+                        <!-- 4. SOLICITAÇÃO DE EXAMES
+                             Busca, caixinhas criadas pelo JavaScript, campos, contador e botões -->
                         <section class="medico-card">
 
                             <div class="medico-section-header">
@@ -364,7 +372,8 @@
 
                         </section>
 
-                        <!-- HISTÓRICO DE SOLICITAÇÕES -->
+                        <!-- 5. SOLICITAÇÕES RECENTES
+                             Tabela com status e os botões Ver, Editar e Excluir -->
                         <section class="medico-card">
 
                             <div class="medico-section-header">
@@ -399,7 +408,8 @@
 
                     </div>
 
-                    <!-- LATERAL -->
+                    <!-- 6. COLUNA LATERAL
+                         Dados ilustrativos feitos só com HTML -->
                     <aside class="medico-coluna-lateral">
 
                         <section class="medico-card">
@@ -432,6 +442,8 @@
 
                         </section>
 
+                        <!-- ALERTA DE ALERGIAS
+                             A cor amarela vem da classe alerta-card no CSS -->
                         <section class="medico-card alerta-card">
 
                             <h2>⚠ Alerta de Alergias</h2>
@@ -453,7 +465,8 @@
         </div>
     </div>
 
-    <!-- MODAL VER EXAME -->
+    <!-- 5. JANELA VER
+         Detalhes, resultado e foto, começa escondida com hidden -->
     <div id="modalVerExame" class="modal-exame" hidden>
 
         <div class="modal-exame__conteudo">
