@@ -23,7 +23,8 @@
         <main class="app-layout__content">
             <section class="consultas-medico">
 
-                <!-- TELA DE ACESSO MÉDICO -->
+                <!-- 1. ACESSO PELO CRM
+                     Ao entrar, o JavaScript esconde esta parte e mostra a agenda -->
                 <section id="tela-acesso" class="painel acesso-medico">
                     <div class="acesso-medico__icone" aria-hidden="true">🩺</div>
                     <span class="medico-eyebrow">SIGOH / Área Médica</span>
@@ -61,7 +62,8 @@
                     </div>
                 </section>
 
-                <!-- TELA DA AGENDA MÉDICA -->
+                <!-- 2. AGENDA
+                     Começa escondida com hidden -->
                 <section id="tela-agenda" hidden>
                     <header class="pagina-topo">
                         <div>
@@ -85,7 +87,8 @@
                         </div>
                     </header>
 
-                    <!-- KPIs DA AGENDA -->
+                    <!-- 2. INDICADORES DA AGENDA
+                         Os números são preenchidos pelo JavaScript (atualizarKPIs) -->
                     <section class="agenda-kpis" aria-label="Resumo da agenda">
                         <article class="agenda-kpi">
                             <span>Total de consultas</span>
@@ -108,7 +111,7 @@
                         </article>
                     </section>
 
-                    <!-- LISTAGEM COM FILTROS RÁPIDOS -->
+                    <!-- LISTA DE CONSULTAS -->
                     <section class="painel painel-tabela">
                         <div class="painel-topo">
                             <div>
@@ -116,6 +119,9 @@
                                 <p>Filtre por status, pesquise pelo paciente ou mude o status direto na tabela.</p>
                             </div>
 
+                            <!-- 3. FILTROS POR STATUS
+                                 data-filtro diz qual status cada botão mostra.
+                                 O botão escolhido fica azul com a classe ativo -->
                             <div class="filtros-status" id="filtros-status" role="group" aria-label="Filtrar consultas por status">
                                 <button type="button" class="filtro-pill ativo" data-filtro="todas">Todas</button>
                                 <button type="button" class="filtro-pill" data-filtro="Confirmada">Confirmadas</button>
@@ -125,7 +131,7 @@
                             </div>
                         </div>
 
-                        <!-- PESQUISA
+                        <!-- 4. PESQUISA
                              Filtra a tabela enquanto o médico digita -->
                         <div class="campo pesquisa-consultas">
                             <label for="pesquisa-consultas">Pesquisar</label>
@@ -133,6 +139,8 @@
                                    placeholder="Nome do paciente ou código da consulta">
                         </div>
 
+                        <!-- 5. TABELA
+                             Linhas criadas pelo JavaScript com o status e os botões Editar, Atender e Excluir -->
                         <div class="tabela-container">
                             <table class="tabela-consultas">
                                 <thead>
@@ -158,7 +166,8 @@
         </main>
     </div>
 
-    <!-- MODAL EDITAR CONSULTA -->
+    <!-- 6. JANELA EDITAR CONSULTA
+         Aparece quando o JavaScript coloca a classe ativo -->
     <div class="modal" id="modal-editar" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-editar">
         <div class="modal-conteudo">
             <div class="modal-cabecalho">
@@ -217,7 +226,8 @@
         </div>
     </div>
 
-    <!-- MODAL ATENDIMENTO -->
+    <!-- 7. JANELA DE ATENDIMENTO
+         Abre no botão Atender e usa a mesma classe ativo -->
     <div class="modal" id="modal-atendimento" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-atendimento">
         <div class="modal-conteudo">
             <div class="modal-cabecalho">
@@ -270,7 +280,8 @@
         </div>
     </div>
 
-    <!-- MODAL DE CONFIRMAÇÃO PERSONALIZADO -->
+    <!-- JANELA DE CONFIRMAÇÃO
+         Usada no Excluir e no Atender de consulta já realizada (no lugar do confirm) -->
     <div class="modal" id="modal-confirmacao" role="dialog" aria-modal="true" aria-labelledby="confirm-titulo">
         <div class="modal-conteudo modal-conteudo--pequeno">
             <div class="modal-cabecalho">
@@ -291,7 +302,8 @@
         </div>
     </div>
 
-    <!-- CONTAINER DE NOTIFICAÇÕES TOAST -->
+    <!-- AVISOS NO CANTO DA TELA (TOAST)
+         O JavaScript coloca os avisos aqui dentro -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <script src="../js/sidebar.js"></script>

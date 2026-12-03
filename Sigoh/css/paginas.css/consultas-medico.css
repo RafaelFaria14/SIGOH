@@ -1,6 +1,9 @@
-/* ==========================================================================
-   SIGOH - CONSULTAS MÉDICAS (PADRONIZADO COM O DASHBOARD - DARK & LIGHT)
-   ========================================================================== */
+/* SIGOH ACESSO MÉDICO DE CONSULTAS
+   Mesmo padrão do dashboard, no modo escuro e no claro.
+
+   Títulos com o número do roteiro:
+   1. Acesso pelo CRM   2. Agenda e indicadores   3. Filtros
+   4. Pesquisa   5. Tabela e status   6 e 7. Janelas */
 
 .consultas-medico-page { color: var(--text-main); }
 .consultas-medico { padding: 0; color: var(--text-main); background: transparent; }
@@ -10,7 +13,7 @@
     letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
 }
 
-/* TELA DE ACESSO MÉDICO */
+/* 1. ACESSO PELO CRM */
 .acesso-medico { max-width: 480px; margin: 56px auto; padding: 36px 32px; text-align: center; }
 .acesso-medico__icone {
     width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 16px;
@@ -27,7 +30,7 @@
     font-size: 0.8rem; color: var(--text-sub); line-height: 1.45;
 }
 
-/* CABEÇALHO DA AGENDA */
+/* 2. CABEÇALHO DA AGENDA */
 .pagina-topo { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
 .pagina-topo h1 { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); }
 .pagina-topo p { margin: 4px 0 0; font-size: 0.94rem; color: var(--text-sub); }
@@ -45,7 +48,8 @@
 .medico-pill__info strong { display: block; font-size: 0.88rem; color: var(--text-main); line-height: 1.2; }
 .medico-pill__info span { display: block; font-size: 0.75rem; color: var(--text-sub); }
 
-/* KPIs DA AGENDA (HOVER AZUL INDIVIDUAL) */
+/* 2. INDICADORES DA AGENDA
+   :hover = com o mouse em cima, o cartão sobe um pouco e a borda fica azul */
 .agenda-kpis {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px; margin-bottom: 28px; background: transparent; border: none;
@@ -63,7 +67,8 @@
 .agenda-kpi span { font-size: 0.88rem; font-weight: 500; color: var(--text-sub); }
 .agenda-kpi strong { font-size: 2.1rem; font-weight: 800; color: var(--text-main); line-height: 1; }
 
-/* PAINEL + FILTROS RÁPIDOS */
+/* 3. FILTROS POR STATUS
+   .filtro-pill.ativo = botão escolhido, fica azul (classe colocada pelo JavaScript) */
 .painel {
     background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 20px;
     padding: 26px 28px; margin-bottom: 24px; box-shadow: var(--shadow-card);
@@ -85,7 +90,7 @@
     box-shadow: 0 4px 14px rgba(2, 132, 199, 0.32);
 }
 
-/* FORMULÁRIOS E BOTÕES */
+/* CAMPOS E BOTÕES (usados na tela toda) */
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .form-atendimento { display: flex; flex-direction: column; gap: 14px; }
 .campo { display: flex; flex-direction: column; gap: 7px; }
@@ -122,7 +127,8 @@ html.light-mode .campo select option, body.light-mode .campo select option { bac
 .btn-perigo { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.34); color: var(--color-danger); }
 .btn-perigo:hover { background: #dc2626; border-color: #dc2626; color: #ffffff; }
 
-/* TABELA & STATUS */
+/* 5. TABELA E STATUS
+   A classe de cada cor vem da função statusClasse do JavaScript */
 .tabela-container { overflow-x: auto; }
 .tabela-consultas { width: 100%; border-collapse: collapse; min-width: 820px; }
 .tabela-consultas th {
@@ -146,7 +152,9 @@ html.light-mode .campo select option, body.light-mode .campo select option { bac
 .status-concluida { background: var(--badge-fim-bg); color: var(--badge-fim-text); }
 .status-cancelada { background: rgba(239, 68, 68, 0.15); color: var(--color-danger); }
 
-/* MODAIS PERSONALIZADOS */
+/* 6 e 7. JANELAS EDITAR, ATENDIMENTO E CONFIRMAÇÃO
+   Começam escondidas com display none
+   O JavaScript coloca a classe ativo com classList.add e elas aparecem */
 .modal {
     display: none; position: fixed; inset: 0; z-index: 10000;
     background: rgba(6, 15, 28, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
@@ -195,7 +203,8 @@ html.light-mode .modal, body.light-mode .modal { background: rgba(15, 23, 42, 0.
 .confirm-detalhes strong { color: var(--text-main); }
 .mensagem-vazia { text-align: center; padding: 28px; color: var(--text-sub); font-size: 0.92rem; }
 
-/* TOASTS */
+/* AVISOS NO CANTO DA TELA (TOAST)
+   .saindo = animação de saída antes de o aviso ser removido */
 .toast-container { position: fixed; top: 24px; right: 24px; z-index: 12000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
 .toast {
     display: flex; align-items: center; gap: 12px; min-width: 280px; max-width: 400px;
@@ -224,7 +233,7 @@ html.light-mode .modal, body.light-mode .modal { background: rgba(15, 23, 42, 0.
 }
 
 
-/* PESQUISA E LISTA DE STATUS */
+/* 4. PESQUISA E 5. LISTA DE STATUS */
 
 /* PESQUISA: campo acima da tabela */
 .pesquisa-consultas {
