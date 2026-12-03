@@ -662,3 +662,86 @@
 .indicador-icone, .paciente-card__avatar, .medico-card__avatar, .medico-card__especialidade { background: rgba(56, 189, 248, 0.14) !important; color: var(--accent) !important; }
 .modal-paciente__conteudo, .modal-medico__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; border-radius: 20px !important; }
 /* === SIGOH_PADRAO_END === */
+
+/* === SIGOH_AGENDA_START (padrao Agenda Medica) === */
+@keyframes sigohModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.pacientes-header { align-items: center !important; margin-bottom: 28px !important; }
+.pacientes-subtitulo { display: inline-block !important; margin-bottom: 4px !important; font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.6px !important; text-transform: uppercase; color: var(--accent) !important; }
+.pacientes-header h1 { margin: 0 !important; font-size: 2rem !important; font-weight: 800 !important; letter-spacing: -0.5px; color: var(--text-main) !important; }
+.pacientes-header p { margin: 4px 0 0 !important; font-size: 0.94rem !important; color: var(--text-sub) !important; }
+.btn-cadastrar-paciente { gap: 8px !important; padding: 10px 18px !important; border: 1px solid #0284c7 !important; border-radius: 12px !important; background: #0284c7 !important; color: #ffffff !important; font-family: inherit; font-size: 0.9rem !important; font-weight: 700 !important; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26) !important; transition: all 0.2s ease !important; }
+.btn-cadastrar-paciente:hover { background: #0369a1 !important; border-color: #0369a1 !important; transform: translateY(-2px); }
+.btn-cadastrar-paciente span { font-size: 1.1rem !important; line-height: 1; }
+.pacientes-indicadores { gap: 20px !important; margin-bottom: 28px !important; }
+.paciente-indicador { align-items: flex-start !important; min-height: 0 !important; padding: 22px 24px !important; }
+.paciente-indicador .indicador-icone { display: none !important; }
+.paciente-indicador div:last-child { gap: 10px !important; }
+.paciente-indicador span { font-size: 0.88rem !important; font-weight: 500; color: var(--text-sub) !important; }
+.paciente-indicador strong { font-size: 2.1rem !important; font-weight: 800 !important; line-height: 1; color: var(--text-main) !important; }
+.pacientes-secao { padding: 26px 28px !important; }
+.pacientes-secao__header { margin-bottom: 22px !important; }
+.pacientes-secao__header h2 { margin: 0 0 4px !important; font-size: 1.2rem !important; font-weight: 700 !important; }
+.pacientes-secao__header p { font-size: 0.84rem !important; }
+.pacientes-filtros { gap: 12px !important; margin-bottom: 22px !important; }
+.pacientes-pesquisa { padding: 0 14px !important; border-radius: 12px !important; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.pacientes-pesquisa:focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+.pacientes-pesquisa span { font-size: 1.2rem !important; color: var(--text-sub) !important; }
+.pacientes-pesquisa input { height: 44px !important; font-family: inherit; font-size: 0.92rem !important; color: var(--text-main) !important; }
+.pacientes-pesquisa input::placeholder { color: var(--text-sub); }
+.pacientes-filtros select { height: 46px !important; padding: 0 14px !important; border-radius: 12px !important; font-family: inherit; font-size: 0.86rem !important; font-weight: 600; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.pacientes-filtros select:hover { border-color: var(--accent) !important; }
+.pacientes-filtros select:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+.pacientes-filtros select option, .campo-paciente select option { background-color: #0d1f33; color: #f8fafc; }
+html.light-mode .pacientes-filtros select option, html.light-mode .campo-paciente select option { background-color: #ffffff; color: #0f172a; }
+.pacientes-grid { gap: 20px !important; }
+.paciente-card { padding: 22px !important; border-radius: 18px !important; }
+.paciente-avatar { width: 44px !important; height: 44px !important; background: var(--accent) !important; color: #ffffff !important; font-weight: 700 !important; }
+.paciente-card__identidade h3 { font-size: 1rem !important; font-weight: 700 !important; }
+.paciente-card__identidade p { font-size: 0.8rem !important; }
+.paciente-status { padding: 6px 13px !important; border-radius: 20px !important; font-size: 0.78rem !important; font-weight: 600 !important; }
+.paciente-status.ativo { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.paciente-status.inativo { background: rgba(239, 68, 68, 0.15) !important; color: var(--color-danger) !important; }
+.paciente-card__dados { gap: 10px !important; border-color: var(--border-card) !important; }
+.paciente-card__dado { font-size: 0.84rem !important; }
+.paciente-card__acoes { gap: 8px !important; }
+.paciente-card__acoes button { padding: 7px 13px !important; border-radius: 9px !important; border: 1px solid var(--border-card) !important; background: rgba(56, 189, 248, 0.1) !important; color: var(--text-main) !important; font-family: inherit; font-size: 0.82rem !important; font-weight: 700 !important; transition: all 0.2s ease !important; }
+.paciente-card__acoes button:hover { transform: translateY(-2px); border-color: var(--accent) !important; color: var(--accent) !important; background: rgba(56, 189, 248, 0.16) !important; }
+.paciente-card__acoes .acao-excluir { background: rgba(239, 68, 68, 0.14) !important; border-color: rgba(239, 68, 68, 0.34) !important; color: var(--color-danger) !important; }
+.paciente-card__acoes .acao-excluir:hover { background: #dc2626 !important; border-color: #dc2626 !important; color: #ffffff !important; }
+.pacientes-vazios { padding: 28px !important; }
+.pacientes-vazios h3 { color: var(--text-main) !important; }
+.pacientes-vazios p { color: var(--text-sub) !important; font-size: 0.92rem !important; }
+.modal-paciente { z-index: 10000 !important; overflow-y: auto; background: rgba(6, 15, 28, 0.72) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; }
+html.light-mode .modal-paciente { background: rgba(15, 23, 42, 0.45) !important; }
+.modal-paciente__conteudo { max-width: 680px !important; padding: 28px !important; border-radius: 22px !important; background: var(--bg-card-hover) !important; box-shadow: var(--shadow-hover) !important; animation: sigohModalIn 0.2s ease; scrollbar-width: thin; scrollbar-color: rgba(56, 189, 248, 0.3) transparent; }
+.modal-paciente__conteudo::-webkit-scrollbar { width: 8px; }
+.modal-paciente__conteudo::-webkit-scrollbar-track { background: transparent; }
+.modal-paciente__conteudo::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.3); border-radius: 8px; }
+.modal-paciente__header { align-items: flex-start !important; gap: 12px !important; margin-bottom: 22px !important; padding-bottom: 14px !important; border-bottom: 1px solid var(--border-card) !important; }
+.modal-paciente__header span { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important; font-size: 0.72rem !important; font-weight: 700 !important; letter-spacing: 0.5px !important; text-transform: uppercase; margin-bottom: 6px; }
+.modal-paciente__header h2 { margin: 0 !important; font-size: 1.3rem !important; font-weight: 800 !important; }
+.modal-paciente .btn-fechar-modal { width: 34px !important; height: 34px !important; flex-shrink: 0; border-radius: 50% !important; border: 1px solid var(--border-card) !important; background: var(--input-bg) !important; color: var(--text-main) !important; font-size: 1.25rem !important; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+.modal-paciente .btn-fechar-modal:hover { border-color: var(--accent) !important; color: var(--accent) !important; background: var(--input-bg) !important; }
+.form-paciente-secao { margin-bottom: 22px !important; }
+.form-paciente-secao h3 { margin: 0 0 14px !important; font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent) !important; }
+.form-paciente-secao small { color: var(--text-sub) !important; font-size: 0.78rem !important; }
+.form-paciente-grid { gap: 16px !important; }
+.campo-paciente { gap: 7px !important; }
+.campo-paciente label { font-size: 0.82rem !important; font-weight: 600 !important; color: var(--text-sub) !important; }
+.campo-paciente input, .campo-paciente select { min-height: 0 !important; height: auto !important; padding: 11px 14px !important; border-radius: 12px !important; font-family: inherit; font-size: 0.92rem !important; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.campo-paciente input::placeholder { color: var(--text-sub); opacity: 0.8; }
+.campo-paciente input:focus, .campo-paciente select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important; }
+.modal-paciente__acoes { gap: 10px !important; margin-top: 22px; padding-top: 0 !important; border-top: none !important; }
+.modal-paciente__acoes button { min-width: 0 !important; padding: 10px 18px !important; border-radius: 10px !important; font-family: inherit; font-size: 0.86rem !important; font-weight: 700 !important; cursor: pointer; transition: all 0.2s ease; }
+.modal-paciente__acoes button:hover { transform: translateY(-2px); }
+.btn-cancelar-paciente { background: rgba(56, 189, 248, 0.1) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; }
+.btn-cancelar-paciente:hover { border-color: var(--accent) !important; color: var(--accent) !important; background: rgba(56, 189, 248, 0.16) !important; }
+.btn-salvar-paciente { border: 1px solid #0284c7 !important; background: #0284c7 !important; color: #ffffff !important; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26); }
+.btn-salvar-paciente:hover { background: #0369a1 !important; border-color: #0369a1 !important; }
+.modal-detalhes-medico, .modal-detalhes__conteudo { max-width: 560px !important; }
+.detalhes-paciente { gap: 12px !important; }
+.detalhe-item, .detalhe-medico-item { padding: 12px 14px !important; border-radius: 12px !important; background: var(--input-bg) !important; border: 1px solid var(--border-card); }
+.detalhe-item span, .detalhe-medico-item span { color: var(--text-sub) !important; font-size: 0.78rem !important; }
+.detalhe-item strong, .detalhe-medico-item strong { color: var(--text-main) !important; font-size: 0.9rem !important; }
+@media (max-width: 768px) { .pacientes-header { align-items: flex-start !important; } }
+/* === SIGOH_AGENDA_END === */

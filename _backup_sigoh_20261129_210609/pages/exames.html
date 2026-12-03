@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIGOH | Exames</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/paginas.css/dashboard-layout.css">
+    <link rel="stylesheet" href="../css/paginas.css/exames.css">
+
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/tema.js" defer></script>
+    <script src="../js/exames.js" defer></script>
+</head>
+
+<body class="exames-page">
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Conteúdo principal -->
+        <div class="app-layout__content">
+
+            <main class="pagina-exames">
+
+                <!-- Cabeçalho -->
+                <header class="exames-header">
+
+                    <div>
+                        <span class="exames-subtitulo">Área do paciente</span>
+
+                        <h1>Exames</h1>
+
+                        <p>
+                            Consulte os exames disponíveis e acompanhe
+                            suas solicitações.
+                        </p>
+                    </div>
+
+                    <div class="exames-header__acoes">
+
+                        <a href="examesMedico.html"
+                           class="exames__botao-medico">
+
+                            <span>🩺</span>
+                            Acesso médico
+
+                        </a>
+
+                    </div>
+
+                </header>
+
+                <!-- Indicadores -->
+                <section class="exames-indicadores">
+
+                    <article class="indicador-exame">
+                        <span>Total de solicitações</span>
+                        <strong id="totalSolicitacoes">0</strong>
+                    </article>
+
+                    <article class="indicador-exame">
+                        <span>Solicitações pendentes</span>
+                        <strong id="totalPendentes">0</strong>
+                    </article>
+
+                    <article class="indicador-exame">
+                        <span>Exames concluídos</span>
+                        <strong id="totalConcluidos">0</strong>
+                    </article>
+
+                </section>
+
+                <!-- Catálogo de exames -->
+                <section class="exames-secao">
+
+                    <div class="exames-secao__header">
+
+                        <div>
+                            <h2>Catálogo de exames</h2>
+
+                            <p>
+                                Conheça os exames disponíveis no hospital.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Pesquisa -->
+                    <div class="exames-pesquisa">
+
+                        <input
+                            type="search"
+                            id="pesquisaExames"
+                            placeholder="Pesquisar exame..."
+                            aria-label="Pesquisar exame">
+
+                    </div>
+
+                    <!-- Exames carregados pelo JavaScript -->
+                    <div id="listaCatalogoExames"
+                         class="exames-catalogo">
+                    </div>
+
+                    <p id="catalogoVazio" hidden>
+                        Nenhum exame encontrado.
+                    </p>
+
+                </section>
+
+                <!-- Minhas solicitações -->
+                <section class="exames-secao">
+
+                    <div class="exames-secao__header">
+
+                        <div>
+                            <h2>Minhas solicitações</h2>
+
+                            <p>
+                                Acompanhe os exames solicitados pelo médico.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="tabela-exames-container">
+
+                        <table class="tabela-exames">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Consulta</th>
+                                    <th>Exames</th>
+                                    <th>Data</th>
+                                    <th>Status</th>
+                                    <th>Detalhes</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="listaSolicitacoes">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="solicitacoesVazias" hidden>
+                        Você ainda não possui solicitações de exames.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Modal do exame -->
+    <div id="modalExame" class="modal-exame" hidden>
+
+        <div class="modal-exame__conteudo">
+
+            <div class="modal-exame__header">
+
+                <h2 id="tituloModalExame">Exame</h2>
+
+                <button
+                    type="button"
+                    id="btnFecharModalExame"
+                    aria-label="Fechar">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div id="conteudoModalExame"></div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal da solicitação -->
+    <div id="modalSolicitacao" class="modal-exame" hidden>
+
+        <div class="modal-exame__conteudo">
+
+            <div class="modal-exame__header">
+
+                <h2>Detalhes da solicitação</h2>
+
+                <button
+                    type="button"
+                    id="btnFecharSolicitacao"
+                    aria-label="Fechar">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div id="conteudoModalSolicitacao"></div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

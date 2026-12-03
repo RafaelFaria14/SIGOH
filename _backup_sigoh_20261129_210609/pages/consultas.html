@@ -1,0 +1,303 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultas do paciente - SIGOH">
+
+    <title>Minhas Consultas | SIGOH</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/paginas.css/dashboard-layout.css">
+    <link rel="stylesheet" href="../css/paginas.css/consultas.css">
+
+    <script>
+        const temaSalvo = localStorage.getItem("sigo_theme");
+
+        if (temaSalvo === "light") {
+            document.documentElement.classList.add("light-mode");
+        }
+    </script>
+
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/tema.js" defer></script>
+ <script src="../js/consulta.js" defer></script>
+</head>
+
+<body class="consultas-page">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR DINÂMICA -->
+        <div id="sidebar-container"></div>
+
+        <!-- CONTEÚDO -->
+        <div class="app-layout__content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <div class="topbar__heading">
+                    <p class="topbar__eyebrow">SIGOH / Área do paciente</p>
+                    <h1>Minhas Consultas</h1>
+                    <p>Acompanhe seus agendamentos e histórico médico.</p>
+                </div>
+
+                <div class="topbar__profile">
+                    <div class="topbar__avatar">P</div>
+
+                    <div class="topbar__profile-info">
+                        <strong>Paciente demonstrativo</strong>
+                        <span>Área do paciente</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <main class="consultas">
+
+                <!-- CABEÇALHO DA PÁGINA -->
+                <section class="consultas__cabecalho">
+
+                    <div>
+                        <h2>Olá, paciente!</h2>
+                        <p>Gerencie suas consultas e acompanhe seus atendimentos.</p>
+                    </div>
+
+                    <div class="consultas__acoes">
+                        <a href="consultas-medico.html"
+                           class="consultas__botao-medico">
+                            <span>🩺</span>
+                            Acesso médico
+                        </a>
+
+                        <button type="button"
+                                class="consultas__botao-principal"
+                                id="btnNovaConsulta">
+                            + Solicitar consulta
+                        </button>
+                    </div>
+
+                </section>
+
+
+                <!-- INDICADORES -->
+                <section class="consultas__indicadores">
+
+                    <article class="consulta-indicador">
+                        <span class="consulta-indicador__icone">📅</span>
+                        <div>
+                            <p>Próximas consultas</p>
+                            <strong id="totalProximas">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="consulta-indicador">
+                        <span class="consulta-indicador__icone">✅</span>
+                        <div>
+                            <p>Confirmadas</p>
+                            <strong id="totalConfirmadas">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="consulta-indicador">
+                        <span class="consulta-indicador__icone">📋</span>
+                        <div>
+                            <p>Consultas realizadas</p>
+                            <strong id="totalRealizadas">0</strong>
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- FORMULÁRIO DE NOVA CONSULTA -->
+                <section class="consulta-formulario" id="formularioConsulta" hidden>
+
+                    <div class="consulta-formulario__cabecalho">
+                        <div>
+                            <h2>Solicitar nova consulta</h2>
+                            <p>Escolha a especialidade, o médico e o horário desejado.</p>
+                        </div>
+
+                        <button type="button"
+                                class="consulta-formulario__fechar"
+                                id="btnFecharFormulario"
+                                aria-label="Fechar formulário">
+                            ✕
+                        </button>
+                    </div>
+
+                    <form id="formNovaConsulta">
+
+                        <div class="consulta-formulario__grid">
+
+                            <div class="consulta-campo">
+                                <label for="especialidade">Especialidade</label>
+
+                                <select id="especialidade" required>
+                                    <option value="">Selecione uma especialidade</option>
+                                    <option value="Ortopedia">Ortopedia</option>
+                                    <option value="Traumatologia">Traumatologia</option>
+                                    <option value="Fisiatria">Fisiatria</option>
+                                </select>
+                            </div>
+
+
+                            <div class="consulta-campo">
+                                <label for="medico">Médico</label>
+
+                                <select id="medico" required disabled>
+                                    <option value="">Selecione primeiro a especialidade</option>
+                                </select>
+                            </div>
+
+
+                            <div class="consulta-campo">
+                                <label for="dataConsulta">Data desejada</label>
+
+                                <input type="date"
+                                       id="dataConsulta"
+                                       required>
+                            </div>
+
+
+                            <div class="consulta-campo">
+                                <label for="horario">Horário disponível</label>
+
+                                <select id="horario" required disabled>
+                                    <option value="">Selecione médico e data</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="consulta-formulario__aviso">
+                            <span>ℹ️</span>
+                            Os horários apresentados são demonstrativos e dependem
+                            da disponibilidade cadastrada no sistema.
+                        </div>
+
+                        <div class="consulta-formulario__acoes">
+                            <button type="button"
+                                    class="consulta-botao-secundario"
+                                    id="btnCancelarFormulario">
+                                Voltar
+                            </button>
+
+                            <button type="submit"
+                                    class="consultas__botao-principal">
+                                Confirmar solicitação
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- PRÓXIMAS CONSULTAS -->
+                <section class="consultas__secao">
+
+                    <div class="consultas__secao-cabecalho">
+                        <div>
+                            <h2>Próximas consultas</h2>
+                            <p>Acompanhe seus agendamentos futuros.</p>
+                        </div>
+                    </div>
+
+                    <div class="consultas__lista" id="listaProximas">
+
+                        <!-- Gerado pelo JavaScript -->
+
+                    </div>
+
+                    <p class="consultas__vazio" id="mensagemVazia" hidden>
+                        Você não possui consultas agendadas.
+                    </p>
+
+                </section>
+
+
+                <!-- HISTÓRICO -->
+                <section class="consultas__secao">
+
+                    <div class="consultas__secao-cabecalho">
+                        <div>
+                            <h2>Histórico de consultas</h2>
+                            <p>Consulte seus atendimentos anteriores.</p>
+                        </div>
+                    </div>
+
+                    <div class="consultas__tabela-container">
+
+                        <table class="consultas__tabela">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Especialidade</th>
+                                    <th>Médico</th>
+                                    <th>Data</th>
+                                    <th>Horário</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historicoConsultas">
+
+                                <!-- Gerado pelo JavaScript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="consultas__vazio" id="historicoVazio" hidden>
+                        Nenhuma consulta encontrada no histórico.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL DE DETALHES -->
+    <div class="consulta-modal" id="modalDetalhes" hidden>
+
+        <div class="consulta-modal__conteudo">
+
+            <div class="consulta-modal__cabecalho">
+                <h2>Detalhes da consulta</h2>
+
+                <button type="button"
+                        id="btnFecharDetalhes"
+                        aria-label="Fechar">
+                    ✕
+                </button>
+            </div>
+
+            <div id="conteudoDetalhes"></div>
+
+            <div class="consulta-modal__acoes">
+                <button type="button"
+                        class="consulta-botao-secundario"
+                        id="btnFecharDetalhesRodape">
+                    Fechar
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 /* =========================================
    SIGOH - PÁGINA DE EXAMES DO PACIENTE
 ========================================= */
@@ -416,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         type="button"
                         class="btn-detalhes-exame"
                         data-solicitacao-index="${index}">
-                        Detalhes
+                        Ver exame
                     </button>
                 </td>
 
@@ -465,6 +464,11 @@ document.addEventListener("DOMContentLoaded", () => {
             </p>
 
             <p>
+                <strong>Paciente:</strong>
+                ${escaparHTML(SIGOH.nomePaciente(solicitacao))}
+            </p>
+
+            <p>
                 <strong>Consulta:</strong>
                 ${escaparHTML(
                     solicitacao.consulta ||
@@ -475,11 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <p>
                 <strong>Médico responsável:</strong>
-                ${escaparHTML(
-                    solicitacao.medico ||
-                    solicitacao.nomeMedico ||
-                    "Não informado"
-                )}
+                ${escaparHTML(SIGOH.nomeMedico(solicitacao))}
             </p>
 
             <p>
@@ -510,6 +510,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Nenhuma observação registrada."
                 )}
             </p>
+
+            ${montarDetalhesExame(solicitacao)}
 
         `;
 

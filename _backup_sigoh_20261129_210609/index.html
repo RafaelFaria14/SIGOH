@@ -1,11 +1,10 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIGOH - Gestão Ortopédica Hospitalar</title>
-  <link rel="stylesheet" href="../css/sigoh_layout.css">
+  <link rel="stylesheet" href="css/sigoh_layout.css">
   <script>
     if (localStorage.getItem('sigo_theme') === 'light') {
       document.documentElement.classList.add('light-mode');
@@ -88,7 +87,7 @@
           <span class="tag-pill">🔬 Cirurgia Ortopédica</span>
         </div>
 
-        <a href="../pages/login.html" class="btn-acessar">
+        <a href="pages/login.html" class="btn-acessar" onclick="event.preventDefault(); irPara('pages/login.html');">
           Acessar Plataforma →
         </a>
 
@@ -151,6 +150,6 @@
     </div>
   </div>
 
-  <script src="../js/tema.js"></script>
+  <script src="js/tema.js"></script>
 </body>
 </html>

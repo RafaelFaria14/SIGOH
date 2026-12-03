@@ -55,6 +55,12 @@
 
             </header>
 
+            <!-- ESCOLHER O PACIENTE -->
+            <div class="portal-seletor">
+                <label for="pacientePortal">Paciente exibido</label>
+                <select id="pacientePortal"></select>
+            </div>
+
             <!-- BOAS-VINDAS -->
             <section class="portal-welcome">
                 <div>
@@ -116,12 +122,12 @@
                         <h2>Minha próxima consulta</h2>
                     </div>
 
-                    <span class="portal-status scheduled">
+                    <span class="portal-status scheduled" id="statusProxima">
                         Agendada
                     </span>
                 </div>
 
-                <article class="next-appointment">
+                <article class="next-appointment" id="proximaConsulta">
 
                     <div class="appointment-date">
                         <span>DEZ</span>
@@ -158,7 +164,7 @@
                     </div>
                 </div>
 
-                <div class="portal-exams">
+                <div class="portal-exams" id="examesPortal">
 
                     <article class="portal-exam">
                         <div class="exam-icon">🧪</div>
@@ -213,7 +219,7 @@
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <tbody id="historicoPortal">
                             <tr>
                                 <td>10/11/2026</td>
                                 <td>Dra. Fernanda Lima</td>
@@ -370,6 +376,7 @@
     <script src="../js/tema.js"></script>
 
     <!-- SCRIPT DO PORTAL -->
+    <script src="../js/dados-sigoh.js"></script>
     <script src="../js/portal-paciente.js"></script>
 
 </body>

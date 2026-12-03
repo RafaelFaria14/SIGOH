@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,25 +8,32 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/paginas.css/dashboard-layout.css">
     <link rel="stylesheet" href="../css/paginas.css/consultas-medico.css">
+
+    <script>
+        if (localStorage.getItem('sigo_theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
 </head>
 
-<body>
+<body class="consultas-medico-page">
     <div class="app-layout">
         <div id="sidebar-container"></div>
 
         <main class="app-layout__content">
             <section class="consultas-medico">
 
-                <!-- ACESSO MÉDICO -->
+                <!-- TELA DE ACESSO MÉDICO -->
                 <section id="tela-acesso" class="painel acesso-medico">
+                    <div class="acesso-medico__icone" aria-hidden="true">🩺</div>
+                    <span class="medico-eyebrow">SIGOH / Área Médica</span>
                     <h2>Acesso Médico</h2>
-                    <p>Informe seu CRM para visualizar sua agenda.</p>
+                    <p class="acesso-medico__subtitulo">Informe seu CRM e UF para visualizar e gerenciar sua agenda clínica.</p>
 
                     <form id="form-acesso" class="form-grid">
                         <div class="campo">
                             <label for="crm-medico">CRM</label>
-                            <input id="crm-medico" type="text"
-                                   placeholder="Ex.: 12345" required>
+                            <input id="crm-medico" type="text" placeholder="Ex.: 12345" required>
                         </div>
 
                         <div class="campo">
@@ -43,37 +49,81 @@
                         </div>
 
                         <div class="campo campo-largo">
-                            <button class="btn btn-azul" type="submit">
-                                Acessar agenda
+                            <button class="btn btn-azul btn-bloco" type="submit">
+                                Acessar agenda →
                             </button>
                         </div>
                     </form>
 
-                    <p class="texto-ajuda">
-                        A identificação é demonstrativa e não valida o CRM
-                        em uma base oficial.
-                    </p>
+                    <div class="texto-ajuda">
+                        <span>ℹ️</span>
+                        <span>A identificação é demonstrativa e não valida o CRM em uma base oficial.</span>
+                    </div>
                 </section>
 
-                <!-- AGENDA -->
+                <!-- TELA DA AGENDA MÉDICA -->
                 <section id="tela-agenda" hidden>
-                    <div class="pagina-topo">
+                    <header class="pagina-topo">
                         <div>
+                            <span class="medico-eyebrow">SIGOH / Área Médica</span>
                             <h1>Agenda Médica</h1>
-                            <p id="identificacao-medico">
-                                Consultas e atendimentos
-                            </p>
+                            <p id="identificacao-medico">Consultas e atendimentos</p>
                         </div>
 
-                        <button class="btn btn-secundario"
-                                id="btn-sair-medico" type="button">
-                            Sair do acesso médico
-                        </button>
-                    </div>
+                        <div class="pagina-topo__acoes">
+                            <div class="medico-pill">
+                                <div class="medico-pill__avatar" id="avatar-medico">M</div>
+                                <div class="medico-pill__info">
+                                    <strong>Médico</strong>
+                                    <span id="crm-cabecalho">CRM Ativo</span>
+                                </div>
+                            </div>
 
-                    <!-- LISTAGEM -->
-                    <div class="painel">
-                        <h3>Todas as consultas cadastradas</h3>
+                            <button class="btn btn-glass" id="btn-sair-medico" type="button">
+                                Sair do acesso médico
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- KPIs DA AGENDA -->
+                    <section class="agenda-kpis" aria-label="Resumo da agenda">
+                        <article class="agenda-kpi">
+                            <span>Total de consultas</span>
+                            <strong id="kpi-total">0</strong>
+                        </article>
+
+                        <article class="agenda-kpi">
+                            <span>Confirmadas</span>
+                            <strong id="kpi-confirmadas">0</strong>
+                        </article>
+
+                        <article class="agenda-kpi">
+                            <span>Pendentes / Cancelamento</span>
+                            <strong id="kpi-pendentes">0</strong>
+                        </article>
+
+                        <article class="agenda-kpi">
+                            <span>Realizadas</span>
+                            <strong id="kpi-realizadas">0</strong>
+                        </article>
+                    </section>
+
+                    <!-- LISTAGEM COM FILTROS RÁPIDOS -->
+                    <section class="painel painel-tabela">
+                        <div class="painel-topo">
+                            <div>
+                                <h3>Todas as consultas cadastradas</h3>
+                                <p>Filtre por status ou clique nas ações para editar, alterar status ou iniciar o atendimento.</p>
+                            </div>
+
+                            <div class="filtros-status" id="filtros-status" role="group" aria-label="Filtrar consultas por status">
+                                <button type="button" class="filtro-pill ativo" data-filtro="todas">Todas</button>
+                                <button type="button" class="filtro-pill" data-filtro="Confirmada">Confirmadas</button>
+                                <button type="button" class="filtro-pill" data-filtro="Pendente">Pendentes</button>
+                                <button type="button" class="filtro-pill" data-filtro="Realizada">Realizadas</button>
+                                <button type="button" class="filtro-pill" data-filtro="Cancelada">Canceladas</button>
+                            </div>
+                        </div>
 
                         <div class="tabela-container">
                             <table class="tabela-consultas">
@@ -87,28 +137,28 @@
                                         <th>Ações</th>
                                     </tr>
                                 </thead>
-
                                 <tbody id="lista-consultas"></tbody>
                             </table>
                         </div>
 
                         <p id="mensagem-vazia" class="mensagem-vazia" hidden>
-                            Nenhuma consulta encontrada.
+                            Nenhuma consulta encontrada para este filtro.
                         </p>
-                    </div>
+                    </section>
                 </section>
             </section>
         </main>
     </div>
 
     <!-- MODAL EDITAR CONSULTA -->
-    <div class="modal" id="modal-editar">
+    <div class="modal" id="modal-editar" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-editar">
         <div class="modal-conteudo">
             <div class="modal-cabecalho">
-                <h2>Editar consulta</h2>
-                <button class="fechar-modal"
-                        data-fechar="modal-editar"
-                        type="button">&times;</button>
+                <div>
+                    <span class="modal-badge">Edição de Agenda</span>
+                    <h2 id="titulo-modal-editar">Editar consulta</h2>
+                </div>
+                <button class="fechar-modal" data-fechar="modal-editar" type="button" aria-label="Fechar">&times;</button>
             </div>
 
             <form id="form-editar" class="form-grid">
@@ -148,83 +198,133 @@
 
                 <div class="campo campo-largo">
                     <label for="editar-observacao">Observações</label>
-                    <textarea id="editar-observacao"></textarea>
+                    <textarea id="editar-observacao" placeholder="Adicione observações clínicas ou administrativas..."></textarea>
                 </div>
 
                 <div class="campo-largo botoes-modal">
-                    <button class="btn btn-secundario"
-                            type="button"
-                            data-fechar="modal-editar">
-                        Cancelar
-                    </button>
-
-                    <button class="btn btn-azul" type="submit">
-                        Salvar alterações
-                    </button>
+                    <button class="btn btn-secundario" type="button" data-fechar="modal-editar">Cancelar</button>
+                    <button class="btn btn-azul" type="submit">Salvar alterações</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL ALTERAR STATUS -->
+    <div class="modal" id="modal-status" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-status">
+        <div class="modal-conteudo modal-conteudo--medio">
+            <div class="modal-cabecalho">
+                <div>
+                    <span class="modal-badge">Atualização Rápida</span>
+                    <h2 id="titulo-modal-status">Alterar Status da Consulta</h2>
+                    <p id="status-subtitulo" class="modal-subtitulo"></p>
+                </div>
+                <button class="fechar-modal" data-fechar="modal-status" type="button" aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="status-opcoes-grid" id="status-opcoes-grid">
+                <button type="button" class="status-opcao status-opcao--pendente" data-status-valor="Pendente">
+                    <span class="status-dot"></span><span>Pendente</span>
+                </button>
+                <button type="button" class="status-opcao status-opcao--confirmada" data-status-valor="Confirmada">
+                    <span class="status-dot"></span><span>Confirmada</span>
+                </button>
+                <button type="button" class="status-opcao status-opcao--andamento" data-status-valor="Em atendimento">
+                    <span class="status-dot"></span><span>Em atendimento</span>
+                </button>
+                <button type="button" class="status-opcao status-opcao--realizada" data-status-valor="Realizada">
+                    <span class="status-dot"></span><span>Realizada</span>
+                </button>
+                <button type="button" class="status-opcao status-opcao--cancelada" data-status-valor="Cancelada">
+                    <span class="status-dot"></span><span>Cancelada</span>
+                </button>
+                <button type="button" class="status-opcao status-opcao--cancelada" data-status-valor="Cancelamento solicitado">
+                    <span class="status-dot"></span><span>Cancelamento solicitado</span>
+                </button>
+            </div>
+
+            <div class="botoes-modal">
+                <button class="btn btn-secundario" type="button" data-fechar="modal-status">Cancelar</button>
+                <button class="btn btn-azul" type="button" id="btn-confirmar-status">Confirmar status</button>
+            </div>
         </div>
     </div>
 
     <!-- MODAL ATENDIMENTO -->
-    <div class="modal" id="modal-atendimento">
+    <div class="modal" id="modal-atendimento" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-atendimento">
         <div class="modal-conteudo">
             <div class="modal-cabecalho">
-                <h2>Registro do atendimento</h2>
-                <button class="fechar-modal"
-                        data-fechar="modal-atendimento"
-                        type="button">&times;</button>
+                <div>
+                    <span class="modal-badge">Prontuário Clínico</span>
+                    <h2 id="titulo-modal-atendimento">Registro do atendimento</h2>
+                    <p id="atendimento-paciente" class="modal-subtitulo"></p>
+                </div>
+                <button class="fechar-modal" data-fechar="modal-atendimento" type="button" aria-label="Fechar">&times;</button>
             </div>
 
-            <form id="form-atendimento">
+            <form id="form-atendimento" class="form-atendimento">
                 <input type="hidden" id="atendimento-id">
-
-                <p id="atendimento-paciente"></p>
 
                 <div class="campo">
                     <label for="anamnese">Anamnese</label>
-                    <textarea id="anamnese"
-                              placeholder="Relato e histórico do paciente"></textarea>
+                    <textarea id="anamnese" placeholder="Relato e histórico do paciente"></textarea>
                 </div>
 
                 <div class="campo">
                     <label for="exame-fisico">Exame físico</label>
-                    <textarea id="exame-fisico"
-                              placeholder="Observações do exame físico"></textarea>
+                    <textarea id="exame-fisico" placeholder="Observações do exame físico"></textarea>
                 </div>
 
                 <div class="campo">
                     <label for="diagnostico">Diagnóstico</label>
-                    <textarea id="diagnostico"
-                              placeholder="Diagnóstico do atendimento"></textarea>
+                    <textarea id="diagnostico" placeholder="Diagnóstico do atendimento"></textarea>
                 </div>
 
                 <div class="campo">
                     <label for="prescricao">Prescrição</label>
-                    <textarea id="prescricao"
-                              placeholder="Medicamentos e orientações"></textarea>
+                    <textarea id="prescricao" placeholder="Medicamentos e orientações"></textarea>
                 </div>
 
                 <div class="campo">
                     <label for="conduta">Conduta</label>
-                    <textarea id="conduta"
-                              placeholder="Procedimentos e encaminhamentos"></textarea>
+                    <textarea id="conduta" placeholder="Procedimentos e encaminhamentos"></textarea>
                 </div>
 
-                <div class="botoes-modal">
-                    <button class="btn btn-secundario"
-                            type="button"
-                            data-fechar="modal-atendimento">
-                        Cancelar
-                    </button>
+                <label class="checkbox-finalizar">
+                    <input type="checkbox" id="marcar-realizada" checked>
+                    <span>Finalizar e marcar consulta como <strong>Realizada</strong> ao salvar</span>
+                </label>
 
-                    <button class="btn btn-azul" type="submit">
-                        Salvar atendimento
-                    </button>
+                <div class="botoes-modal">
+                    <button class="btn btn-secundario" type="button" data-fechar="modal-atendimento">Cancelar</button>
+                    <button class="btn btn-azul" type="submit">Salvar atendimento</button>
                 </div>
             </form>
         </div>
     </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO PERSONALIZADO -->
+    <div class="modal" id="modal-confirmacao" role="dialog" aria-modal="true" aria-labelledby="confirm-titulo">
+        <div class="modal-conteudo modal-conteudo--pequeno">
+            <div class="modal-cabecalho">
+                <div>
+                    <span class="modal-badge" id="confirm-badge">Confirmação</span>
+                    <h2 id="confirm-titulo">Confirmar ação</h2>
+                </div>
+                <button class="fechar-modal" data-fechar="modal-confirmacao" type="button" aria-label="Fechar">&times;</button>
+            </div>
+
+            <p id="confirm-mensagem" class="confirm-mensagem"></p>
+            <div id="confirm-detalhes" class="confirm-detalhes" hidden></div>
+
+            <div class="botoes-modal">
+                <button class="btn btn-secundario" type="button" data-fechar="modal-confirmacao">Cancelar</button>
+                <button class="btn btn-azul" type="button" id="btn-confirmar-acao">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTAINER DE NOTIFICAÇÕES TOAST -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <script src="../js/sidebar.js"></script>
     <script src="../js/tema.js"></script>
