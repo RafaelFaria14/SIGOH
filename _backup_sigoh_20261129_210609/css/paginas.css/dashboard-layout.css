@@ -1,0 +1,415 @@
+/* =====================================================
+   VARIÁVEIS DO LAYOUT
+===================================================== */
+
+:root {
+    --bg-dashboard: #f0f4f8;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f8fafc;
+
+    --border-card: rgba(226, 232, 240, 0.8);
+
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+
+    --sidebar-bg: #1e88e5;
+    --sidebar-active: #1565c0;
+    --sidebar-text: #ffffff;
+
+    --primary-accent: #0284c7;
+
+    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+
+    --trans-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =====================================================
+   TEMA ESCURO
+===================================================== */
+
+body.dark-mode {
+    --bg-dashboard: #07131e;
+    --bg-card: rgba(15, 29, 45, 0.75);
+    --bg-card-hover: rgba(23, 42, 65, 0.85);
+
+    --border-card: rgba(255, 255, 255, 0.07);
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --sidebar-bg: #0d2137;
+    --sidebar-active: #0284c7;
+    --sidebar-text: #f1f5f9;
+
+    --primary-accent: #38bdf8;
+
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* =====================================================
+   CONFIGURAÇÃO GERAL
+===================================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background-color: var(--bg-dashboard);
+    color: var(--text-main);
+
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    transition: var(--trans-smooth);
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   ESTRUTURA PRINCIPAL
+===================================================== */
+
+.app-layout {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.app-layout__content {
+    margin-left: 72px;
+
+    width: calc(100% - 72px);
+
+    min-height: 100vh;
+
+    padding: 35px 40px;
+
+    box-sizing: border-box;
+
+    transition: var(--trans-smooth);
+}
+
+/* =====================================================
+   CONTAINER DA SIDEBAR
+===================================================== */
+
+#sidebar-container {
+    position: relative;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 72px;
+
+    background: var(--sidebar-bg);
+
+    border-top-right-radius: 24px;
+    border-bottom-right-radius: 24px;
+
+    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 20px 0;
+
+    box-sizing: border-box;
+
+    z-index: 1000;
+
+    transition: var(--trans-smooth);
+
+    overflow: hidden;
+
+    white-space: nowrap;
+}
+
+/* Sidebar expandida */
+
+.sidebar:hover {
+    width: 250px;
+
+    box-shadow: 8px 0 35px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================
+   CABEÇALHO
+===================================================== */
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+
+    padding: 0 18px;
+
+    gap: 14px;
+
+    min-height: 50px;
+}
+
+.sidebar-title-group {
+    opacity: 0;
+
+    transform: translateX(-10px);
+
+    transition: var(--trans-smooth);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar:hover .sidebar-title-group {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sidebar-title-group h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    color: var(--sidebar-text);
+
+    margin: 0;
+}
+
+.sidebar-title-group p {
+    font-size: 0.72rem;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    margin: 4px 0 0;
+}
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.sidebar-menu {
+    list-style: none;
+
+    padding: 0 10px;
+
+    margin: 30px 0 auto 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+/* Links */
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 12px 14px;
+
+    border-radius: 14px;
+
+    color: var(--sidebar-text);
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    font-size: 0.95rem;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+    min-height: 46px;
+
+    box-sizing: border-box;
+}
+
+/* Hover */
+
+.sidebar-menu li a:hover {
+    background: var(--sidebar-active);
+
+    transform: translateX(3px);
+}
+
+/* Página atual */
+
+.sidebar-menu li.active a {
+    background: var(--sidebar-active);
+}
+
+/* Ícones */
+
+.menu-icon {
+    font-size: 1.25rem;
+
+    min-width: 26px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Texto */
+
+.menu-text {
+    opacity: 0;
+
+    transform: translateX(-8px);
+
+    transition: var(--trans-smooth);
+}
+
+/* Texto aparece ao expandir */
+
+.sidebar:hover .menu-text {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+/* =====================================================
+   RODAPÉ
+===================================================== */
+
+.sidebar-footer {
+    padding: 0 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+/* =====================================================
+   BOTÃO DE TEMA
+===================================================== */
+
+.theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    color: var(--sidebar-text);
+
+    border-radius: 12px;
+
+    padding: 10px 14px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 0.88rem;
+
+    font-weight: 500;
+
+    transition: var(--trans-smooth);
+
+    width: 100%;
+
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* Emoji */
+
+.theme-emoji {
+    min-width: 26px;
+
+    display: flex;
+    justify-content: center;
+}
+
+/* Texto do botão */
+
+.theme-label {
+    opacity: 0;
+
+    transform: translateX(-8px);
+
+    transition: var(--trans-smooth);
+}
+
+/* Aparece ao expandir */
+
+.sidebar:hover .theme-label {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+/* =====================================================
+   BOTÃO SAIR
+===================================================== */
+
+.btn-sair {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 12px 14px;
+
+    border-radius: 14px;
+
+    color: var(--sidebar-text);
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    transition: var(--trans-smooth);
+}
+
+.btn-sair:hover {
+    background: rgba(255, 255, 255, 0.15);
+
+    transform: translateX(3px);
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .app-layout__content {
+        padding: 25px 20px;
+
+        margin-left: 72px;
+
+        width: calc(100% - 72px);
+    }
+
+    .sidebar:hover {
+        width: 250px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .app-layout__content {
+        padding: 20px 12px;
+    }
+
+}
