@@ -601,3 +601,67 @@ html.light-mode .consulta-campo select option, body.light-mode .consulta-campo s
 .status-realizada { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
 .consulta-modal__conteudo { background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; }
 /* === SIGOH_PADRAO_END === */
+
+/* === SIGOH_AGENDA_START (padrao Agenda Medica) === */
+@keyframes sigohModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.consultas__cabecalho { margin-bottom: 24px !important; }
+.consultas__cabecalho h2 { font-size: 1.2rem !important; font-weight: 700 !important; color: var(--text-main) !important; }
+.consultas__cabecalho p { font-size: 0.84rem !important; color: var(--text-sub) !important; }
+.consultas__botao-principal, .consultas__botao-medico { padding: 10px 18px !important; font-family: inherit; font-size: 0.86rem !important; font-weight: 700 !important; transition: all 0.2s ease !important; }
+.consultas__botao-principal { border: 1px solid #0284c7 !important; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26) !important; }
+.consultas__indicadores { gap: 20px !important; margin-bottom: 28px !important; }
+.consulta-indicador { align-items: flex-start !important; min-height: 0 !important; padding: 22px 24px !important; }
+.consulta-indicador__icone { display: none !important; }
+.consulta-indicador > div { display: flex; flex-direction: column; gap: 10px; }
+.consulta-indicador p { margin: 0 !important; font-size: 0.88rem !important; font-weight: 500; color: var(--text-sub) !important; }
+.consulta-indicador strong { font-size: 2.1rem !important; font-weight: 800 !important; line-height: 1; color: var(--text-main) !important; }
+.consultas__secao, .consulta-formulario { padding: 26px 28px !important; border-radius: 20px !important; margin-bottom: 24px !important; }
+.consultas__secao-cabecalho, .consulta-formulario__cabecalho { margin-bottom: 22px !important; }
+.consultas__secao-cabecalho h2, .consulta-formulario__cabecalho h2 { margin: 0 0 4px !important; font-size: 1.2rem !important; font-weight: 700 !important; color: var(--text-main) !important; }
+.consultas__secao-cabecalho p, .consulta-formulario__cabecalho p { margin: 0 !important; font-size: 0.84rem !important; color: var(--text-sub) !important; }
+.consulta-card { padding: 22px !important; border-radius: 18px !important; }
+body .consulta-card .consulta-card__codigo { font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.6px; color: var(--accent) !important; }
+.consulta-card h3 { font-size: 1.05rem !important; font-weight: 700 !important; color: var(--text-main) !important; }
+.consulta-card__medico { color: var(--text-sub) !important; font-size: 0.88rem !important; }
+.consulta-card__informacoes span { color: var(--text-sub) !important; font-size: 0.78rem !important; }
+.consulta-card__informacoes strong { color: var(--text-main) !important; font-size: 0.92rem !important; }
+.consulta-card__acoes { gap: 8px !important; border-color: var(--border-card) !important; }
+.consulta-card__acoes button, .consultas__tabela button { padding: 7px 13px !important; border-radius: 9px !important; border: 1px solid var(--border-card) !important; background: rgba(56, 189, 248, 0.1) !important; color: var(--text-main) !important; font-family: inherit; font-size: 0.82rem !important; font-weight: 700 !important; cursor: pointer; transition: all 0.2s ease !important; }
+.consulta-card__acoes button:hover, .consultas__tabela button:hover { transform: translateY(-2px); border-color: var(--accent) !important; color: var(--accent) !important; background: rgba(56, 189, 248, 0.16) !important; }
+.consulta-card__acoes .btn-cancelar, .consultas__tabela .btn-cancelar { background: rgba(239, 68, 68, 0.14) !important; border-color: rgba(239, 68, 68, 0.34) !important; color: var(--color-danger) !important; }
+.consulta-card__acoes .btn-cancelar:hover, .consultas__tabela .btn-cancelar:hover { background: #dc2626 !important; border-color: #dc2626 !important; color: #ffffff !important; }
+.consulta-status { display: inline-flex; align-items: center; padding: 6px 13px !important; border-radius: 20px !important; font-size: 0.78rem !important; font-weight: 600 !important; white-space: nowrap; }
+.status-confirmada { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
+.status-pendente { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
+.status-realizada { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.status-cancelada, .status-cancelamento { background: rgba(239, 68, 68, 0.15) !important; color: var(--color-danger) !important; }
+.consultas__tabela th { padding: 14px 16px !important; font-size: 0.8rem !important; font-weight: 600 !important; }
+.consultas__tabela td { padding: 15px 16px !important; font-size: 0.92rem !important; vertical-align: middle; }
+.consultas__tabela tbody tr:last-child td { border-bottom: none !important; }
+.consultas__vazio { color: var(--text-sub) !important; font-size: 0.92rem !important; }
+.consulta-formulario__fechar { width: 34px !important; height: 34px !important; flex-shrink: 0; border-radius: 50% !important; padding: 0 !important; border: 1px solid var(--border-card) !important; background: var(--input-bg) !important; color: var(--text-main) !important; font-size: 0.95rem !important; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
+.consulta-formulario__fechar:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.consulta-formulario__grid { gap: 16px !important; }
+.consulta-campo { gap: 7px !important; }
+.consulta-campo label { font-size: 0.82rem !important; font-weight: 600 !important; color: var(--text-sub) !important; }
+.consulta-campo input, .consulta-campo select { width: 100%; min-height: 0 !important; height: auto !important; padding: 11px 14px !important; font-family: inherit; font-size: 0.92rem !important; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.consulta-campo input:focus, .consulta-campo select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important; }
+.consulta-campo select:disabled { opacity: 0.55; cursor: not-allowed; }
+.consulta-formulario__aviso { margin-top: 20px !important; padding: 12px 14px !important; border-radius: 12px !important; background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; color: var(--text-sub) !important; font-size: 0.8rem !important; line-height: 1.45; }
+.consulta-formulario__acoes, .consulta-modal__acoes { display: flex; justify-content: flex-end; gap: 10px !important; margin-top: 22px !important; }
+.consulta-formulario__acoes button, .consulta-modal__acoes button { padding: 10px 18px !important; border-radius: 10px !important; font-family: inherit; font-size: 0.86rem !important; font-weight: 700 !important; cursor: pointer; transition: all 0.2s ease !important; }
+.consulta-botao-secundario { background: rgba(56, 189, 248, 0.1) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; }
+.consulta-botao-secundario:hover { transform: translateY(-2px); border-color: var(--accent) !important; color: var(--accent) !important; background: rgba(56, 189, 248, 0.16) !important; }
+.consulta-modal { z-index: 10000 !important; overflow-y: auto; background: rgba(6, 15, 28, 0.72) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; }
+html.light-mode .consulta-modal { background: rgba(15, 23, 42, 0.45) !important; }
+.consulta-modal[hidden] { display: none !important; }
+.consulta-modal__conteudo { max-width: 560px !important; max-height: 90vh !important; padding: 28px !important; border-radius: 22px !important; color: var(--text-main) !important; box-shadow: var(--shadow-hover) !important; animation: sigohModalIn 0.2s ease; }
+.consulta-modal__cabecalho { align-items: flex-start !important; gap: 12px; margin-bottom: 22px !important; padding-bottom: 14px; border-bottom: 1px solid var(--border-card); }
+.consulta-modal__cabecalho h2 { font-size: 1.3rem !important; font-weight: 800 !important; color: var(--text-main) !important; }
+.consulta-modal__cabecalho button { width: 34px !important; height: 34px !important; flex-shrink: 0; border-radius: 50% !important; padding: 0 !important; border: 1px solid var(--border-card) !important; background: var(--input-bg) !important; color: var(--text-main) !important; font-size: 0.95rem !important; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+.consulta-modal__cabecalho button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.consulta-detalhe { gap: 12px !important; }
+.consulta-detalhe > div { padding: 12px 14px; border-radius: 12px; background: var(--input-bg); border: 1px solid var(--border-card); }
+.consulta-detalhe span { color: var(--text-sub) !important; font-size: 0.78rem !important; }
+.consulta-detalhe strong { color: var(--text-main) !important; font-size: 0.9rem !important; }
+/* === SIGOH_AGENDA_END === */

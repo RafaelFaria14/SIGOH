@@ -624,3 +624,159 @@
   background: var(--input-bg); border: 1px solid var(--border-card); color: var(--text-main);
 }
 .portal-seletor option { background: #ffffff; color: #0f172a; }
+
+/* === SIGOH_AGENDA_START (padrao Agenda Medica) === */
+@keyframes sigohModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.portal-header { margin-bottom: 24px !important; }
+.portal-breadcrumb { display: inline-block; margin-bottom: 4px; font-size: 0.78rem !important; letter-spacing: 0.6px !important; }
+.portal-header h1 { margin: 0 !important; font-size: 2rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }
+.portal-header p { margin: 4px 0 0 !important; font-size: 0.94rem !important; }
+.portal-user { flex-shrink: 0; }
+.portal-avatar { width: 38px !important; height: 38px !important; font-size: 1rem !important; font-weight: 700 !important; }
+.portal-user strong { font-size: 0.9rem !important; font-weight: 700 !important; }
+.portal-user span { font-size: 0.76rem !important; }
+.portal-seletor select { cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.portal-seletor select:hover { border-color: var(--accent); }
+.portal-seletor select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+html:not(.light-mode) .portal-seletor option { background: #0d1f33; color: #f8fafc; }
+.portal-welcome { padding: 26px 28px !important; margin-bottom: 24px !important; border-radius: 20px !important; background: var(--bg-card) !important; border: 1px solid var(--border-card); color: var(--text-main) !important; box-shadow: var(--shadow-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.portal-welcome-label { font-size: 0.78rem !important; letter-spacing: 0.6px !important; color: var(--accent) !important; }
+.portal-welcome h2 { margin: 4px 0 !important; font-size: 1.5rem !important; font-weight: 800 !important; color: var(--text-main) !important; }
+.portal-welcome p { margin: 0; font-size: 0.9rem !important; color: var(--text-sub) !important; }
+.welcome-icon { width: 54px !important; height: 54px !important; border-radius: 16px !important; font-size: 1.6rem !important; background: rgba(56, 189, 248, 0.14) !important; border: 1px solid rgba(56, 189, 248, 0.3); color: var(--accent); }
+.portal-indicators { gap: 20px !important; margin-bottom: 28px !important; }
+.portal-indicator { align-items: flex-start !important; padding: 22px 24px !important; background: var(--bg-card) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; }
+.portal-indicator:hover { box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important; }
+.portal-indicator .indicator-icon { display: none !important; }
+.portal-indicator span { font-size: 0.88rem !important; font-weight: 500; color: var(--text-sub) !important; }
+.portal-indicator strong { margin: 10px 0 8px !important; font-size: 2.1rem !important; font-weight: 800 !important; line-height: 1; color: var(--text-main) !important; }
+.portal-indicator small { font-size: 0.78rem !important; color: var(--text-sub) !important; }
+.portal-section { padding: 26px 28px; margin-bottom: 24px !important; border-radius: 20px; background: var(--bg-card); border: 1px solid var(--border-card); box-shadow: var(--shadow-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.portal-section-header { margin-bottom: 22px !important; }
+.portal-section-label { font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.6px !important; text-transform: uppercase; }
+.portal-section-header h2 { margin: 4px 0 0 !important; font-size: 1.2rem !important; font-weight: 700 !important; }
+.portal-section > p { margin: 0; text-align: center; padding: 28px; color: var(--text-sub); font-size: 0.92rem; }
+.portal-exams > p { margin: 0; color: var(--text-sub); font-size: 0.92rem; }
+.next-appointment, .portal-exam, .portal-profile { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; transition: transform 0.25s ease, border-color 0.25s ease; }
+.next-appointment:hover, .portal-exam:hover { transform: translateY(-2px); border-color: var(--accent) !important; }
+.appointment-date { border-radius: 14px !important; background: rgba(56, 189, 248, 0.14) !important; border: 1px solid rgba(56, 189, 248, 0.3); }
+.appointment-date span { color: var(--accent) !important; font-weight: 700 !important; }
+.appointment-date strong { font-weight: 800 !important; }
+.appointment-description h3 { font-size: 1.05rem !important; font-weight: 700 !important; }
+.appointment-description p, .appointment-details { color: var(--text-sub) !important; font-size: 0.88rem !important; }
+.appointment-specialty { border-left-color: var(--border-card) !important; }
+.appointment-specialty span { font-size: 0.78rem !important; }
+.appointment-specialty strong { font-size: 0.95rem !important; }
+.exam-icon { border-radius: 12px !important; background: rgba(56, 189, 248, 0.14) !important; }
+.exam-description h3 { font-size: 0.95rem !important; font-weight: 700 !important; }
+.exam-description p { font-size: 0.82rem !important; }
+.profile-avatar { font-weight: 700 !important; }
+.profile-information span { font-size: 0.78rem !important; }
+.profile-information strong { font-size: 0.92rem !important; }
+.portal-status { display: inline-flex; align-items: center; padding: 6px 13px !important; font-size: 0.78rem !important; font-weight: 600 !important; }
+.portal-status.scheduled { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
+.portal-status.completed { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.portal-status.pending { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
+.portal-status.cancelled, .portal-status.canceled { background: rgba(239, 68, 68, 0.15) !important; color: var(--color-danger) !important; }
+.portal-table-wrapper { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+.portal-table th { padding: 14px 16px !important; background: transparent !important; text-align: left; font-size: 0.8rem !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; }
+.portal-table td { padding: 15px 16px !important; font-size: 0.92rem !important; color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; vertical-align: middle; }
+.portal-table tbody tr:last-child td { border-bottom: none !important; }
+.portal-table tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+.portal-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px !important; border: 1px solid #0284c7 !important; border-radius: 10px !important; background: #0284c7 !important; color: #ffffff !important; font-family: inherit; font-size: 0.86rem !important; font-weight: 700 !important; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26); transition: all 0.2s ease !important; }
+.portal-button:hover { filter: none !important; background: #0369a1 !important; border-color: #0369a1 !important; transform: translateY(-2px); }
+.portal-button.secondary { background: rgba(56, 189, 248, 0.1) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; box-shadow: none; }
+.portal-button.secondary:hover { border-color: var(--accent) !important; color: var(--accent) !important; background: rgba(56, 189, 248, 0.16) !important; }
+.portal-modal-overlay { z-index: 10000 !important; overflow-y: auto; background: rgba(6, 15, 28, 0.72) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html.light-mode .portal-modal-overlay { background: rgba(15, 23, 42, 0.45) !important; }
+.portal-modal { max-width: 560px !important; max-height: 90vh; overflow-y: auto; padding: 28px !important; border-radius: 22px !important; background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; box-shadow: var(--shadow-hover) !important; animation: sigohModalIn 0.2s ease; }
+.modal-heading { gap: 12px; margin-bottom: 22px !important; padding-bottom: 14px; border-bottom: 1px solid var(--border-card); }
+.modal-heading .portal-section-label { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); font-size: 0.72rem !important; letter-spacing: 0.5px !important; margin-bottom: 6px; }
+.modal-heading h2 { margin: 0 !important; font-size: 1.3rem !important; font-weight: 800 !important; color: var(--text-main); }
+.modal-close { width: 34px !important; height: 34px !important; flex-shrink: 0; border-radius: 50% !important; padding: 0; border: 1px solid var(--border-card) !important; background: var(--input-bg) !important; color: var(--text-main) !important; font-size: 1.25rem !important; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+.modal-close:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.portal-modal form { gap: 7px !important; }
+.portal-modal label { margin-top: 9px !important; font-size: 0.82rem !important; font-weight: 600 !important; color: var(--text-sub) !important; }
+.portal-modal input { padding: 11px 14px !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; background: var(--input-bg) !important; font-family: inherit; font-size: 0.92rem !important; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.portal-modal input:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+.modal-buttons { gap: 10px !important; margin-top: 22px !important; }
+.portal-footer { color: var(--text-sub) !important; }
+/* === SIGOH_AGENDA_END === */
+
+/* === SIGOH_AGENDA_START (padrao Agenda Medica) === */
+@keyframes sigohModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.portal-header { margin-bottom: 24px !important; }
+.portal-breadcrumb { display: inline-block; margin-bottom: 4px; font-size: 0.78rem !important; letter-spacing: 0.6px !important; }
+.portal-header h1 { margin: 0 !important; font-size: 2rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }
+.portal-header p { margin: 4px 0 0 !important; font-size: 0.94rem !important; }
+.portal-user { flex-shrink: 0; }
+.portal-avatar { width: 38px !important; height: 38px !important; font-size: 1rem !important; font-weight: 700 !important; }
+.portal-user strong { font-size: 0.9rem !important; font-weight: 700 !important; }
+.portal-user span { font-size: 0.76rem !important; }
+.portal-seletor select { cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.portal-seletor select:hover { border-color: var(--accent); }
+.portal-seletor select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+html:not(.light-mode) .portal-seletor option { background: #0d1f33; color: #f8fafc; }
+.portal-welcome { padding: 26px 28px !important; margin-bottom: 24px !important; border-radius: 20px !important; background: var(--bg-card) !important; border: 1px solid var(--border-card); color: var(--text-main) !important; box-shadow: var(--shadow-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.portal-welcome-label { font-size: 0.78rem !important; letter-spacing: 0.6px !important; color: var(--accent) !important; }
+.portal-welcome h2 { margin: 4px 0 !important; font-size: 1.5rem !important; font-weight: 800 !important; color: var(--text-main) !important; }
+.portal-welcome p { margin: 0; font-size: 0.9rem !important; color: var(--text-sub) !important; }
+.welcome-icon { width: 54px !important; height: 54px !important; border-radius: 16px !important; font-size: 1.6rem !important; background: rgba(56, 189, 248, 0.14) !important; border: 1px solid rgba(56, 189, 248, 0.3); color: var(--accent); }
+.portal-indicators { gap: 20px !important; margin-bottom: 28px !important; }
+.portal-indicator { align-items: flex-start !important; padding: 22px 24px !important; background: var(--bg-card) !important; border: 1px solid var(--border-card) !important; border-radius: 20px !important; }
+.portal-indicator:hover { box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card) !important; }
+.portal-indicator .indicator-icon { display: none !important; }
+.portal-indicator span { font-size: 0.88rem !important; font-weight: 500; color: var(--text-sub) !important; }
+.portal-indicator strong { margin: 10px 0 8px !important; font-size: 2.1rem !important; font-weight: 800 !important; line-height: 1; color: var(--text-main) !important; }
+.portal-indicator small { font-size: 0.78rem !important; color: var(--text-sub) !important; }
+.portal-section { padding: 26px 28px; margin-bottom: 24px !important; border-radius: 20px; background: var(--bg-card); border: 1px solid var(--border-card); box-shadow: var(--shadow-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.portal-section-header { margin-bottom: 22px !important; }
+.portal-section-label { font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.6px !important; text-transform: uppercase; }
+.portal-section-header h2 { margin: 4px 0 0 !important; font-size: 1.2rem !important; font-weight: 700 !important; }
+.portal-section > p { margin: 0; text-align: center; padding: 28px; color: var(--text-sub); font-size: 0.92rem; }
+.portal-exams > p { margin: 0; color: var(--text-sub); font-size: 0.92rem; }
+.next-appointment, .portal-exam, .portal-profile { background: var(--input-bg) !important; border: 1px solid var(--border-card) !important; border-radius: 16px !important; transition: transform 0.25s ease, border-color 0.25s ease; }
+.next-appointment:hover, .portal-exam:hover { transform: translateY(-2px); border-color: var(--accent) !important; }
+.appointment-date { border-radius: 14px !important; background: rgba(56, 189, 248, 0.14) !important; border: 1px solid rgba(56, 189, 248, 0.3); }
+.appointment-date span { color: var(--accent) !important; font-weight: 700 !important; }
+.appointment-date strong { font-weight: 800 !important; }
+.appointment-description h3 { font-size: 1.05rem !important; font-weight: 700 !important; }
+.appointment-description p, .appointment-details { color: var(--text-sub) !important; font-size: 0.88rem !important; }
+.appointment-specialty { border-left-color: var(--border-card) !important; }
+.appointment-specialty span { font-size: 0.78rem !important; }
+.appointment-specialty strong { font-size: 0.95rem !important; }
+.exam-icon { border-radius: 12px !important; background: rgba(56, 189, 248, 0.14) !important; }
+.exam-description h3 { font-size: 0.95rem !important; font-weight: 700 !important; }
+.exam-description p { font-size: 0.82rem !important; }
+.profile-avatar { font-weight: 700 !important; }
+.profile-information span { font-size: 0.78rem !important; }
+.profile-information strong { font-size: 0.92rem !important; }
+.portal-status { display: inline-flex; align-items: center; padding: 6px 13px !important; font-size: 0.78rem !important; font-weight: 600 !important; }
+.portal-status.scheduled { background: var(--badge-agenda-bg) !important; color: var(--badge-agenda-text) !important; }
+.portal-status.completed { background: var(--badge-fim-bg) !important; color: var(--badge-fim-text) !important; }
+.portal-status.pending { background: var(--badge-anda-bg) !important; color: var(--badge-anda-text) !important; }
+.portal-status.cancelled, .portal-status.canceled { background: rgba(239, 68, 68, 0.15) !important; color: var(--color-danger) !important; }
+.portal-table-wrapper { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+.portal-table th { padding: 14px 16px !important; background: transparent !important; text-align: left; font-size: 0.8rem !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-sub) !important; border-bottom: 1px solid var(--border-card) !important; }
+.portal-table td { padding: 15px 16px !important; font-size: 0.92rem !important; color: var(--text-main) !important; border-bottom: 1px solid var(--border-card) !important; vertical-align: middle; }
+.portal-table tbody tr:last-child td { border-bottom: none !important; }
+.portal-table tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+.portal-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px !important; border: 1px solid #0284c7 !important; border-radius: 10px !important; background: #0284c7 !important; color: #ffffff !important; font-family: inherit; font-size: 0.86rem !important; font-weight: 700 !important; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26); transition: all 0.2s ease !important; }
+.portal-button:hover { filter: none !important; background: #0369a1 !important; border-color: #0369a1 !important; transform: translateY(-2px); }
+.portal-button.secondary { background: rgba(56, 189, 248, 0.1) !important; border: 1px solid var(--border-card) !important; color: var(--text-main) !important; box-shadow: none; }
+.portal-button.secondary:hover { border-color: var(--accent) !important; color: var(--accent) !important; background: rgba(56, 189, 248, 0.16) !important; }
+.portal-modal-overlay { z-index: 10000 !important; overflow-y: auto; background: rgba(6, 15, 28, 0.72) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html.light-mode .portal-modal-overlay { background: rgba(15, 23, 42, 0.45) !important; }
+.portal-modal { max-width: 560px !important; max-height: 90vh; overflow-y: auto; padding: 28px !important; border-radius: 22px !important; background: var(--bg-card-hover) !important; border: 1px solid var(--border-card) !important; box-shadow: var(--shadow-hover) !important; animation: sigohModalIn 0.2s ease; }
+.modal-heading { gap: 12px; margin-bottom: 22px !important; padding-bottom: 14px; border-bottom: 1px solid var(--border-card); }
+.modal-heading .portal-section-label { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); font-size: 0.72rem !important; letter-spacing: 0.5px !important; margin-bottom: 6px; }
+.modal-heading h2 { margin: 0 !important; font-size: 1.3rem !important; font-weight: 800 !important; color: var(--text-main); }
+.modal-close { width: 34px !important; height: 34px !important; flex-shrink: 0; border-radius: 50% !important; padding: 0; border: 1px solid var(--border-card) !important; background: var(--input-bg) !important; color: var(--text-main) !important; font-size: 1.25rem !important; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+.modal-close:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.portal-modal form { gap: 7px !important; }
+.portal-modal label { margin-top: 9px !important; font-size: 0.82rem !important; font-weight: 600 !important; color: var(--text-sub) !important; }
+.portal-modal input { padding: 11px 14px !important; border: 1px solid var(--border-card) !important; border-radius: 12px !important; background: var(--input-bg) !important; font-family: inherit; font-size: 0.92rem !important; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.portal-modal input:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+.modal-buttons { gap: 10px !important; margin-top: 22px !important; }
+.portal-footer { color: var(--text-sub) !important; }
+/* === SIGOH_AGENDA_END === */
